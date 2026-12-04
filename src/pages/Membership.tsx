@@ -218,7 +218,11 @@ const Membership = () => {
             >
               {c.monthly}
             </span>
-            <Switch checked={annual} onCheckedChange={setAnnual} />
+            <Switch
+              checked={annual}
+              onCheckedChange={setAnnual}
+              aria-label={c.annual}
+            />
             <span
               className={annual ? "font-semibold" : "text-muted-foreground"}
             >

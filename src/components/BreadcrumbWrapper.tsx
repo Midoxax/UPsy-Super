@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { useRouter } from "@tanstack/react-router";
 import { useLocation, Link } from "@/lib/router-compat";
 import {
   Home,
@@ -97,6 +98,11 @@ export function BreadcrumbWrapper() {
   const location = useLocation();
   const isMobile = useIsMobile();
   const { locale, t } = useLocale();
+  const router = useRouter();
+  // A parent segment is only a crumb when it is a page of its own: "/booking"
+  // or "/campaigns" exist only as prefixes, and linking them would 404.
+  const routes = router.routesByPath as unknown as Record<string, unknown>;
+  const isPage = (path: string) => !!(routes[path] || routes[path + "/"]);
 
   const cleanPath = stripLocalePrefix(location.pathname);
 
@@ -125,6 +131,7 @@ export function BreadcrumbWrapper() {
 
     segments.forEach((segment, index) => {
       const path = "/" + segments.slice(0, index + 1).join("/");
+      if (index < segments.length - 1 && !isPage(path)) return;
       const config = breadcrumbConfig[path];
 
       if (config) {

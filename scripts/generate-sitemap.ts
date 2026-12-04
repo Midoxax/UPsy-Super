@@ -48,7 +48,6 @@ const ROUTES: Entry[] = [
   { path: "/psychologists", changefreq: "weekly", priority: "0.9" },
   { path: "/get-matched", changefreq: "monthly", priority: "0.8" },
   { path: "/assessment-lab", changefreq: "monthly", priority: "0.7" },
-  { path: "/assessments", changefreq: "monthly", priority: "0.6" },
   { path: "/free-score", changefreq: "monthly", priority: "0.6" },
   { path: "/observatoire", changefreq: "monthly", priority: "0.7" },
   { path: "/mental-performance", changefreq: "monthly", priority: "0.8" },
@@ -95,10 +94,12 @@ for (const c of COUNTRIES)
     priority: "0.7",
   });
 
-// Every page listed on the site-map page is in the XML sitemap too.
+// Every page listed on the site-map page is in the XML sitemap too, except
+// the ones behind sign-in (noindex in src/lib/seo/meta.ts).
+const SIGNED_IN = new Set(["/ai-assistant", "/learn/live/manage"]);
 for (const g of SITE_MAP)
   for (const p of g.pages)
-    if (!ROUTES.some((r) => r.path === p.path))
+    if (!SIGNED_IN.has(p.path) && !ROUTES.some((r) => r.path === p.path))
       ROUTES.push({ path: p.path, changefreq: "monthly", priority: "0.5" });
 
 // English-only content (blog posts).

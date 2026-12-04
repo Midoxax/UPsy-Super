@@ -244,33 +244,6 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/assessment-lab" />
   </url>
   <url>
-    <loc>https://upsy.ma/assessments</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://upsy.ma/assessments" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/assessments" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/assessments" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/assessments" />
-  </url>
-  <url>
-    <loc>https://upsy.ma/fr/assessments</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://upsy.ma/assessments" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/assessments" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/assessments" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/assessments" />
-  </url>
-  <url>
-    <loc>https://upsy.ma/ar/assessments</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://upsy.ma/assessments" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/assessments" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/assessments" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/assessments" />
-  </url>
-  <url>
     <loc>https://upsy.ma/free-score</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1862,33 +1835,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/book-a-call" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/book-a-call" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/book-a-call" />
-  </url>
-  <url>
-    <loc>https://upsy.ma/ai-assistant</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://upsy.ma/ai-assistant" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/ai-assistant" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/ai-assistant" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/ai-assistant" />
-  </url>
-  <url>
-    <loc>https://upsy.ma/fr/ai-assistant</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://upsy.ma/ai-assistant" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/ai-assistant" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/ai-assistant" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/ai-assistant" />
-  </url>
-  <url>
-    <loc>https://upsy.ma/ar/ai-assistant</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://upsy.ma/ai-assistant" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/ai-assistant" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/ai-assistant" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/ai-assistant" />
   </url>
   <url>
     <loc>https://upsy.ma/membership</loc>

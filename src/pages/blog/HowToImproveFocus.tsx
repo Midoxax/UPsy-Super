@@ -51,7 +51,7 @@ export default function HowToImproveFocus() {
     <>
       <SEOHead
         path="/blog/how-to-improve-focus"
-        title="How to Improve Focus and Concentration — Evidence-Based Guide | U.Psy"
+        title="How to Improve Focus: an Evidence-Based Guide | U.Psy"
         description="Focus is trainable. A practical, science-backed guide to improving concentration in 4 weeks — deep work blocks, sleep, phone hygiene, and when to get help."
         jsonLd={faqJsonLd}
       />

@@ -58,7 +58,7 @@ export default function HowToClearBrainFog() {
     <>
       <SEOHead
         path="/blog/how-to-clear-brain-fog"
-        title="How to Clear Brain Fog — Causes, Fixes & When to See a Doctor | U.Psy"
+        title="How to Clear Brain Fog: Causes, Fixes, When to Worry | U.Psy"
         description="Brain fog is not laziness. A clinical guide to the real causes — sleep, stress, nutrition, medical — and a 2-week protocol to restore mental clarity."
         jsonLd={faqJsonLd}
       />

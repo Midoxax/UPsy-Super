@@ -3,6 +3,7 @@
 // alternates, robots. The root route renders it into the server HTML, so a
 // crawler gets the right tags before any JavaScript runs.
 import { SITE_URL } from "@/config/site";
+import { MORE_PAGES, type PageCopy } from "./pages-more";
 
 export type Lang = "en" | "fr" | "ar";
 type L3 = Record<Lang, string>;
@@ -31,7 +32,7 @@ export interface DynamicSeo {
 
 // Hand-written for the pages people search for. Titles stay under ~60
 // characters before the brand, descriptions under ~155.
-const PAGES: Record<string, { title: L3; description: L3 }> = {
+const PAGES: Record<string, PageCopy> = {
   "/": {
     title: {
       fr: "Psychologue au Maroc et en ligne : réservez une séance",
@@ -118,7 +119,7 @@ const PAGES: Record<string, { title: L3; description: L3 }> = {
   },
   "/for-organizations": {
     title: {
-      fr: "Santé mentale au travail : programme pour entreprises au Maroc",
+      fr: "Santé mentale au travail : programme pour entreprises",
       en: "Workplace mental health programme for companies in Morocco",
       ar: "الصحة النفسية في العمل: برنامج للشركات في المغرب",
     },
@@ -178,7 +179,7 @@ const PAGES: Record<string, { title: L3; description: L3 }> = {
   },
   "/psychologue-en-ligne": {
     title: {
-      fr: "Psychologue en ligne francophone pour l'Afrique et la diaspora",
+      fr: "Psychologue en ligne pour l'Afrique et la diaspora",
       en: "Online French- and Arabic-speaking psychologist for Africa",
       ar: "أخصائي نفسي عبر الإنترنت لإفريقيا والجالية",
     },
@@ -214,7 +215,7 @@ const PAGES: Record<string, { title: L3; description: L3 }> = {
   },
   "/ligue": {
     title: {
-      fr: "LSSPM : Ligue des Spécialistes de la Santé Psychique et Mentale",
+      fr: "LSSPM : Ligue des spécialistes de la santé mentale",
       en: "LSSPM: League of Psychic and Mental Health Specialists",
       ar: "LSSPM: رابطة المختصين في الصحة النفسية والعقلية",
     },
@@ -244,11 +245,17 @@ const PAGES: Record<string, { title: L3; description: L3 }> = {
       ar: "سؤال حول حصة أو دفع أو شراكة؟ راسلنا أو تواصل معنا عبر واتساب.",
     },
   },
+  ...MORE_PAGES,
+};
+
+// Second URLs for a page: same head copy, canonical on the main URL.
+const ALIASES: Record<string, string> = {
+  "/assessments": "/assessment-lab",
 };
 
 // Signed-in or one-off pages: never in search results.
 const PRIVATE =
-  /^\/(dashboard|admin|ops|auth|my-space|notifications|intake|session|booking|b|invite|unsubscribe|publish-profile|crew|inbox|newsletter\/confirm|reset-password|league|passport|card|center\/progress|apply\/wizard|video|exams\/(practice\/)?[0-9a-f-]{36})(\/|$)/;
+  /^\/(dashboard|admin|ops|auth|my-space|notifications|intake|session|booking|b|invite|unsubscribe|publish-profile|crew|inbox|newsletter\/confirm|reset-password|league|passport|card|center\/progress|apply\/wizard|video|ai-assistant|learn\/live\/manage|exams\/(practice\/)?[0-9a-f-]{36})(\/|$)/;
 
 const LOCALES = ["fr", "ar", "ber"] as const;
 
@@ -267,18 +274,25 @@ export function splitLocale(pathname: string): {
 const href = (locale: Lang, path: string) =>
   `${SITE_URL}${locale === "en" ? "" : `/${locale}`}${path === "/" && locale !== "en" ? "" : path}`;
 
+const fallbackLang = (langs: Lang[]): Lang =>
+  langs.includes("fr") ? "fr" : langs[0];
+
 function contentFor(
   path: string,
   lang: Lang,
   dynamic?: DynamicSeo | null,
 ): { title: string; description: string; langs: Lang[] } | null {
   const page = PAGES[path];
-  if (page)
+  if (page) {
+    const langs = page.langs ?? ["en", "fr", "ar"];
+    // Shown in the language the page is actually written in.
+    const l = langs.includes(lang) ? lang : fallbackLang(langs);
     return {
-      title: page.title[lang] + BRAND,
-      description: page.description[lang],
-      langs: ["en", "fr", "ar"],
+      title: page.title[l] + BRAND,
+      description: page.description[l],
+      langs,
     };
+  }
   if (dynamic) {
     // A language the page is not written in falls back to French.
     const l = dynamic.langs.includes(lang) ? lang : "fr";
@@ -313,15 +327,16 @@ export function seoForPath(
   pathname: string,
   dynamic?: DynamicSeo | null,
 ): PageSeo {
-  const { locale, path } = splitLocale(pathname);
+  const { locale, path: requested } = splitLocale(pathname);
+  const path = ALIASES[requested] ?? requested;
   // Berber pages show French or Arabic text for now: they point search
   // engines at the French page rather than competing with it.
   const lang: Lang = locale === "ber" ? "fr" : locale;
   const content = contentFor(path, lang, dynamic);
   const langs = content?.langs ?? ["en", "fr", "ar"];
-  // A language the page is not written in canonicalises to French.
-  const canonicalLang: Lang = langs.includes(lang) ? lang : "fr";
-  const noindex = PRIVATE.test(path);
+  // A language the page is not written in canonicalises to one it is.
+  const canonicalLang: Lang = langs.includes(lang) ? lang : fallbackLang(langs);
+  const noindex = PRIVATE.test(requested);
   return {
     lang: locale === "ber" ? "fr" : lang,
     dir: lang === "ar" ? "rtl" : "ltr",
@@ -334,7 +349,7 @@ export function seoForPath(
           ...langs.map((l) => ({ hrefLang: l, href: href(l, path) })),
           {
             hrefLang: "x-default",
-            href: href(langs.includes("fr") ? "fr" : "en", path),
+            href: href(fallbackLang(langs), path),
           },
         ],
     ogLocale: lang === "fr" ? "fr_MA" : lang === "ar" ? "ar_MA" : "en_US",

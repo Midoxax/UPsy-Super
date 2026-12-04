@@ -129,7 +129,7 @@ export const LEGACY_POSTS: LegacyPost[] = [
     titleKey: "blog.brainFog.title",
     descKey: "blog.brainFog.intro",
     fallbackTitle:
-      "How to Clear Brain Fog — Causes, Fixes and When to See a Doctor",
+      "How to Clear Brain Fog: Causes, Fixes, When to Worry",
     fallbackDesc:
       "Brain fog is a signal, not a personality flaw. The five most common drivers, a 2-week clarity protocol, and the bloodwork to ask for.",
     category: "Performance",
