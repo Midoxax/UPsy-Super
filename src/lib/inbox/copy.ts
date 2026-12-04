@@ -44,6 +44,7 @@ const fr = {
     league_contribution: "Contribution",
     passport_entry: "Entrée passeport",
     league_exam_review: "Copie d'examen Ligue à relire",
+    league_contact: "Message pour la Ligue",
   } as Record<string, string>,
   age: (d: number) =>
     d === 0 ? "aujourd'hui" : d === 1 ? "hier" : `il y a ${d} j`,
@@ -126,6 +127,7 @@ const en: Copy = {
     league_contribution: "Contribution",
     passport_entry: "Passport entry",
     league_exam_review: "League exam paper to review",
+    league_contact: "Message for the League",
   },
   age: (d) => (d === 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`),
   stale: "Waiting a long time",
@@ -204,6 +206,7 @@ const ar: Copy = {
     league_contribution: "مساهمة",
     passport_entry: "مدخل جواز المسار",
     league_exam_review: "ورقة امتحان الرابطة للمراجعة",
+    league_contact: "رسالة إلى الرابطة",
   },
   age: (d) => (d === 0 ? "اليوم" : d === 1 ? "أمس" : `منذ ${d} أيام`),
   stale: "في الانتظار منذ مدة",

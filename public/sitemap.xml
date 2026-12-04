@@ -460,6 +460,33 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/learn" />
   </url>
   <url>
+    <loc>https://upsy.ma/ligue</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://upsy.ma/ligue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/ligue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/ligue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/ligue" />
+  </url>
+  <url>
+    <loc>https://upsy.ma/fr/ligue</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://upsy.ma/ligue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/ligue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/ligue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/ligue" />
+  </url>
+  <url>
+    <loc>https://upsy.ma/ar/ligue</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://upsy.ma/ligue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://upsy.ma/ligue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://upsy.ma/fr/ligue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://upsy.ma/ar/ligue" />
+  </url>
+  <url>
     <loc>https://upsy.ma/learn/lsspm</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

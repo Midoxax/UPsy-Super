@@ -30,12 +30,19 @@ ALTER TABLE public.inbox_triage ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.inbox_triage FROM PUBLIC, anon, authenticated;
 GRANT ALL ON public.inbox_triage TO service_role;
 
+-- A message sent from the League's public page is tagged 'league' and goes
+-- to League reviewers instead.
+ALTER TABLE public.contact_submissions
+  ADD COLUMN IF NOT EXISTS topic text NOT NULL DEFAULT 'general'
+  CHECK (topic IN ('general', 'league'));
+
 -- Which queue a kind belongs to.
 CREATE OR REPLACE FUNCTION public.inbox_section(_kind text) RETURNS text
 LANGUAGE sql IMMUTABLE SET search_path = public AS $$
   SELECT CASE
     WHEN _kind IN ('league_membership', 'league_payment', 'league_commitment',
-                   'league_contribution', 'passport_entry', 'league_exam_review') THEN 'league'
+                   'league_contribution', 'passport_entry', 'league_exam_review',
+                   'league_contact') THEN 'league'
     WHEN _kind IN ('psy_application', 'org_application', 'proposal_request',
                    'contact_message', 'support_ticket', 'data_request',
                    'payment_proof', 'webinar_payment', 'exam_payment', 'exam_review',
@@ -97,7 +104,13 @@ BEGIN
     SELECT 'contact_message', c.id, c.name, left(c.message, 600), c.email, NULL,
       c.created_at, NULL, NULL
     FROM public.contact_submissions c
-    WHERE _upsy AND c.created_at > now() - interval '120 days'
+    WHERE _upsy AND c.topic <> 'league' AND c.created_at > now() - interval '120 days'
+    UNION ALL
+    -- Messages sent from the League's public page go to League reviewers.
+    SELECT 'league_contact', c.id, c.name, left(c.message, 600), c.email, NULL,
+      c.created_at, NULL, NULL
+    FROM public.contact_submissions c
+    WHERE _league AND c.topic = 'league' AND c.created_at > now() - interval '120 days'
     UNION ALL
     SELECT 'support_ticket', s.id, s.subject, concat_ws(' · ', s.category, s.priority),
       NULL, NULL, coalesce(s.last_message_at, s.created_at), NULL, '/admin?tab=support'
@@ -270,6 +283,11 @@ BEGIN
       _title := 'Nouvelle demande de proposition';
       _body := concat_ws(' · ', NEW.organization_name, NEW.contact_name);
     WHEN 'contact_submissions' THEN
+      IF NEW.topic = 'league' THEN
+        PERFORM public.notify_league_staff('Nouveau message pour la Ligue',
+          concat_ws(' · ', NEW.name, left(NEW.message, 120)), '/inbox');
+        RETURN NEW;
+      END IF;
       _title := 'Nouveau message de contact';
       _body := concat_ws(' · ', NEW.name, left(NEW.message, 120));
     WHEN 'data_subject_requests' THEN

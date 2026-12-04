@@ -212,6 +212,18 @@ const PAGES: Record<string, { title: L3; description: L3 }> = {
       ar: "بريد واحد في الشهر: مقالات أخصائيي U.Psy والتكوينات القادمة والموضوع الذي تختاره. أرشيف كل الأعداد.",
     },
   },
+  "/ligue": {
+    title: {
+      fr: "LSSPM : Ligue des Spécialistes de la Santé Psychique et Mentale",
+      en: "LSSPM: League of Psychic and Mental Health Specialists",
+      ar: "LSSPM: رابطة المختصين في الصحة النفسية والعقلية",
+    },
+    description: {
+      fr: "La Ligue des spécialistes de la santé psychique et mentale : mission, pôles, certifications, formation continue, textes et contact.",
+      en: "The League of psychic and mental health specialists: mission, divisions, certifications, continuing education, texts and contact.",
+      ar: "رابطة المختصين في الصحة النفسية والعقلية: الرسالة، الأقطاب، الشهادات، التكوين المستمر، النصوص والتواصل.",
+    },
+  },
   "/learn/lsspm": {
     title: {
       fr: "Formation continue de la Ligue (LSSPM) avec U.Psy",

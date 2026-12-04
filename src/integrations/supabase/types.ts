@@ -2857,6 +2857,7 @@ export type Database = {
           message: string;
           name: string;
           phone: string | null;
+          topic: string;
         };
         Insert: {
           created_at?: string;
@@ -2865,6 +2866,7 @@ export type Database = {
           message: string;
           name: string;
           phone?: string | null;
+          topic?: string;
         };
         Update: {
           created_at?: string;
@@ -2873,6 +2875,7 @@ export type Database = {
           message?: string;
           name?: string;
           phone?: string | null;
+          topic?: string;
         };
         Relationships: [];
       };

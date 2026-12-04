@@ -41,6 +41,7 @@ export const GROUP_OF: Record<string, InboxGroup> = {
   league_contribution: "league",
   passport_entry: "league",
   league_exam_review: "league",
+  league_contact: "league",
 };
 
 export const GROUPS: InboxGroup[] = [

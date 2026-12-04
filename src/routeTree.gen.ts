@@ -29,6 +29,7 @@ import { Route as InboxRouteImport } from './routes/inbox'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as LeagueRouteImport } from './routes/league'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as LigueRouteImport } from './routes/ligue'
 import { Route as LsspmRouteImport } from './routes/lsspm'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as MentalPerformanceRouteImport } from './routes/mental-performance'
@@ -72,6 +73,7 @@ import { Route as LocaleInboxRouteImport } from './routes/$locale/inbox'
 import { Route as LocaleInstallRouteImport } from './routes/$locale/install'
 import { Route as LocaleLeagueRouteImport } from './routes/$locale/league'
 import { Route as LocaleLegalRouteImport } from './routes/$locale/legal'
+import { Route as LocaleLigueRouteImport } from './routes/$locale/ligue'
 import { Route as LocaleLsspmRouteImport } from './routes/$locale/lsspm'
 import { Route as LocaleMembershipRouteImport } from './routes/$locale/membership'
 import { Route as LocaleMentalPerformanceRouteImport } from './routes/$locale/mental-performance'
@@ -358,6 +360,11 @@ const LegalRoute = LegalRouteImport.update({
   path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LigueRoute = LigueRouteImport.update({
+  id: '/ligue',
+  path: '/ligue',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LsspmRoute = LsspmRouteImport.update({
   id: '/lsspm',
   path: '/lsspm',
@@ -571,6 +578,11 @@ const LocaleLeagueRoute = LocaleLeagueRouteImport.update({
 const LocaleLegalRoute = LocaleLegalRouteImport.update({
   id: '/$locale/legal',
   path: '/$locale/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleLigueRoute = LocaleLigueRouteImport.update({
+  id: '/$locale/ligue',
+  path: '/$locale/ligue',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleLsspmRoute = LocaleLsspmRouteImport.update({
@@ -1558,6 +1570,7 @@ export interface FileRoutesByFullPath {
   '/install': typeof InstallRoute
   '/league': typeof LeagueRoute
   '/legal': typeof LegalRoute
+  '/ligue': typeof LigueRoute
   '/lsspm': typeof LsspmRoute
   '/membership': typeof MembershipRoute
   '/mental-performance': typeof MentalPerformanceRoute
@@ -1600,6 +1613,7 @@ export interface FileRoutesByFullPath {
   '/$locale/install': typeof LocaleInstallRoute
   '/$locale/league': typeof LocaleLeagueRoute
   '/$locale/legal': typeof LocaleLegalRoute
+  '/$locale/ligue': typeof LocaleLigueRoute
   '/$locale/lsspm': typeof LocaleLsspmRoute
   '/$locale/membership': typeof LocaleMembershipRoute
   '/$locale/mental-performance': typeof LocaleMentalPerformanceRoute
@@ -1808,6 +1822,7 @@ export interface FileRoutesByTo {
   '/install': typeof InstallRoute
   '/league': typeof LeagueRoute
   '/legal': typeof LegalRoute
+  '/ligue': typeof LigueRoute
   '/lsspm': typeof LsspmRoute
   '/membership': typeof MembershipRoute
   '/mental-performance': typeof MentalPerformanceRoute
@@ -1850,6 +1865,7 @@ export interface FileRoutesByTo {
   '/$locale/install': typeof LocaleInstallRoute
   '/$locale/league': typeof LocaleLeagueRoute
   '/$locale/legal': typeof LocaleLegalRoute
+  '/$locale/ligue': typeof LocaleLigueRoute
   '/$locale/lsspm': typeof LocaleLsspmRoute
   '/$locale/membership': typeof LocaleMembershipRoute
   '/$locale/mental-performance': typeof LocaleMentalPerformanceRoute
@@ -2058,6 +2074,7 @@ export interface FileRoutesById {
   '/install': typeof InstallRoute
   '/league': typeof LeagueRoute
   '/legal': typeof LegalRoute
+  '/ligue': typeof LigueRoute
   '/lsspm': typeof LsspmRoute
   '/membership': typeof MembershipRoute
   '/mental-performance': typeof MentalPerformanceRoute
@@ -2100,6 +2117,7 @@ export interface FileRoutesById {
   '/$locale/install': typeof LocaleInstallRoute
   '/$locale/league': typeof LocaleLeagueRoute
   '/$locale/legal': typeof LocaleLegalRoute
+  '/$locale/ligue': typeof LocaleLigueRoute
   '/$locale/lsspm': typeof LocaleLsspmRoute
   '/$locale/membership': typeof LocaleMembershipRoute
   '/$locale/mental-performance': typeof LocaleMentalPerformanceRoute
@@ -2310,6 +2328,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/league'
     | '/legal'
+    | '/ligue'
     | '/lsspm'
     | '/membership'
     | '/mental-performance'
@@ -2352,6 +2371,7 @@ export interface FileRouteTypes {
     | '/$locale/install'
     | '/$locale/league'
     | '/$locale/legal'
+    | '/$locale/ligue'
     | '/$locale/lsspm'
     | '/$locale/membership'
     | '/$locale/mental-performance'
@@ -2560,6 +2580,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/league'
     | '/legal'
+    | '/ligue'
     | '/lsspm'
     | '/membership'
     | '/mental-performance'
@@ -2602,6 +2623,7 @@ export interface FileRouteTypes {
     | '/$locale/install'
     | '/$locale/league'
     | '/$locale/legal'
+    | '/$locale/ligue'
     | '/$locale/lsspm'
     | '/$locale/membership'
     | '/$locale/mental-performance'
@@ -2809,6 +2831,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/league'
     | '/legal'
+    | '/ligue'
     | '/lsspm'
     | '/membership'
     | '/mental-performance'
@@ -2851,6 +2874,7 @@ export interface FileRouteTypes {
     | '/$locale/install'
     | '/$locale/league'
     | '/$locale/legal'
+    | '/$locale/ligue'
     | '/$locale/lsspm'
     | '/$locale/membership'
     | '/$locale/mental-performance'
@@ -3060,6 +3084,7 @@ export interface RootRouteChildren {
   InstallRoute: typeof InstallRoute
   LeagueRoute: typeof LeagueRoute
   LegalRoute: typeof LegalRoute
+  LigueRoute: typeof LigueRoute
   LsspmRoute: typeof LsspmRoute
   MembershipRoute: typeof MembershipRoute
   MentalPerformanceRoute: typeof MentalPerformanceRoute
@@ -3102,6 +3127,7 @@ export interface RootRouteChildren {
   LocaleInstallRoute: typeof LocaleInstallRoute
   LocaleLeagueRoute: typeof LocaleLeagueRoute
   LocaleLegalRoute: typeof LocaleLegalRoute
+  LocaleLigueRoute: typeof LocaleLigueRoute
   LocaleLsspmRoute: typeof LocaleLsspmRoute
   LocaleMembershipRoute: typeof LocaleMembershipRoute
   LocaleMentalPerformanceRoute: typeof LocaleMentalPerformanceRoute
@@ -3423,6 +3449,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ligue': {
+      id: '/ligue'
+      path: '/ligue'
+      fullPath: '/ligue'
+      preLoaderRoute: typeof LigueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lsspm': {
       id: '/lsspm'
       path: '/lsspm'
@@ -3722,6 +3755,13 @@ declare module '@tanstack/react-router' {
       path: '/$locale/legal'
       fullPath: '/$locale/legal'
       preLoaderRoute: typeof LocaleLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/ligue': {
+      id: '/$locale/ligue'
+      path: '/$locale/ligue'
+      fullPath: '/$locale/ligue'
+      preLoaderRoute: typeof LocaleLigueRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/lsspm': {
@@ -5092,6 +5132,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstallRoute: InstallRoute,
   LeagueRoute: LeagueRoute,
   LegalRoute: LegalRoute,
+  LigueRoute: LigueRoute,
   LsspmRoute: LsspmRoute,
   MembershipRoute: MembershipRoute,
   MentalPerformanceRoute: MentalPerformanceRoute,
@@ -5134,6 +5175,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleInstallRoute: LocaleInstallRoute,
   LocaleLeagueRoute: LocaleLeagueRoute,
   LocaleLegalRoute: LocaleLegalRoute,
+  LocaleLigueRoute: LocaleLigueRoute,
   LocaleLsspmRoute: LocaleLsspmRoute,
   LocaleMembershipRoute: LocaleMembershipRoute,
   LocaleMentalPerformanceRoute: LocaleMentalPerformanceRoute,

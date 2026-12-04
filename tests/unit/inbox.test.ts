@@ -48,6 +48,7 @@ const KINDS = [
   "league_contribution",
   "passport_entry",
   "league_exam_review",
+  "league_contact",
 ];
 
 describe("inbox kinds", () => {

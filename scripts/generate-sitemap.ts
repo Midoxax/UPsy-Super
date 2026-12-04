@@ -60,6 +60,7 @@ const ROUTES: Entry[] = [
   { path: "/pricing", changefreq: "monthly", priority: "0.8" },
   { path: "/pricing-specialists", changefreq: "monthly", priority: "0.5" },
   { path: "/learn", changefreq: "weekly", priority: "0.6" },
+  { path: "/ligue", changefreq: "weekly", priority: "0.7" },
   { path: "/learn/lsspm", changefreq: "weekly", priority: "0.6" },
   { path: "/newsletter", changefreq: "monthly", priority: "0.5" },
   { path: "/exams", changefreq: "weekly", priority: "0.6" },

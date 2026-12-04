@@ -40,6 +40,9 @@ VALUES ('00000000-0000-0000-0000-0000000ab101', 'cand@inbox.test', 'Candidate On
        ('00000000-0000-0000-0000-0000000ab102', 'old@inbox.test', 'Already Approved', 'Fès', 'approved');
 INSERT INTO public.contact_submissions (id, name, email, message)
 VALUES ('00000000-0000-0000-0000-0000000ab201', 'Visitor', 'v@inbox.test', 'Bonjour, une question.');
+-- A message from the League's public page.
+INSERT INTO public.contact_submissions (id, name, email, message, topic)
+VALUES ('00000000-0000-0000-0000-0000000ab202', 'Confrère', 'c@inbox.test', 'Question pour la Ligue.', 'league');
 INSERT INTO public.league_contributions (id, user_id, kind, title, happened_on, status)
 VALUES ('00000000-0000-0000-0000-0000000ab301', '00000000-0000-0000-0000-0000000ab004',
         'event', 'Conférence au club', current_date, 'submitted');
@@ -56,13 +59,26 @@ SELECT pg_temp.expect(
   'a contact message alerts admins');
 SELECT pg_temp.expect(
   NOT EXISTS (SELECT 1 FROM public.notifications
-    WHERE user_id = '00000000-0000-0000-0000-0000000ab003' AND action_url = '/inbox'),
+    WHERE user_id = '00000000-0000-0000-0000-0000000ab003' AND action_url = '/inbox'
+      AND title <> 'Nouveau message pour la Ligue'),
   'League reviewers get no U.Psy alerts');
+SELECT pg_temp.expect(
+  (SELECT count(*) FROM public.notifications
+    WHERE user_id = '00000000-0000-0000-0000-0000000ab003'
+      AND title = 'Nouveau message pour la Ligue') = 1
+  AND NOT EXISTS (SELECT 1 FROM public.notifications
+    WHERE user_id = '00000000-0000-0000-0000-0000000ab001'
+      AND title = 'Nouveau message pour la Ligue'),
+  'a message for the League alerts League staff, not U.Psy admins');
 
 SET LOCAL ROLE authenticated;
 
 -- Admin sees the U.Psy queue only.
 SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000ab001');
+SELECT pg_temp.expect(
+  NOT EXISTS (SELECT 1 FROM public.inbox_items() WHERE item_id = '00000000-0000-0000-0000-0000000ab202'
+                AND section = 'upsy'),
+  'a message sent to the League stays out of the U.Psy queue');
 SELECT pg_temp.expect(
   EXISTS (SELECT 1 FROM public.inbox_items() WHERE item_id = '00000000-0000-0000-0000-0000000ab101'
             AND kind = 'psy_application' AND section = 'upsy'),
@@ -119,6 +135,10 @@ SELECT pg_temp.expect(
 SELECT pg_temp.expect(
   NOT EXISTS (SELECT 1 FROM public.inbox_items() WHERE section = 'upsy'),
   'League reviewer does not see U.Psy items');
+SELECT pg_temp.expect(
+  EXISTS (SELECT 1 FROM public.inbox_items() WHERE item_id = '00000000-0000-0000-0000-0000000ab202'
+            AND kind = 'league_contact' AND contact = 'c@inbox.test'),
+  'a message sent to the League reaches League reviewers');
 SELECT pg_temp.raises($$SELECT public.inbox_triage_set('psy_application',
   '00000000-0000-0000-0000-0000000ab101', NULL, true)$$,
   'League reviewer cannot triage U.Psy items');
