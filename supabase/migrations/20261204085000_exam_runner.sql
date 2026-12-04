@@ -308,7 +308,7 @@ BEGIN
   IF _used >= e.max_attempts THEN RAISE EXCEPTION 'no attempt left'; END IF;
 
   SELECT array_agg(id) INTO _ids FROM (
-    SELECT id FROM public.exam_questions WHERE exam_id = e.id AND is_active
+    SELECT id FROM public.exam_questions WHERE exam_id = e.id AND is_active AND pool = 'exam'
      ORDER BY random() LIMIT e.question_count) s;
   IF coalesce(array_length(_ids, 1), 0) < e.question_count THEN
     RAISE EXCEPTION 'question bank incomplete';

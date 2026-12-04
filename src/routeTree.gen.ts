@@ -228,6 +228,7 @@ import { Route as ApiPublicHealthzRouteImport } from './routes/api/public/health
 import { Route as ApiPublicRuntimeLogsRouteImport } from './routes/api/public/runtime-logs'
 import { Route as BookingRespondTokenRouteImport } from './routes/booking/respond/$token'
 import { Route as CenterCSlugRouteImport } from './routes/center/c/$slug'
+import { Route as ExamsPracticeExamIdRouteImport } from './routes/exams/practice/$examId'
 import { Route as LearnLiveIndexRouteImport } from './routes/learn/live/index'
 import { Route as LearnLiveIdRouteImport } from './routes/learn/live/$id'
 import { Route as LearnLiveManageRouteImport } from './routes/learn/live/manage'
@@ -239,6 +240,7 @@ import { Route as OpsWorkspaceDirectorRouteImport } from './routes/ops/$workspac
 import { Route as OpsWorkspaceTasksRouteImport } from './routes/ops/$workspace/tasks'
 import { Route as LocaleBookingRespondTokenRouteImport } from './routes/$locale/booking/respond/$token'
 import { Route as LocaleCenterCSlugRouteImport } from './routes/$locale/center/c/$slug'
+import { Route as LocaleExamsPracticeExamIdRouteImport } from './routes/$locale/exams/practice/$examId'
 import { Route as LocaleLearnLiveIndexRouteImport } from './routes/$locale/learn/live/index'
 import { Route as LocaleLearnLiveIdRouteImport } from './routes/$locale/learn/live/$id'
 import { Route as LocaleLearnLiveManageRouteImport } from './routes/$locale/learn/live/manage'
@@ -1381,6 +1383,11 @@ const CenterCSlugRoute = CenterCSlugRouteImport.update({
   path: '/center/c/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamsPracticeExamIdRoute = ExamsPracticeExamIdRouteImport.update({
+  id: '/exams/practice/$examId',
+  path: '/exams/practice/$examId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnLiveIndexRoute = LearnLiveIndexRouteImport.update({
   id: '/learn/live/',
   path: '/learn/live/',
@@ -1437,6 +1444,12 @@ const LocaleCenterCSlugRoute = LocaleCenterCSlugRouteImport.update({
   path: '/$locale/center/c/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleExamsPracticeExamIdRoute =
+  LocaleExamsPracticeExamIdRouteImport.update({
+    id: '/$locale/exams/practice/$examId',
+    path: '/$locale/exams/practice/$examId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LocaleLearnLiveIndexRoute = LocaleLearnLiveIndexRouteImport.update({
   id: '/$locale/learn/live/',
   path: '/$locale/learn/live/',
@@ -1729,6 +1742,7 @@ export interface FileRoutesByFullPath {
   '/api/public/runtime-logs': typeof ApiPublicRuntimeLogsRoute
   '/booking/respond/$token': typeof BookingRespondTokenRoute
   '/center/c/$slug': typeof CenterCSlugRoute
+  '/exams/practice/$examId': typeof ExamsPracticeExamIdRoute
   '/learn/live/$id': typeof LearnLiveIdRoute
   '/learn/live/manage': typeof LearnLiveManageRouteWithChildren
   '/learn/trainings/$slug': typeof LearnTrainingsSlugRoute
@@ -1755,6 +1769,7 @@ export interface FileRoutesByFullPath {
   '/ops/$workspace/': typeof OpsWorkspaceIndexRoute
   '/$locale/booking/respond/$token': typeof LocaleBookingRespondTokenRoute
   '/$locale/center/c/$slug': typeof LocaleCenterCSlugRoute
+  '/$locale/exams/practice/$examId': typeof LocaleExamsPracticeExamIdRoute
   '/$locale/learn/live/$id': typeof LocaleLearnLiveIdRoute
   '/$locale/learn/live/manage': typeof LocaleLearnLiveManageRouteWithChildren
   '/$locale/learn/trainings/$slug': typeof LocaleLearnTrainingsSlugRoute
@@ -1976,6 +1991,7 @@ export interface FileRoutesByTo {
   '/api/public/runtime-logs': typeof ApiPublicRuntimeLogsRoute
   '/booking/respond/$token': typeof BookingRespondTokenRoute
   '/center/c/$slug': typeof CenterCSlugRoute
+  '/exams/practice/$examId': typeof ExamsPracticeExamIdRoute
   '/learn/live/$id': typeof LearnLiveIdRoute
   '/learn/live/manage': typeof LearnLiveManageRouteWithChildren
   '/learn/trainings/$slug': typeof LearnTrainingsSlugRoute
@@ -2002,6 +2018,7 @@ export interface FileRoutesByTo {
   '/ops/$workspace': typeof OpsWorkspaceIndexRoute
   '/$locale/booking/respond/$token': typeof LocaleBookingRespondTokenRoute
   '/$locale/center/c/$slug': typeof LocaleCenterCSlugRoute
+  '/$locale/exams/practice/$examId': typeof LocaleExamsPracticeExamIdRoute
   '/$locale/learn/live/$id': typeof LocaleLearnLiveIdRoute
   '/$locale/learn/live/manage': typeof LocaleLearnLiveManageRouteWithChildren
   '/$locale/learn/trainings/$slug': typeof LocaleLearnTrainingsSlugRoute
@@ -2225,6 +2242,7 @@ export interface FileRoutesById {
   '/api/public/runtime-logs': typeof ApiPublicRuntimeLogsRoute
   '/booking/respond/$token': typeof BookingRespondTokenRoute
   '/center/c/$slug': typeof CenterCSlugRoute
+  '/exams/practice/$examId': typeof ExamsPracticeExamIdRoute
   '/learn/live/$id': typeof LearnLiveIdRoute
   '/learn/live/manage': typeof LearnLiveManageRouteWithChildren
   '/learn/trainings/$slug': typeof LearnTrainingsSlugRoute
@@ -2251,6 +2269,7 @@ export interface FileRoutesById {
   '/ops/$workspace/': typeof OpsWorkspaceIndexRoute
   '/$locale/booking/respond/$token': typeof LocaleBookingRespondTokenRoute
   '/$locale/center/c/$slug': typeof LocaleCenterCSlugRoute
+  '/$locale/exams/practice/$examId': typeof LocaleExamsPracticeExamIdRoute
   '/$locale/learn/live/$id': typeof LocaleLearnLiveIdRoute
   '/$locale/learn/live/manage': typeof LocaleLearnLiveManageRouteWithChildren
   '/$locale/learn/trainings/$slug': typeof LocaleLearnTrainingsSlugRoute
@@ -2475,6 +2494,7 @@ export interface FileRouteTypes {
     | '/api/public/runtime-logs'
     | '/booking/respond/$token'
     | '/center/c/$slug'
+    | '/exams/practice/$examId'
     | '/learn/live/$id'
     | '/learn/live/manage'
     | '/learn/trainings/$slug'
@@ -2501,6 +2521,7 @@ export interface FileRouteTypes {
     | '/ops/$workspace/'
     | '/$locale/booking/respond/$token'
     | '/$locale/center/c/$slug'
+    | '/$locale/exams/practice/$examId'
     | '/$locale/learn/live/$id'
     | '/$locale/learn/live/manage'
     | '/$locale/learn/trainings/$slug'
@@ -2722,6 +2743,7 @@ export interface FileRouteTypes {
     | '/api/public/runtime-logs'
     | '/booking/respond/$token'
     | '/center/c/$slug'
+    | '/exams/practice/$examId'
     | '/learn/live/$id'
     | '/learn/live/manage'
     | '/learn/trainings/$slug'
@@ -2748,6 +2770,7 @@ export interface FileRouteTypes {
     | '/ops/$workspace'
     | '/$locale/booking/respond/$token'
     | '/$locale/center/c/$slug'
+    | '/$locale/exams/practice/$examId'
     | '/$locale/learn/live/$id'
     | '/$locale/learn/live/manage'
     | '/$locale/learn/trainings/$slug'
@@ -2970,6 +2993,7 @@ export interface FileRouteTypes {
     | '/api/public/runtime-logs'
     | '/booking/respond/$token'
     | '/center/c/$slug'
+    | '/exams/practice/$examId'
     | '/learn/live/$id'
     | '/learn/live/manage'
     | '/learn/trainings/$slug'
@@ -2996,6 +3020,7 @@ export interface FileRouteTypes {
     | '/ops/$workspace/'
     | '/$locale/booking/respond/$token'
     | '/$locale/center/c/$slug'
+    | '/$locale/exams/practice/$examId'
     | '/$locale/learn/live/$id'
     | '/$locale/learn/live/manage'
     | '/$locale/learn/trainings/$slug'
@@ -3219,6 +3244,7 @@ export interface RootRouteChildren {
   ApiPublicRuntimeLogsRoute: typeof ApiPublicRuntimeLogsRoute
   BookingRespondTokenRoute: typeof BookingRespondTokenRoute
   CenterCSlugRoute: typeof CenterCSlugRoute
+  ExamsPracticeExamIdRoute: typeof ExamsPracticeExamIdRoute
   LearnLiveIdRoute: typeof LearnLiveIdRoute
   LearnLiveManageRoute: typeof LearnLiveManageRouteWithChildren
   LearnTrainingsSlugRoute: typeof LearnTrainingsSlugRoute
@@ -3241,6 +3267,7 @@ export interface RootRouteChildren {
   LearnTrainingsIndexRoute: typeof LearnTrainingsIndexRoute
   LocaleBookingRespondTokenRoute: typeof LocaleBookingRespondTokenRoute
   LocaleCenterCSlugRoute: typeof LocaleCenterCSlugRoute
+  LocaleExamsPracticeExamIdRoute: typeof LocaleExamsPracticeExamIdRoute
   LocaleLearnLiveIdRoute: typeof LocaleLearnLiveIdRoute
   LocaleLearnLiveManageRoute: typeof LocaleLearnLiveManageRouteWithChildren
   LocaleLearnTrainingsSlugRoute: typeof LocaleLearnTrainingsSlugRoute
@@ -4789,6 +4816,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CenterCSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exams/practice/$examId': {
+      id: '/exams/practice/$examId'
+      path: '/exams/practice/$examId'
+      fullPath: '/exams/practice/$examId'
+      preLoaderRoute: typeof ExamsPracticeExamIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/live/': {
       id: '/learn/live/'
       path: '/learn/live'
@@ -4864,6 +4898,13 @@ declare module '@tanstack/react-router' {
       path: '/$locale/center/c/$slug'
       fullPath: '/$locale/center/c/$slug'
       preLoaderRoute: typeof LocaleCenterCSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/exams/practice/$examId': {
+      id: '/$locale/exams/practice/$examId'
+      path: '/$locale/exams/practice/$examId'
+      fullPath: '/$locale/exams/practice/$examId'
+      preLoaderRoute: typeof LocaleExamsPracticeExamIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/learn/live/': {
@@ -5239,6 +5280,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicRuntimeLogsRoute: ApiPublicRuntimeLogsRoute,
   BookingRespondTokenRoute: BookingRespondTokenRoute,
   CenterCSlugRoute: CenterCSlugRoute,
+  ExamsPracticeExamIdRoute: ExamsPracticeExamIdRoute,
   LearnLiveIdRoute: LearnLiveIdRoute,
   LearnLiveManageRoute: LearnLiveManageRouteWithChildren,
   LearnTrainingsSlugRoute: LearnTrainingsSlugRoute,
@@ -5261,6 +5303,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnTrainingsIndexRoute: LearnTrainingsIndexRoute,
   LocaleBookingRespondTokenRoute: LocaleBookingRespondTokenRoute,
   LocaleCenterCSlugRoute: LocaleCenterCSlugRoute,
+  LocaleExamsPracticeExamIdRoute: LocaleExamsPracticeExamIdRoute,
   LocaleLearnLiveIdRoute: LocaleLearnLiveIdRoute,
   LocaleLearnLiveManageRoute: LocaleLearnLiveManageRouteWithChildren,
   LocaleLearnTrainingsSlugRoute: LocaleLearnTrainingsSlugRoute,

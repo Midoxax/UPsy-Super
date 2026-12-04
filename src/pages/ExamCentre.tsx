@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Target,
   XCircle,
+  Zap,
 } from "lucide-react";
 import { toast } from "sonner";
 import SEOHead from "@/components/SEOHead";
@@ -44,6 +45,7 @@ import {
   type StepState,
 } from "@/lib/exams/exams";
 import { useExamCopy, type ExamCopy } from "@/lib/exams/copy";
+import { usePracticeCopy } from "@/lib/exams/practice-copy";
 
 const ACCENT = {
   upsy: { fg: "#7a1f2b", soft: "rgba(122,31,43,0.08)" },
@@ -245,6 +247,7 @@ function ExamCard({
   signedIn: boolean;
 }) {
   const accent = ACCENT[e.organizer] ?? ACCENT.upsy;
+  const practiceCopy = usePracticeCopy();
   const steps = journey(e);
   const reg = currentRegistration(e);
   const checks = checklist(e);
@@ -291,6 +294,14 @@ function ExamCard({
           <span className="rounded-full border px-2.5 py-1">
             {c.level[e.level]}
           </span>
+          <Link
+            to={`/exams/practice/${e.id}`}
+            className="ms-auto inline-flex items-center gap-1.5 rounded-full border-2 border-b-4 bg-background px-3 py-1 font-bold transition active:translate-y-0.5 active:border-b-2"
+            style={{ borderColor: accent.fg, color: accent.fg }}
+          >
+            <Zap className="h-3.5 w-3.5 fill-current" aria-hidden />
+            {practiceCopy.practice}
+          </Link>
         </div>
         <h2 className="mt-3 text-xl md:text-2xl font-bold font-[Outfit] leading-snug">
           {title}

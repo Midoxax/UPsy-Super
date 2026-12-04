@@ -236,7 +236,7 @@ const PAGES: Record<string, { title: L3; description: L3 }> = {
 
 // Signed-in or one-off pages: never in search results.
 const PRIVATE =
-  /^\/(dashboard|admin|ops|auth|my-space|notifications|intake|session|booking|b|invite|unsubscribe|publish-profile|crew|inbox|newsletter\/confirm|reset-password|league|passport|card|center\/progress|apply\/wizard|video|exams\/[0-9a-f-]{36})(\/|$)/;
+  /^\/(dashboard|admin|ops|auth|my-space|notifications|intake|session|booking|b|invite|unsubscribe|publish-profile|crew|inbox|newsletter\/confirm|reset-password|league|passport|card|center\/progress|apply\/wizard|video|exams\/(practice\/)?[0-9a-f-]{36})(\/|$)/;
 
 const LOCALES = ["fr", "ar", "ber"] as const;
 

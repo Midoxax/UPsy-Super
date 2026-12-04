@@ -610,7 +610,7 @@ function Intro({
           className="w-full"
           disabled={!agreed}
           onClick={onStart}
-          style={{ background: ACCENT.upsy }}
+          style={{ color: "#fff", background: ACCENT.upsy }}
         >
           {c.start}
         </Button>
@@ -812,13 +812,16 @@ function Runner({
             </Button>
             <div className="flex-1" />
             {last ? (
-              <Button onClick={onSubmit} style={{ background: accent }}>
+              <Button
+                onClick={onSubmit}
+                style={{ color: "#fff", background: accent }}
+              >
                 {c.submit}
               </Button>
             ) : (
               <Button
                 onClick={() => setIdx(idx + 1)}
-                style={{ background: accent }}
+                style={{ color: "#fff", background: accent }}
               >
                 <span className="hidden sm:inline">{c.next}</span>
                 <ArrowRight className="ms-1.5 h-4 w-4 rtl:rotate-180" />
@@ -978,7 +981,7 @@ function Result({ c, p, title }: { c: RunnerCopy; p: Payload; title: string }) {
             <Link to="/exams">{c.back}</Link>
           </Button>
           {p.certificate && (
-            <Button asChild style={{ background: GREEN }}>
+            <Button asChild style={{ color: "#fff", background: GREEN }}>
               <Link to="/my-space">{c.result.viewCerts}</Link>
             </Button>
           )}

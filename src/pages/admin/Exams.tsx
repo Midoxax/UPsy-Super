@@ -847,6 +847,9 @@ function QuestionBank({ exam }: { exam: ExamRow }) {
       ).data ?? [],
   });
   const [text, setText] = useState("");
+  // Exam questions are drawn for the certification; practice questions are
+  // served in practice mode only. The two never mix.
+  const [pool, setPool] = useState<"exam" | "practice">("exam");
   const parsed = useMemo(() => parseQuestions(text), [text]);
   const [editing, setEditing] = useState<{ id: string; text: string } | null>(
     null,
@@ -858,7 +861,11 @@ function QuestionBank({ exam }: { exam: ExamRow }) {
 
   const add = useMutation({
     mutationFn: async () => {
-      const rows = parsed.questions.map((q) => ({ ...q, exam_id: exam.id }));
+      const rows = parsed.questions.map((q) => ({
+        ...q,
+        exam_id: exam.id,
+        pool,
+      }));
       const { error } = await supabase.from("exam_questions").insert(rows);
       if (error) throw error;
     },
@@ -895,7 +902,11 @@ function QuestionBank({ exam }: { exam: ExamRow }) {
     onError: fail,
   });
 
-  const active = questions.data?.filter((q) => q.is_active).length ?? 0;
+  const active =
+    questions.data?.filter((q) => q.is_active && q.pool === "exam").length ?? 0;
+  const practice =
+    questions.data?.filter((q) => q.is_active && q.pool === "practice")
+      .length ?? 0;
   const saveEdit = () => {
     if (!editing) return;
     const { questions: qs, errors } = parseQuestions(editing.text);
@@ -909,7 +920,8 @@ function QuestionBank({ exam }: { exam: ExamRow }) {
       <p className="text-sm">
         <span className="font-semibold">{active}</span> active question(s); each
         attempt draws{" "}
-        <span className="font-semibold">{exam.question_count}</span> at random.
+        <span className="font-semibold">{exam.question_count}</span> at random.{" "}
+        <span className="font-semibold">{practice}</span> practice question(s).
         {active < exam.question_count && (
           <span className="text-destructive">
             {" "}
@@ -922,6 +934,21 @@ function QuestionBank({ exam }: { exam: ExamRow }) {
         <Label htmlFor="bulk-questions" className="font-semibold">
           Add questions
         </Label>
+        <div className="flex gap-1" role="radiogroup" aria-label="Pool">
+          {(["exam", "practice"] as const).map((p) => (
+            <Button
+              key={p}
+              type="button"
+              size="sm"
+              variant={pool === p ? "default" : "outline"}
+              role="radio"
+              aria-checked={pool === p}
+              onClick={() => setPool(p)}
+            >
+              {p === "exam" ? "Exam bank" : "Practice (shown with answers)"}
+            </Button>
+          ))}
+        </div>
         <p className="text-xs text-muted-foreground">
           One question per block, a blank line between blocks. Start with{" "}
           <code>[Section]</code> if you like, mark right options with{" "}
@@ -1006,6 +1033,11 @@ function QuestionBank({ exam }: { exam: ExamRow }) {
                       <span className="text-muted-foreground me-1">
                         {i + 1}.
                       </span>
+                      {q.pool === "practice" && (
+                        <span className="me-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-900">
+                          practice
+                        </span>
+                      )}
                       {q.section && (
                         <span className="me-1 rounded bg-muted px-1.5 py-0.5 text-xs">
                           {q.section}

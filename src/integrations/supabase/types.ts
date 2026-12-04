@@ -5035,6 +5035,7 @@ export type Database = {
       };
       exam_questions: {
         Row: {
+          pool: string;
           id: string;
           exam_id: string;
           section: string | null;
@@ -5051,6 +5052,7 @@ export type Database = {
           updated_at: string;
         };
         Insert: {
+          pool?: string;
           id?: string;
           exam_id: string;
           section?: string | null;
@@ -5067,6 +5069,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          pool?: string;
           id?: string;
           exam_id?: string;
           section?: string | null;
@@ -9919,6 +9922,12 @@ export type Database = {
         Args: { _attempt: string; _validate: boolean; _note?: string };
         Returns: string;
       };
+      practice_next: { Args: { _exam: string; _n?: number }; Returns: Json };
+      practice_answer: {
+        Args: { _question: string; _choice: string[] };
+        Returns: Json;
+      };
+      practice_stats: { Args: Record<PropertyKey, never>; Returns: Json };
       exam_bank_size: { Args: { _exam: string }; Returns: number };
       exam_window_roster: {
         Args: { _window: string };

@@ -324,7 +324,9 @@ const AppShell = () => {
   // to wander off into, nothing between the candidate and the paper).
   const isOps =
     location.pathname.startsWith("/ops") ||
-    /^(\/[a-z]{2,3})?\/exams\/[0-9a-f-]{36}$/.test(location.pathname);
+    /^(\/[a-z]{2,3})?\/exams\/(practice\/)?[0-9a-f-]{36}$/.test(
+      location.pathname,
+    );
 
   // Update body data-theme attribute based on current route
   useEffect(() => {
