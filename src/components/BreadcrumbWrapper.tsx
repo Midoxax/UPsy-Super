@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { useRouter } from "@tanstack/react-router";
 import { useLocation, Link } from "@/lib/router-compat";
 import {
   Home,
@@ -30,6 +31,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/contexts/LocaleContext";
 import { stripLocalePrefix, addLocalePrefix } from "@/lib/i18n/utils";
+import { BRAND, seoForPath } from "@/lib/seo/meta";
 
 const breadcrumbConfig: Record<
   string,
@@ -97,6 +99,11 @@ export function BreadcrumbWrapper() {
   const location = useLocation();
   const isMobile = useIsMobile();
   const { locale, t } = useLocale();
+  const router = useRouter();
+  // A parent segment is only a crumb when it is a page of its own: "/booking"
+  // or "/campaigns" exist only as prefixes, and linking them would 404.
+  const routes = router.routesByPath as unknown as Record<string, unknown>;
+  const isPage = (path: string) => !!(routes[path] || routes[path + "/"]);
 
   const cleanPath = stripLocalePrefix(location.pathname);
 
@@ -106,7 +113,8 @@ export function BreadcrumbWrapper() {
     cleanPath === "/" ||
     cleanPath === "/404" ||
     cleanPath === "/pitch" ||
-    cleanPath.startsWith("/crew/")
+    cleanPath.startsWith("/crew/") ||
+    cleanPath.startsWith("/admin/exams/room/")
   ) {
     return null;
   }
@@ -124,6 +132,7 @@ export function BreadcrumbWrapper() {
 
     segments.forEach((segment, index) => {
       const path = "/" + segments.slice(0, index + 1).join("/");
+      if (index < segments.length - 1 && !isPage(path)) return;
       const config = breadcrumbConfig[path];
 
       if (config) {
@@ -134,10 +143,14 @@ export function BreadcrumbWrapper() {
           color: config.color,
         });
       } else {
+        // The page's curated title in this language ("سياسة الخصوصية", not
+        // "Privacy"), up to any subtitle; else the URL segment.
+        const seo = seoForPath(addLocalePrefix(path, locale));
         crumbs.push({
-          label:
-            segment.charAt(0).toUpperCase() +
-            segment.slice(1).replace(/-/g, " "),
+          label: seo.curated
+            ? seo.title.replace(BRAND, "").split(/\s*:\s/)[0]
+            : segment.charAt(0).toUpperCase() +
+              segment.slice(1).replace(/-/g, " "),
           href: addLocalePrefix(path, locale),
           icon: FileText,
           color: "text-u-gray-400",

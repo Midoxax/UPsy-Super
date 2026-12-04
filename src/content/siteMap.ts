@@ -78,10 +78,6 @@ export const SITE_MAP: SiteGroup[] = [
         },
       },
       {
-        path: "/assessments",
-        label: { en: "Assessments", fr: "Évaluations", ar: "الاختبارات" },
-      },
-      {
         path: "/ai-assistant",
         label: {
           en: "Nour, AI assistant",

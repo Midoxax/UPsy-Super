@@ -7,6 +7,8 @@ import AssessmentsDesk from "@/components/recruitment/AssessmentsDesk";
 import { useBatteryCopy } from "@/lib/recruitment/batteryCopy";
 import { useEngagementCopy } from "@/lib/league/engagementCopy";
 import LsspmLogo from "@/components/league/LsspmLogo";
+import { Link } from "@/lib/router-compat";
+import { useInboxCopy } from "@/lib/inbox/copy";
 import PassportDesk from "@/components/league/PassportDesk";
 import InterviewsDesk from "@/components/league/InterviewsDesk";
 import InterviewInviteForm from "@/components/league/InterviewInviteForm";
@@ -220,6 +222,7 @@ function scoreTone(n: number | null) {
 }
 
 export default function LeaguePortal() {
+  const inboxCopy = useInboxCopy();
   const { locale } = useLocale();
   const c = locale === "en" ? COPY.en : COPY.fr;
   const { isLeague, loading: roleLoading } = useUserRole();
@@ -316,7 +319,12 @@ export default function LeaguePortal() {
         <Badge className="bg-primary/10 text-primary border-primary/20">
           {withLogo("LSSPM × U.Psy", "h-[1.3em] ml-0.5")}
         </Badge>
-        <h1 className="text-h1">{c.title}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-h1">{c.title}</h1>
+          <Button size="sm" variant="outline" asChild>
+            <Link to="/inbox">{inboxCopy.title}</Link>
+          </Button>
+        </div>
         <p className="text-muted-foreground max-w-3xl">{c.subtitle}</p>
         <p className="text-xs text-muted-foreground flex gap-2 max-w-3xl">
           <ShieldCheck className="w-4 h-4 text-primary shrink-0" />

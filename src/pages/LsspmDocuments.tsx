@@ -9,7 +9,7 @@ import type { Commitment, LegalText } from "@/content/lsspm/types";
 import { CONFIDENTIALITY, ETHICS, HONOUR } from "@/content/lsspm/commitments";
 
 type Doc = "reglement" | "honour" | "ethics" | "confidentiality";
-type Lang = "fr" | "en";
+type Lang = "fr" | "en" | "ar";
 
 const UI = {
   fr: {
@@ -25,6 +25,7 @@ const UI = {
     legalize:
       "À imprimer, signer et faire légaliser (signature légalisée), puis à déposer depuis votre tableau de bord.",
     article: "Article",
+    official: "",
   },
   en: {
     title: "League documents",
@@ -39,6 +40,23 @@ const UI = {
     legalize:
       "Print, sign and have the signature legalised, then upload it from your dashboard.",
     article: "Article",
+    official: "",
+  },
+  ar: {
+    title: "وثائق الرابطة",
+    tabs: {
+      reglement: "النظام الداخلي",
+      honour: "التصريح بالشرف",
+      ethics: "ميثاق الأخلاقيات",
+      confidentiality: "التزام المكتب",
+    } as Record<Doc, string>,
+    print: "طباعة / PDF",
+    arabic: "النص الأصلي بالعربية (PDF)",
+    legalize:
+      "يُطبع ويوقَّع ويُصادَق على التوقيع، ثم يُرفع من لوحة التحكم الخاصة بك.",
+    article: "المادة",
+    official:
+      "النص الرسمي لهذه الوثيقة محرَّر بالعربية ومتاح بصيغة PDF أدناه. الترجمتان الفرنسية والإنجليزية متاحتان للاطلاع.",
   },
 };
 
@@ -50,7 +68,9 @@ const ARABIC: Partial<Record<Doc, string>> = {
 /** Public page: the League's rules, declarations and charter, FR / EN. */
 export default function LsspmDocuments() {
   const { locale } = useLocale();
-  const [lang, setLang] = useState<Lang>(locale === "en" ? "en" : "fr");
+  const [lang, setLang] = useState<Lang>(
+    locale === "en" ? "en" : locale === "ar" ? "ar" : "fr",
+  );
   const [doc, setDoc] = useState<Doc>("reglement");
   const [reglement, setReglement] = useState<LegalText | null>(null);
   const u = UI[lang];
@@ -60,6 +80,7 @@ export default function LsspmDocuments() {
     if (d && d in UI.fr.tabs) setDoc(d as Doc);
   }, []);
   useEffect(() => {
+    if (lang === "ar") return; // the official Arabic text is the PDF
     (lang === "en"
       ? import("@/content/lsspm/reglement.en")
       : import("@/content/lsspm/reglement.fr")
@@ -71,9 +92,11 @@ export default function LsspmDocuments() {
       ? HONOUR[lang]
       : doc === "ethics"
         ? ETHICS[lang]
-        : doc === "confidentiality"
+        : doc === "confidentiality" && lang !== "ar"
           ? CONFIDENTIALITY[lang]
           : null;
+  // Arabic originals exist for these: show them rather than a re-translation.
+  const officialPdf = lang === "ar" ? ARABIC[doc] : undefined;
 
   return (
     <>
@@ -82,7 +105,11 @@ export default function LsspmDocuments() {
         title={`${u.title} | LSSPM`}
         description={LEAGUE_NAME}
       />
-      <div className="container-custom py-8 md:py-12 max-w-3xl space-y-6">
+      <div
+        className="container-custom py-8 md:py-12 max-w-3xl space-y-6"
+        dir={lang === "ar" ? "rtl" : "ltr"}
+        lang={lang}
+      >
         <header className="flex items-center gap-4 print:mb-6">
           <LsspmLogo className="h-16 w-16 shrink-0" />
           <div>
@@ -104,7 +131,7 @@ export default function LsspmDocuments() {
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2 print:hidden">
-          {(["fr", "en"] as const).map((l) => (
+          {(["fr", "en", "ar"] as const).map((l) => (
             <Button
               key={l}
               size="sm"
@@ -126,7 +153,19 @@ export default function LsspmDocuments() {
           )}
         </div>
 
-        {doc === "reglement" && reglement && <Legal t={reglement} u={u} />}
+        {officialPdf && (
+          <div className="rounded-u-md border border-border/60 bg-card p-5 space-y-3">
+            <p className="text-sm">{u.official}</p>
+            <Button asChild>
+              <a href={officialPdf} download>
+                <Download className="h-4 w-4 me-1" /> {u.arabic}
+              </a>
+            </Button>
+          </div>
+        )}
+        {doc === "reglement" && !officialPdf && reglement && (
+          <Legal t={reglement} u={u} />
+        )}
         {commitment && (
           <CommitmentView
             c={commitment}

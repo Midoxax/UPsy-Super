@@ -41,7 +41,8 @@
   },
   "overrides": {
     "rolldown": "1.2.1",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
+    "cross-spawn": "7.1.2",
     "source-map-js": "1.2.2"
   },
   "dependencies": {
