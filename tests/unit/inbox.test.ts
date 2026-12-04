@@ -38,6 +38,7 @@ const KINDS = [
   "data_request",
   "payment_proof",
   "webinar_payment",
+  "exam_payment",
   "publication_order",
   "recruitment_file",
   "league_membership",

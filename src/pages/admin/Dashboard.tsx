@@ -969,6 +969,7 @@ const AdminDashboard = () => {
 // Everything an admin runs lives here or one click away.
 const ADMIN_TOOLS = [
   { to: "/inbox", label: "Inbox (everything waiting)" },
+  { to: "/admin/exams", label: "Exams & certification" },
   { to: "/admin/applications", label: "Psychologist applications" },
   { to: "/admin/crm", label: "CRM workspace" },
   { to: "/admin/finance", label: "Finance workspace" },

@@ -37,8 +37,8 @@ LANGUAGE sql IMMUTABLE SET search_path = public AS $$
                    'league_contribution', 'passport_entry') THEN 'league'
     WHEN _kind IN ('psy_application', 'org_application', 'proposal_request',
                    'contact_message', 'support_ticket', 'data_request',
-                   'payment_proof', 'webinar_payment', 'publication_order',
-                   'recruitment_file') THEN 'upsy'
+                   'payment_proof', 'webinar_payment', 'exam_payment',
+                   'publication_order', 'recruitment_file') THEN 'upsy'
     ELSE NULL END
 $$;
 
@@ -123,6 +123,15 @@ BEGIN
     JOIN public.live_classes lc ON lc.id = lr.class_id
     LEFT JOIN public.profiles pr1 ON pr1.id = lr.user_id
     WHERE _upsy AND lr.payment_status = 'submitted' AND lr.cancelled_at IS NULL
+    UNION ALL
+    SELECT 'exam_payment', er.id, coalesce(pr8.full_name, 'Inscription à un examen'),
+      concat_ws(' · ', ex.title, er.payer_reference), NULL, er.amount_mad,
+      er.registered_at, ew.opens_at, '/admin/exams'
+    FROM public.exam_registrations er
+    JOIN public.exams ex ON ex.id = er.exam_id
+    JOIN public.exam_windows ew ON ew.id = er.window_id
+    LEFT JOIN public.profiles pr8 ON pr8.id = er.user_id
+    WHERE _upsy AND er.payment_status = 'submitted' AND er.cancelled_at IS NULL
     UNION ALL
     SELECT 'publication_order', po.id, coalesce(po.ship_name, 'Commande de publication'),
       concat_ws(' · ', po.quantity || ' × ' || po.format, po.ship_city, po.pay_reference), NULL,

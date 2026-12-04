@@ -4904,6 +4904,288 @@ export type Database = {
           },
         ];
       };
+      exams: {
+        Row: {
+          id: string;
+          slug: string;
+          organizer: string;
+          title: string;
+          title_ar: string | null;
+          title_en: string | null;
+          description: string | null;
+          description_ar: string | null;
+          description_en: string | null;
+          criteria: string | null;
+          criteria_ar: string | null;
+          criteria_en: string | null;
+          level: string;
+          profiles_allowed: string[];
+          league_members_only: boolean;
+          training_id: string | null;
+          training_rule: string;
+          duration_minutes: number;
+          question_count: number;
+          pass_mark_pct: number;
+          max_attempts: number;
+          price_mad: number;
+          member_price_mad: number | null;
+          validity_months: number | null;
+          cpd_hours: number | null;
+          is_published: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          slug: string;
+          organizer?: string;
+          title: string;
+          title_ar?: string | null;
+          title_en?: string | null;
+          description?: string | null;
+          description_ar?: string | null;
+          description_en?: string | null;
+          criteria?: string | null;
+          criteria_ar?: string | null;
+          criteria_en?: string | null;
+          level?: string;
+          profiles_allowed?: string[];
+          league_members_only?: boolean;
+          training_id?: string | null;
+          training_rule?: string;
+          duration_minutes?: number;
+          question_count?: number;
+          pass_mark_pct?: number;
+          max_attempts?: number;
+          price_mad?: number;
+          member_price_mad?: number | null;
+          validity_months?: number | null;
+          cpd_hours?: number | null;
+          is_published?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          slug?: string;
+          organizer?: string;
+          title?: string;
+          title_ar?: string | null;
+          title_en?: string | null;
+          description?: string | null;
+          description_ar?: string | null;
+          description_en?: string | null;
+          criteria?: string | null;
+          criteria_ar?: string | null;
+          criteria_en?: string | null;
+          level?: string;
+          profiles_allowed?: string[];
+          league_members_only?: boolean;
+          training_id?: string | null;
+          training_rule?: string;
+          duration_minutes?: number;
+          question_count?: number;
+          pass_mark_pct?: number;
+          max_attempts?: number;
+          price_mad?: number;
+          member_price_mad?: number | null;
+          validity_months?: number | null;
+          cpd_hours?: number | null;
+          is_published?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      exam_windows: {
+        Row: {
+          id: string;
+          exam_id: string;
+          label: string | null;
+          opens_at: string;
+          closes_at: string;
+          registration_closes_at: string | null;
+          capacity: number | null;
+          is_published: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          exam_id: string;
+          label?: string | null;
+          opens_at: string;
+          closes_at: string;
+          registration_closes_at?: string | null;
+          capacity?: number | null;
+          is_published?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          exam_id?: string;
+          label?: string | null;
+          opens_at?: string;
+          closes_at?: string;
+          registration_closes_at?: string | null;
+          capacity?: number | null;
+          is_published?: boolean;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      exam_questions: {
+        Row: {
+          id: string;
+          exam_id: string;
+          section: string | null;
+          kind: string;
+          prompt: string;
+          prompt_ar: string | null;
+          prompt_en: string | null;
+          options: Json;
+          correct: string[];
+          explanation: string | null;
+          points: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          exam_id: string;
+          section?: string | null;
+          kind?: string;
+          prompt: string;
+          prompt_ar?: string | null;
+          prompt_en?: string | null;
+          options: Json;
+          correct: string[];
+          explanation?: string | null;
+          points?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          exam_id?: string;
+          section?: string | null;
+          kind?: string;
+          prompt?: string;
+          prompt_ar?: string | null;
+          prompt_en?: string | null;
+          options?: Json;
+          correct?: string[];
+          explanation?: string | null;
+          points?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      exam_registrations: {
+        Row: {
+          id: string;
+          exam_id: string;
+          window_id: string;
+          user_id: string;
+          amount_mad: number;
+          payment_status: string;
+          payer_reference: string | null;
+          payment_note: string | null;
+          payment_verified_by: string | null;
+          payment_verified_at: string | null;
+          receipt_number: string | null;
+          registered_at: string;
+          cancelled_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          exam_id: string;
+          window_id: string;
+          user_id: string;
+          amount_mad?: number;
+          payment_status?: string;
+          payer_reference?: string | null;
+          payment_note?: string | null;
+          payment_verified_by?: string | null;
+          payment_verified_at?: string | null;
+          receipt_number?: string | null;
+          registered_at?: string;
+          cancelled_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          exam_id?: string;
+          window_id?: string;
+          user_id?: string;
+          amount_mad?: number;
+          payment_status?: string;
+          payer_reference?: string | null;
+          payment_note?: string | null;
+          payment_verified_by?: string | null;
+          payment_verified_at?: string | null;
+          receipt_number?: string | null;
+          registered_at?: string;
+          cancelled_at?: string | null;
+        };
+        Relationships: [];
+      };
+      exam_attempts: {
+        Row: {
+          id: string;
+          registration_id: string;
+          exam_id: string;
+          user_id: string;
+          started_at: string;
+          deadline_at: string;
+          submitted_at: string | null;
+          question_ids: string[];
+          answers: Json;
+          score_pct: number | null;
+          status: string;
+          reviewed_by: string | null;
+          reviewed_at: string | null;
+          review_note: string | null;
+          certificate_id: string | null;
+        };
+        Insert: {
+          id?: string;
+          registration_id: string;
+          exam_id: string;
+          user_id: string;
+          started_at?: string;
+          deadline_at: string;
+          submitted_at?: string | null;
+          question_ids: string[];
+          answers?: Json;
+          score_pct?: number | null;
+          status?: string;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          review_note?: string | null;
+          certificate_id?: string | null;
+        };
+        Update: {
+          id?: string;
+          registration_id?: string;
+          exam_id?: string;
+          user_id?: string;
+          started_at?: string;
+          deadline_at?: string;
+          submitted_at?: string | null;
+          question_ids?: string[];
+          answers?: Json;
+          score_pct?: number | null;
+          status?: string;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          review_note?: string | null;
+          certificate_id?: string | null;
+        };
+        Relationships: [];
+      };
       live_class_registrations: {
         Row: {
           amount_mad: number;
@@ -9526,6 +9808,35 @@ export type Database = {
         Args: { _class: string; _reference: string };
         Returns: undefined;
       };
+      exam_catalog: { Args: Record<PropertyKey, never>; Returns: Json };
+      register_exam: { Args: { _window: string }; Returns: string };
+      cancel_exam_registration: { Args: { _registration: string }; Returns: undefined };
+      submit_exam_payment: {
+        Args: { _registration: string; _reference: string };
+        Returns: undefined;
+      };
+      verify_exam_payment: {
+        Args: { _registration: string; _ok: boolean; _note?: string };
+        Returns: string;
+      };
+      exam_payment_info: { Args: { _registration: string }; Returns: Json };
+      exam_bank_size: { Args: { _exam: string }; Returns: number };
+      exam_window_roster: {
+        Args: { _window: string };
+        Returns: {
+          registration_id: string;
+          user_id: string;
+          full_name: string | null;
+          email: string | null;
+          amount_mad: number;
+          payment_status: string;
+          payer_reference: string | null;
+          receipt_number: string | null;
+          registered_at: string;
+          attempt_status: string | null;
+          score_pct: number | null;
+        }[];
+      };
       verify_webinar_payment: {
         Args: { _registration: string; _ok: boolean; _note?: string };
         Returns: string;
@@ -10626,7 +10937,8 @@ export type Database = {
         | "assessment_completion"
         | "psychologist_accreditation"
         | "mooc_training"
-        | "webinar_attendance";
+        | "webinar_attendance"
+        | "exam_certification";
       discharge_reason:
         "goals_met" | "client_request" | "referral" | "dropout" | "other";
       homework_category:
@@ -10796,6 +11108,7 @@ export const Constants = {
         "psychologist_accreditation",
         "mooc_training",
         "webinar_attendance",
+        "exam_certification",
       ],
       discharge_reason: [
         "goals_met",

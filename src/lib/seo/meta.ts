@@ -188,6 +188,18 @@ const PAGES: Record<string, { title: L3; description: L3 }> = {
       ar: "السنغال وساحل العاج وتونس والجزائر والكاميرون وفرنسا وبلجيكا وكندا: استشر أخصائياً نفسياً عبر الفيديو.",
     },
   },
+  "/exams": {
+    title: {
+      fr: "Centre d'examens et certifications",
+      en: "Exam centre and certifications",
+      ar: "مركز الامتحانات والشهادات",
+    },
+    description: {
+      fr: "Examens de certification U.Psy et LSSPM : critères, sessions, inscription, paiement et certificats vérifiables.",
+      en: "U.Psy and LSSPM certification exams: criteria, sessions, registration, payment and verifiable certificates.",
+      ar: "امتحانات شهادات U.Psy والعصبة: المعايير والدورات والتسجيل والأداء وشهادات قابلة للتحقق.",
+    },
+  },
   "/newsletter": {
     title: {
       fr: "Newsletter santé mentale et performance",

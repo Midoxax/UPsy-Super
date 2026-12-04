@@ -31,6 +31,7 @@ export const GROUP_OF: Record<string, InboxGroup> = {
   support_ticket: "messages",
   payment_proof: "payments",
   webinar_payment: "payments",
+  exam_payment: "payments",
   publication_order: "payments",
   data_request: "compliance",
   league_membership: "league",
@@ -71,6 +72,11 @@ export function reviewCall(
     case "webinar_payment":
       return {
         fn: "verify_webinar_payment",
+        args: { _registration: item.item_id, _ok: ok, _note: n },
+      };
+    case "exam_payment":
+      return {
+        fn: "verify_exam_payment",
         args: { _registration: item.item_id, _ok: ok, _note: n },
       };
     case "publication_order":

@@ -100,6 +100,7 @@ import { Route as AdminApplicationsRouteImport } from './routes/admin/applicatio
 import { Route as AdminAuditRouteImport } from './routes/admin/audit'
 import { Route as AdminCrmRouteImport } from './routes/admin/crm'
 import { Route as AdminDnsRouteImport } from './routes/admin/dns'
+import { Route as AdminExamsRouteImport } from './routes/admin/exams'
 import { Route as AdminFinanceRouteImport } from './routes/admin/finance'
 import { Route as AdminGrowthLeadsRouteImport } from './routes/admin/growth-leads'
 import { Route as AdminStudyRouteImport } from './routes/admin/study'
@@ -133,6 +134,7 @@ import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardClientRouteImport } from './routes/dashboard/client'
 import { Route as DashboardOrganizationRouteImport } from './routes/dashboard/organization'
 import { Route as DashboardSpecialistRouteImport } from './routes/dashboard/specialist'
+import { Route as ExamsIndexRouteImport } from './routes/exams/index'
 import { Route as IntakeIndexRouteImport } from './routes/intake/index'
 import { Route as IntakeBookingIdRouteImport } from './routes/intake/$bookingId'
 import { Route as InviteCodeRouteImport } from './routes/invite/$code'
@@ -161,6 +163,7 @@ import { Route as SessionSessionIdRouteImport } from './routes/session/$sessionI
 import { Route as LocaleAdminIndexRouteImport } from './routes/$locale/admin/index'
 import { Route as LocaleAdminApplicationsRouteImport } from './routes/$locale/admin/applications'
 import { Route as LocaleAdminCrmRouteImport } from './routes/$locale/admin/crm'
+import { Route as LocaleAdminExamsRouteImport } from './routes/$locale/admin/exams'
 import { Route as LocaleAdminFinanceRouteImport } from './routes/$locale/admin/finance'
 import { Route as LocaleAdminGrowthLeadsRouteImport } from './routes/$locale/admin/growth-leads'
 import { Route as LocaleApplyIndexRouteImport } from './routes/$locale/apply/index'
@@ -193,6 +196,7 @@ import { Route as LocaleDashboardIndexRouteImport } from './routes/$locale/dashb
 import { Route as LocaleDashboardClientRouteImport } from './routes/$locale/dashboard/client'
 import { Route as LocaleDashboardOrganizationRouteImport } from './routes/$locale/dashboard/organization'
 import { Route as LocaleDashboardSpecialistRouteImport } from './routes/$locale/dashboard/specialist'
+import { Route as LocaleExamsIndexRouteImport } from './routes/$locale/exams/index'
 import { Route as LocaleIntakeIndexRouteImport } from './routes/$locale/intake/index'
 import { Route as LocaleIntakeBookingIdRouteImport } from './routes/$locale/intake/$bookingId'
 import { Route as LocaleInviteCodeRouteImport } from './routes/$locale/invite/$code'
@@ -706,6 +710,11 @@ const AdminDnsRoute = AdminDnsRouteImport.update({
   path: '/admin/dns',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminExamsRoute = AdminExamsRouteImport.update({
+  id: '/admin/exams',
+  path: '/admin/exams',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminFinanceRoute = AdminFinanceRouteImport.update({
   id: '/admin/finance',
   path: '/admin/finance',
@@ -877,6 +886,11 @@ const DashboardSpecialistRoute = DashboardSpecialistRouteImport.update({
   path: '/dashboard/specialist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamsIndexRoute = ExamsIndexRouteImport.update({
+  id: '/exams/',
+  path: '/exams/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IntakeIndexRoute = IntakeIndexRouteImport.update({
   id: '/intake/',
   path: '/intake/',
@@ -1017,6 +1031,11 @@ const LocaleAdminApplicationsRoute = LocaleAdminApplicationsRouteImport.update({
 const LocaleAdminCrmRoute = LocaleAdminCrmRouteImport.update({
   id: '/$locale/admin/crm',
   path: '/$locale/admin/crm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleAdminExamsRoute = LocaleAdminExamsRouteImport.update({
+  id: '/$locale/admin/exams',
+  path: '/$locale/admin/exams',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleAdminFinanceRoute = LocaleAdminFinanceRouteImport.update({
@@ -1193,6 +1212,11 @@ const LocaleDashboardSpecialistRoute =
     path: '/$locale/dashboard/specialist',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LocaleExamsIndexRoute = LocaleExamsIndexRouteImport.update({
+  id: '/$locale/exams/',
+  path: '/$locale/exams/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocaleIntakeIndexRoute = LocaleIntakeIndexRouteImport.update({
   id: '/$locale/intake/',
   path: '/$locale/intake/',
@@ -1564,6 +1588,7 @@ export interface FileRoutesByFullPath {
   '/admin/audit': typeof AdminAuditRoute
   '/admin/crm': typeof AdminCrmRoute
   '/admin/dns': typeof AdminDnsRoute
+  '/admin/exams': typeof AdminExamsRoute
   '/admin/finance': typeof AdminFinanceRoute
   '/admin/growth-leads': typeof AdminGrowthLeadsRoute
   '/admin/study': typeof AdminStudyRoute
@@ -1615,6 +1640,7 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/center/': typeof CenterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/exams/': typeof ExamsIndexRoute
   '/intake/': typeof IntakeIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/newsletter/': typeof NewsletterIndexRoute
@@ -1626,6 +1652,7 @@ export interface FileRoutesByFullPath {
   '/services/': typeof ServicesIndexRoute
   '/$locale/admin/applications': typeof LocaleAdminApplicationsRoute
   '/$locale/admin/crm': typeof LocaleAdminCrmRoute
+  '/$locale/admin/exams': typeof LocaleAdminExamsRoute
   '/$locale/admin/finance': typeof LocaleAdminFinanceRoute
   '/$locale/admin/growth-leads': typeof LocaleAdminGrowthLeadsRoute
   '/$locale/apply/organization': typeof LocaleApplyOrganizationRoute
@@ -1686,6 +1713,7 @@ export interface FileRoutesByFullPath {
   '/$locale/blog/': typeof LocaleBlogIndexRoute
   '/$locale/center/': typeof LocaleCenterIndexRoute
   '/$locale/dashboard/': typeof LocaleDashboardIndexRoute
+  '/$locale/exams/': typeof LocaleExamsIndexRoute
   '/$locale/intake/': typeof LocaleIntakeIndexRoute
   '/$locale/learn/': typeof LocaleLearnIndexRoute
   '/$locale/newsletter/': typeof LocaleNewsletterIndexRoute
@@ -1804,6 +1832,7 @@ export interface FileRoutesByTo {
   '/admin/audit': typeof AdminAuditRoute
   '/admin/crm': typeof AdminCrmRoute
   '/admin/dns': typeof AdminDnsRoute
+  '/admin/exams': typeof AdminExamsRoute
   '/admin/finance': typeof AdminFinanceRoute
   '/admin/growth-leads': typeof AdminGrowthLeadsRoute
   '/admin/study': typeof AdminStudyRoute
@@ -1854,6 +1883,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/center': typeof CenterIndexRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/exams': typeof ExamsIndexRoute
   '/intake': typeof IntakeIndexRoute
   '/learn': typeof LearnIndexRoute
   '/newsletter': typeof NewsletterIndexRoute
@@ -1865,6 +1895,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesIndexRoute
   '/$locale/admin/applications': typeof LocaleAdminApplicationsRoute
   '/$locale/admin/crm': typeof LocaleAdminCrmRoute
+  '/$locale/admin/exams': typeof LocaleAdminExamsRoute
   '/$locale/admin/finance': typeof LocaleAdminFinanceRoute
   '/$locale/admin/growth-leads': typeof LocaleAdminGrowthLeadsRoute
   '/$locale/apply/organization': typeof LocaleApplyOrganizationRoute
@@ -1925,6 +1956,7 @@ export interface FileRoutesByTo {
   '/$locale/blog': typeof LocaleBlogIndexRoute
   '/$locale/center': typeof LocaleCenterIndexRoute
   '/$locale/dashboard': typeof LocaleDashboardIndexRoute
+  '/$locale/exams': typeof LocaleExamsIndexRoute
   '/$locale/intake': typeof LocaleIntakeIndexRoute
   '/$locale/learn': typeof LocaleLearnIndexRoute
   '/$locale/newsletter': typeof LocaleNewsletterIndexRoute
@@ -2044,6 +2076,7 @@ export interface FileRoutesById {
   '/admin/audit': typeof AdminAuditRoute
   '/admin/crm': typeof AdminCrmRoute
   '/admin/dns': typeof AdminDnsRoute
+  '/admin/exams': typeof AdminExamsRoute
   '/admin/finance': typeof AdminFinanceRoute
   '/admin/growth-leads': typeof AdminGrowthLeadsRoute
   '/admin/study': typeof AdminStudyRoute
@@ -2095,6 +2128,7 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/center/': typeof CenterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/exams/': typeof ExamsIndexRoute
   '/intake/': typeof IntakeIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/newsletter/': typeof NewsletterIndexRoute
@@ -2106,6 +2140,7 @@ export interface FileRoutesById {
   '/services/': typeof ServicesIndexRoute
   '/$locale/admin/applications': typeof LocaleAdminApplicationsRoute
   '/$locale/admin/crm': typeof LocaleAdminCrmRoute
+  '/$locale/admin/exams': typeof LocaleAdminExamsRoute
   '/$locale/admin/finance': typeof LocaleAdminFinanceRoute
   '/$locale/admin/growth-leads': typeof LocaleAdminGrowthLeadsRoute
   '/$locale/apply/organization': typeof LocaleApplyOrganizationRoute
@@ -2166,6 +2201,7 @@ export interface FileRoutesById {
   '/$locale/blog/': typeof LocaleBlogIndexRoute
   '/$locale/center/': typeof LocaleCenterIndexRoute
   '/$locale/dashboard/': typeof LocaleDashboardIndexRoute
+  '/$locale/exams/': typeof LocaleExamsIndexRoute
   '/$locale/intake/': typeof LocaleIntakeIndexRoute
   '/$locale/learn/': typeof LocaleLearnIndexRoute
   '/$locale/newsletter/': typeof LocaleNewsletterIndexRoute
@@ -2286,6 +2322,7 @@ export interface FileRouteTypes {
     | '/admin/audit'
     | '/admin/crm'
     | '/admin/dns'
+    | '/admin/exams'
     | '/admin/finance'
     | '/admin/growth-leads'
     | '/admin/study'
@@ -2337,6 +2374,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/center/'
     | '/dashboard/'
+    | '/exams/'
     | '/intake/'
     | '/learn/'
     | '/newsletter/'
@@ -2348,6 +2386,7 @@ export interface FileRouteTypes {
     | '/services/'
     | '/$locale/admin/applications'
     | '/$locale/admin/crm'
+    | '/$locale/admin/exams'
     | '/$locale/admin/finance'
     | '/$locale/admin/growth-leads'
     | '/$locale/apply/organization'
@@ -2408,6 +2447,7 @@ export interface FileRouteTypes {
     | '/$locale/blog/'
     | '/$locale/center/'
     | '/$locale/dashboard/'
+    | '/$locale/exams/'
     | '/$locale/intake/'
     | '/$locale/learn/'
     | '/$locale/newsletter/'
@@ -2526,6 +2566,7 @@ export interface FileRouteTypes {
     | '/admin/audit'
     | '/admin/crm'
     | '/admin/dns'
+    | '/admin/exams'
     | '/admin/finance'
     | '/admin/growth-leads'
     | '/admin/study'
@@ -2576,6 +2617,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/center'
     | '/dashboard'
+    | '/exams'
     | '/intake'
     | '/learn'
     | '/newsletter'
@@ -2587,6 +2629,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/$locale/admin/applications'
     | '/$locale/admin/crm'
+    | '/$locale/admin/exams'
     | '/$locale/admin/finance'
     | '/$locale/admin/growth-leads'
     | '/$locale/apply/organization'
@@ -2647,6 +2690,7 @@ export interface FileRouteTypes {
     | '/$locale/blog'
     | '/$locale/center'
     | '/$locale/dashboard'
+    | '/$locale/exams'
     | '/$locale/intake'
     | '/$locale/learn'
     | '/$locale/newsletter'
@@ -2765,6 +2809,7 @@ export interface FileRouteTypes {
     | '/admin/audit'
     | '/admin/crm'
     | '/admin/dns'
+    | '/admin/exams'
     | '/admin/finance'
     | '/admin/growth-leads'
     | '/admin/study'
@@ -2816,6 +2861,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/center/'
     | '/dashboard/'
+    | '/exams/'
     | '/intake/'
     | '/learn/'
     | '/newsletter/'
@@ -2827,6 +2873,7 @@ export interface FileRouteTypes {
     | '/services/'
     | '/$locale/admin/applications'
     | '/$locale/admin/crm'
+    | '/$locale/admin/exams'
     | '/$locale/admin/finance'
     | '/$locale/admin/growth-leads'
     | '/$locale/apply/organization'
@@ -2887,6 +2934,7 @@ export interface FileRouteTypes {
     | '/$locale/blog/'
     | '/$locale/center/'
     | '/$locale/dashboard/'
+    | '/$locale/exams/'
     | '/$locale/intake/'
     | '/$locale/learn/'
     | '/$locale/newsletter/'
@@ -3006,6 +3054,7 @@ export interface RootRouteChildren {
   AdminAuditRoute: typeof AdminAuditRoute
   AdminCrmRoute: typeof AdminCrmRoute
   AdminDnsRoute: typeof AdminDnsRoute
+  AdminExamsRoute: typeof AdminExamsRoute
   AdminFinanceRoute: typeof AdminFinanceRoute
   AdminGrowthLeadsRoute: typeof AdminGrowthLeadsRoute
   AdminStudyRoute: typeof AdminStudyRoute
@@ -3057,6 +3106,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   CenterIndexRoute: typeof CenterIndexRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
+  ExamsIndexRoute: typeof ExamsIndexRoute
   IntakeIndexRoute: typeof IntakeIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
   NewsletterIndexRoute: typeof NewsletterIndexRoute
@@ -3068,6 +3118,7 @@ export interface RootRouteChildren {
   ServicesIndexRoute: typeof ServicesIndexRoute
   LocaleAdminApplicationsRoute: typeof LocaleAdminApplicationsRoute
   LocaleAdminCrmRoute: typeof LocaleAdminCrmRoute
+  LocaleAdminExamsRoute: typeof LocaleAdminExamsRoute
   LocaleAdminFinanceRoute: typeof LocaleAdminFinanceRoute
   LocaleAdminGrowthLeadsRoute: typeof LocaleAdminGrowthLeadsRoute
   LocaleApplyOrganizationRoute: typeof LocaleApplyOrganizationRoute
@@ -3125,6 +3176,7 @@ export interface RootRouteChildren {
   LocaleBlogIndexRoute: typeof LocaleBlogIndexRoute
   LocaleCenterIndexRoute: typeof LocaleCenterIndexRoute
   LocaleDashboardIndexRoute: typeof LocaleDashboardIndexRoute
+  LocaleExamsIndexRoute: typeof LocaleExamsIndexRoute
   LocaleIntakeIndexRoute: typeof LocaleIntakeIndexRoute
   LocaleLearnIndexRoute: typeof LocaleLearnIndexRoute
   LocaleNewsletterIndexRoute: typeof LocaleNewsletterIndexRoute
@@ -3787,6 +3839,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDnsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/exams': {
+      id: '/admin/exams'
+      path: '/admin/exams'
+      fullPath: '/admin/exams'
+      preLoaderRoute: typeof AdminExamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/finance': {
       id: '/admin/finance'
       path: '/admin/finance'
@@ -4018,6 +4077,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardSpecialistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exams/': {
+      id: '/exams/'
+      path: '/exams'
+      fullPath: '/exams/'
+      preLoaderRoute: typeof ExamsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/intake/': {
       id: '/intake/'
       path: '/intake'
@@ -4212,6 +4278,13 @@ declare module '@tanstack/react-router' {
       path: '/$locale/admin/crm'
       fullPath: '/$locale/admin/crm'
       preLoaderRoute: typeof LocaleAdminCrmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/admin/exams': {
+      id: '/$locale/admin/exams'
+      path: '/$locale/admin/exams'
+      fullPath: '/$locale/admin/exams'
+      preLoaderRoute: typeof LocaleAdminExamsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/admin/finance': {
@@ -4436,6 +4509,13 @@ declare module '@tanstack/react-router' {
       path: '/$locale/dashboard/specialist'
       fullPath: '/$locale/dashboard/specialist'
       preLoaderRoute: typeof LocaleDashboardSpecialistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/exams/': {
+      id: '/$locale/exams/'
+      path: '/$locale/exams'
+      fullPath: '/$locale/exams/'
+      preLoaderRoute: typeof LocaleExamsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/intake/': {
@@ -4958,6 +5038,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminAuditRoute: AdminAuditRoute,
   AdminCrmRoute: AdminCrmRoute,
   AdminDnsRoute: AdminDnsRoute,
+  AdminExamsRoute: AdminExamsRoute,
   AdminFinanceRoute: AdminFinanceRoute,
   AdminGrowthLeadsRoute: AdminGrowthLeadsRoute,
   AdminStudyRoute: AdminStudyRoute,
@@ -5010,6 +5091,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   CenterIndexRoute: CenterIndexRoute,
   DashboardIndexRoute: DashboardIndexRoute,
+  ExamsIndexRoute: ExamsIndexRoute,
   IntakeIndexRoute: IntakeIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
   NewsletterIndexRoute: NewsletterIndexRoute,
@@ -5021,6 +5103,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesIndexRoute: ServicesIndexRoute,
   LocaleAdminApplicationsRoute: LocaleAdminApplicationsRoute,
   LocaleAdminCrmRoute: LocaleAdminCrmRoute,
+  LocaleAdminExamsRoute: LocaleAdminExamsRoute,
   LocaleAdminFinanceRoute: LocaleAdminFinanceRoute,
   LocaleAdminGrowthLeadsRoute: LocaleAdminGrowthLeadsRoute,
   LocaleApplyOrganizationRoute: LocaleApplyOrganizationRoute,
@@ -5081,6 +5164,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleBlogIndexRoute: LocaleBlogIndexRoute,
   LocaleCenterIndexRoute: LocaleCenterIndexRoute,
   LocaleDashboardIndexRoute: LocaleDashboardIndexRoute,
+  LocaleExamsIndexRoute: LocaleExamsIndexRoute,
   LocaleIntakeIndexRoute: LocaleIntakeIndexRoute,
   LocaleLearnIndexRoute: LocaleLearnIndexRoute,
   LocaleNewsletterIndexRoute: LocaleNewsletterIndexRoute,

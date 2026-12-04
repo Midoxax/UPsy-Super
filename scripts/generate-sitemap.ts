@@ -62,6 +62,7 @@ const ROUTES: Entry[] = [
   { path: "/learn", changefreq: "weekly", priority: "0.6" },
   { path: "/learn/lsspm", changefreq: "weekly", priority: "0.6" },
   { path: "/newsletter", changefreq: "monthly", priority: "0.5" },
+  { path: "/exams", changefreq: "weekly", priority: "0.6" },
   { path: "/resources", changefreq: "weekly", priority: "0.6" },
   { path: "/talent-innovation-hub", changefreq: "monthly", priority: "0.6" },
   { path: "/athlete-hub", changefreq: "monthly", priority: "0.6" },
