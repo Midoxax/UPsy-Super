@@ -9621,6 +9621,39 @@ export type Database = {
           token: string;
         }[];
       };
+      inbox_items: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          kind: string;
+          item_id: string;
+          section: string;
+          title: string;
+          detail: string | null;
+          contact: string | null;
+          amount_mad: number | null;
+          created_at: string;
+          due_at: string | null;
+          link: string | null;
+          assignee: string | null;
+          assignee_name: string | null;
+          note: string | null;
+        }[];
+      };
+      inbox_team: {
+        Args: Record<PropertyKey, never>;
+        Returns: { user_id: string; full_name: string; section: string }[];
+      };
+      inbox_triage_set: {
+        Args: {
+          _kind: string;
+          _item: string;
+          _assignee?: string;
+          _clear_assignee?: boolean;
+          _note?: string;
+          _done?: boolean;
+        };
+        Returns: undefined;
+      };
       crew_view: {
         Args: { _token: string };
         Returns: Json;

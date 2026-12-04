@@ -25,6 +25,7 @@ import { Route as ForOrganizationsRouteImport } from './routes/for-organizations
 import { Route as FounderRouteImport } from './routes/founder'
 import { Route as FreeScoreRouteImport } from './routes/free-score'
 import { Route as GetMatchedRouteImport } from './routes/get-matched'
+import { Route as InboxRouteImport } from './routes/inbox'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as LeagueRouteImport } from './routes/league'
 import { Route as LegalRouteImport } from './routes/legal'
@@ -67,6 +68,7 @@ import { Route as LocaleForOrganizationsRouteImport } from './routes/$locale/for
 import { Route as LocaleFounderRouteImport } from './routes/$locale/founder'
 import { Route as LocaleFreeScoreRouteImport } from './routes/$locale/free-score'
 import { Route as LocaleGetMatchedRouteImport } from './routes/$locale/get-matched'
+import { Route as LocaleInboxRouteImport } from './routes/$locale/inbox'
 import { Route as LocaleInstallRouteImport } from './routes/$locale/install'
 import { Route as LocaleLeagueRouteImport } from './routes/$locale/league'
 import { Route as LocaleLegalRouteImport } from './routes/$locale/legal'
@@ -326,6 +328,11 @@ const GetMatchedRoute = GetMatchedRouteImport.update({
   path: '/get-matched',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InboxRoute = InboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstallRoute = InstallRouteImport.update({
   id: '/install',
   path: '/install',
@@ -534,6 +541,11 @@ const LocaleFreeScoreRoute = LocaleFreeScoreRouteImport.update({
 const LocaleGetMatchedRoute = LocaleGetMatchedRouteImport.update({
   id: '/$locale/get-matched',
   path: '/$locale/get-matched',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleInboxRoute = LocaleInboxRouteImport.update({
+  id: '/$locale/inbox',
+  path: '/$locale/inbox',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleInstallRoute = LocaleInstallRouteImport.update({
@@ -1479,6 +1491,7 @@ export interface FileRoutesByFullPath {
   '/founder': typeof FounderRoute
   '/free-score': typeof FreeScoreRoute
   '/get-matched': typeof GetMatchedRoute
+  '/inbox': typeof InboxRoute
   '/install': typeof InstallRoute
   '/league': typeof LeagueRoute
   '/legal': typeof LegalRoute
@@ -1520,6 +1533,7 @@ export interface FileRoutesByFullPath {
   '/$locale/founder': typeof LocaleFounderRoute
   '/$locale/free-score': typeof LocaleFreeScoreRoute
   '/$locale/get-matched': typeof LocaleGetMatchedRoute
+  '/$locale/inbox': typeof LocaleInboxRoute
   '/$locale/install': typeof LocaleInstallRoute
   '/$locale/league': typeof LocaleLeagueRoute
   '/$locale/legal': typeof LocaleLegalRoute
@@ -1717,6 +1731,7 @@ export interface FileRoutesByTo {
   '/founder': typeof FounderRoute
   '/free-score': typeof FreeScoreRoute
   '/get-matched': typeof GetMatchedRoute
+  '/inbox': typeof InboxRoute
   '/install': typeof InstallRoute
   '/league': typeof LeagueRoute
   '/legal': typeof LegalRoute
@@ -1758,6 +1773,7 @@ export interface FileRoutesByTo {
   '/$locale/founder': typeof LocaleFounderRoute
   '/$locale/free-score': typeof LocaleFreeScoreRoute
   '/$locale/get-matched': typeof LocaleGetMatchedRoute
+  '/$locale/inbox': typeof LocaleInboxRoute
   '/$locale/install': typeof LocaleInstallRoute
   '/$locale/league': typeof LocaleLeagueRoute
   '/$locale/legal': typeof LocaleLegalRoute
@@ -1955,6 +1971,7 @@ export interface FileRoutesById {
   '/founder': typeof FounderRoute
   '/free-score': typeof FreeScoreRoute
   '/get-matched': typeof GetMatchedRoute
+  '/inbox': typeof InboxRoute
   '/install': typeof InstallRoute
   '/league': typeof LeagueRoute
   '/legal': typeof LegalRoute
@@ -1996,6 +2013,7 @@ export interface FileRoutesById {
   '/$locale/founder': typeof LocaleFounderRoute
   '/$locale/free-score': typeof LocaleFreeScoreRoute
   '/$locale/get-matched': typeof LocaleGetMatchedRoute
+  '/$locale/inbox': typeof LocaleInboxRoute
   '/$locale/install': typeof LocaleInstallRoute
   '/$locale/league': typeof LocaleLeagueRoute
   '/$locale/legal': typeof LocaleLegalRoute
@@ -2195,6 +2213,7 @@ export interface FileRouteTypes {
     | '/founder'
     | '/free-score'
     | '/get-matched'
+    | '/inbox'
     | '/install'
     | '/league'
     | '/legal'
@@ -2236,6 +2255,7 @@ export interface FileRouteTypes {
     | '/$locale/founder'
     | '/$locale/free-score'
     | '/$locale/get-matched'
+    | '/$locale/inbox'
     | '/$locale/install'
     | '/$locale/league'
     | '/$locale/legal'
@@ -2433,6 +2453,7 @@ export interface FileRouteTypes {
     | '/founder'
     | '/free-score'
     | '/get-matched'
+    | '/inbox'
     | '/install'
     | '/league'
     | '/legal'
@@ -2474,6 +2495,7 @@ export interface FileRouteTypes {
     | '/$locale/founder'
     | '/$locale/free-score'
     | '/$locale/get-matched'
+    | '/$locale/inbox'
     | '/$locale/install'
     | '/$locale/league'
     | '/$locale/legal'
@@ -2670,6 +2692,7 @@ export interface FileRouteTypes {
     | '/founder'
     | '/free-score'
     | '/get-matched'
+    | '/inbox'
     | '/install'
     | '/league'
     | '/legal'
@@ -2711,6 +2734,7 @@ export interface FileRouteTypes {
     | '/$locale/founder'
     | '/$locale/free-score'
     | '/$locale/get-matched'
+    | '/$locale/inbox'
     | '/$locale/install'
     | '/$locale/league'
     | '/$locale/legal'
@@ -2909,6 +2933,7 @@ export interface RootRouteChildren {
   FounderRoute: typeof FounderRoute
   FreeScoreRoute: typeof FreeScoreRoute
   GetMatchedRoute: typeof GetMatchedRoute
+  InboxRoute: typeof InboxRoute
   InstallRoute: typeof InstallRoute
   LeagueRoute: typeof LeagueRoute
   LegalRoute: typeof LegalRoute
@@ -2950,6 +2975,7 @@ export interface RootRouteChildren {
   LocaleFounderRoute: typeof LocaleFounderRoute
   LocaleFreeScoreRoute: typeof LocaleFreeScoreRoute
   LocaleGetMatchedRoute: typeof LocaleGetMatchedRoute
+  LocaleInboxRoute: typeof LocaleInboxRoute
   LocaleInstallRoute: typeof LocaleInstallRoute
   LocaleLeagueRoute: typeof LocaleLeagueRoute
   LocaleLegalRoute: typeof LocaleLegalRoute
@@ -3234,6 +3260,13 @@ declare module '@tanstack/react-router' {
       path: '/get-matched'
       fullPath: '/get-matched'
       preLoaderRoute: typeof GetMatchedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inbox': {
+      id: '/inbox'
+      path: '/inbox'
+      fullPath: '/inbox'
+      preLoaderRoute: typeof InboxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/install': {
@@ -3528,6 +3561,13 @@ declare module '@tanstack/react-router' {
       path: '/$locale/get-matched'
       fullPath: '/$locale/get-matched'
       preLoaderRoute: typeof LocaleGetMatchedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/inbox': {
+      id: '/$locale/inbox'
+      path: '/$locale/inbox'
+      fullPath: '/$locale/inbox'
+      preLoaderRoute: typeof LocaleInboxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/install': {
@@ -4845,6 +4885,7 @@ const rootRouteChildren: RootRouteChildren = {
   FounderRoute: FounderRoute,
   FreeScoreRoute: FreeScoreRoute,
   GetMatchedRoute: GetMatchedRoute,
+  InboxRoute: InboxRoute,
   InstallRoute: InstallRoute,
   LeagueRoute: LeagueRoute,
   LegalRoute: LegalRoute,
@@ -4886,6 +4927,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleFounderRoute: LocaleFounderRoute,
   LocaleFreeScoreRoute: LocaleFreeScoreRoute,
   LocaleGetMatchedRoute: LocaleGetMatchedRoute,
+  LocaleInboxRoute: LocaleInboxRoute,
   LocaleInstallRoute: LocaleInstallRoute,
   LocaleLeagueRoute: LocaleLeagueRoute,
   LocaleLegalRoute: LocaleLegalRoute,
