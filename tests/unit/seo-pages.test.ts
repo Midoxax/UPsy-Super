@@ -36,9 +36,14 @@ describe("sitemap pages have curated head copy", () => {
 
 describe("partly translated pages", () => {
   it("canonicalise to a language the page is written in", () => {
-    expect(seoForPath("/ar/academy").canonical).toBe(`${SITE_URL}/fr/academy`);
-    expect(seoForPath("/fr/brand").canonical).toBe(`${SITE_URL}/brand`);
-    expect(seoForPath("/ar/academy").title).toMatch(/formations hybrides/);
+    // /observatoire exists in French and Arabic only.
+    expect(seoForPath("/observatoire").canonical).toBe(
+      `${SITE_URL}/fr/observatoire`,
+    );
+    expect(seoForPath("/ar/observatoire").canonical).toBe(
+      `${SITE_URL}/ar/observatoire`,
+    );
+    expect(seoForPath("/ar/academy").canonical).toBe(`${SITE_URL}/ar/academy`);
   });
 
   it("aliases point at the main URL", () => {

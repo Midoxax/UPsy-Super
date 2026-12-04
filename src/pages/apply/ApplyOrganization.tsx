@@ -23,6 +23,105 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Building2, Loader2, CheckCircle2, ShieldCheck } from "lucide-react";
 import PrivacyNotice from "@/components/legal/PrivacyNotice";
+import { useLocale } from "@/contexts/LocaleContext";
+
+const COPY = {
+  fr: {
+    requiredTitle: "Champs requis",
+    requiredBody: "Nom de l'organisation, contact et email sont obligatoires.",
+    sendError: "Erreur d'envoi",
+    doneTitle: "Demande reçue",
+    doneBody:
+      "Notre équipe revient vers vous sous 48h ouvrées avec une proposition adaptée à votre organisation.",
+    home: "Retour à l'accueil",
+    badge: "Programme B2B U.Psy",
+    title: "Postuler comme organisation",
+    sub: "Activez l'écosystème de santé mentale U.Psy pour vos collaborateurs : séances, pulse anonyme, rapports agrégés.",
+    cardTitle: "Votre organisation",
+    cardSub:
+      "Un dossier complet accélère la revue. Tous les champs * sont obligatoires.",
+    org: "Nom de l'organisation *",
+    industry: "Secteur",
+    industryPh: "Tech, Banque, Sport…",
+    size: "Taille",
+    city: "Ville",
+    web: "Site web",
+    contact: "Nom du contact *",
+    email: "Email *",
+    phone: "Téléphone",
+    seats: "Sièges souhaités",
+    useCase: "Cas d'usage principal",
+    useCasePh:
+      "Burn-out, accompagnement des managers, athlètes de haut niveau…",
+    message: "Message",
+    messagePh: "Contexte, objectifs, échéance…",
+    law: "Conformément à la loi 09-08 sur la protection des données personnelles, vos informations sont traitées de manière confidentielle.",
+    sending: "Envoi…",
+    submit: "Envoyer ma demande",
+  },
+  en: {
+    requiredTitle: "Required fields",
+    requiredBody: "Organisation name, contact and email are required.",
+    sendError: "Could not send",
+    doneTitle: "Application received",
+    doneBody:
+      "Our team will get back to you within 48 working hours with a proposal suited to your organisation.",
+    home: "Back to home",
+    badge: "U.Psy B2B programme",
+    title: "Apply as an organisation",
+    sub: "Bring the U.Psy mental health ecosystem to your people: sessions, anonymous pulse surveys, aggregated reports.",
+    cardTitle: "Your organisation",
+    cardSub:
+      "A complete application speeds up the review. All fields marked * are required.",
+    org: "Organisation name *",
+    industry: "Sector",
+    industryPh: "Tech, banking, sport…",
+    size: "Size",
+    city: "City",
+    web: "Website",
+    contact: "Contact name *",
+    email: "Email *",
+    phone: "Phone",
+    seats: "Seats wanted",
+    useCase: "Main use case",
+    useCasePh: "Burnout, support for managers, elite athletes…",
+    message: "Message",
+    messagePh: "Context, goals, timeline…",
+    law: "Under Law 09-08 on the protection of personal data, your information is treated confidentially.",
+    sending: "Sending…",
+    submit: "Send my application",
+  },
+  ar: {
+    requiredTitle: "حقول إلزامية",
+    requiredBody: "اسم المؤسسة وجهة الاتصال والبريد الإلكتروني إلزامية.",
+    sendError: "تعذّر الإرسال",
+    doneTitle: "تم استلام طلبك",
+    doneBody: "سيعود إليك فريقنا خلال 48 ساعة عمل بعرض يناسب مؤسستك.",
+    home: "العودة إلى الرئيسية",
+    badge: "برنامج U.Psy للمؤسسات",
+    title: "التقديم كمؤسسة",
+    sub: "فعّلوا منظومة U.Psy للصحة النفسية لفائدة فرقكم: جلسات، استطلاعات نبض مجهولة الهوية، وتقارير مجمّعة.",
+    cardTitle: "مؤسستكم",
+    cardSub: "الملف الكامل يسرّع الدراسة. كل الحقول المعلَّمة بـ * إلزامية.",
+    org: "اسم المؤسسة *",
+    industry: "القطاع",
+    industryPh: "التكنولوجيا، البنوك، الرياضة…",
+    size: "الحجم",
+    city: "المدينة",
+    web: "الموقع الإلكتروني",
+    contact: "اسم جهة الاتصال *",
+    email: "البريد الإلكتروني *",
+    phone: "الهاتف",
+    seats: "عدد المقاعد المطلوبة",
+    useCase: "حالة الاستعمال الرئيسية",
+    useCasePh: "الاحتراق المهني، مرافقة المدراء، رياضيو المستوى العالي…",
+    message: "رسالة",
+    messagePh: "السياق، الأهداف، الآجال…",
+    law: "طبقاً للقانون 09-08 المتعلق بحماية المعطيات الشخصية، تُعالَج معلوماتكم بسرية.",
+    sending: "جارٍ الإرسال…",
+    submit: "إرسال طلبي",
+  },
+};
 
 /**
  * /apply/organization
@@ -33,6 +132,8 @@ const ApplyOrganization = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
+  const { locale } = useLocale();
+  const c = locale === "en" ? COPY.en : locale === "ar" ? COPY.ar : COPY.fr;
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -64,9 +165,8 @@ const ApplyOrganization = () => {
       !form.contact_name.trim()
     ) {
       toast({
-        title: "Champs requis",
-        description:
-          "Nom de l'organisation, contact et email sont obligatoires.",
+        title: c.requiredTitle,
+        description: c.requiredBody,
         variant: "destructive",
       });
       return;
@@ -80,7 +180,7 @@ const ApplyOrganization = () => {
     setSubmitting(false);
     if (error) {
       toast({
-        title: "Erreur d'envoi",
+        title: c.sendError,
         description: error.message,
         variant: "destructive",
       });
@@ -97,14 +197,11 @@ const ApplyOrganization = () => {
             <div className="mx-auto h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center mb-3">
               <CheckCircle2 className="h-7 w-7 text-primary" />
             </div>
-            <CardTitle className="text-2xl">Demande reçue</CardTitle>
-            <CardDescription>
-              Notre équipe revient vers vous sous 48h ouvrées avec une
-              proposition adaptée à votre organisation.
-            </CardDescription>
+            <CardTitle className="text-2xl">{c.doneTitle}</CardTitle>
+            <CardDescription>{c.doneBody}</CardDescription>
           </CardHeader>
           <CardContent>
-            <Button onClick={() => navigate("/")}>Retour à l'accueil</Button>
+            <Button onClick={() => navigate("/")}>{c.home}</Button>
           </CardContent>
         </Card>
       </main>
@@ -115,32 +212,26 @@ const ApplyOrganization = () => {
     <main className="container mx-auto px-4 py-12 max-w-3xl">
       <div className="mb-8 text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-foreground text-xs font-medium">
-          <ShieldCheck className="h-3.5 w-3.5" /> Programme B2B U.Psy
+          <ShieldCheck className="h-3.5 w-3.5" /> {c.badge}
         </div>
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-          Postuler comme organisation
+          {c.title}
         </h1>
-        <p className="text-muted-foreground max-w-xl mx-auto">
-          Activez l'écosystème mental-health U.Psy pour vos collaborateurs :
-          sessions, pulse anonyme, rapports agrégés.
-        </p>
+        <p className="text-muted-foreground max-w-xl mx-auto">{c.sub}</p>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-primary" /> Votre organisation
+            <Building2 className="h-5 w-5 text-primary" /> {c.cardTitle}
           </CardTitle>
-          <CardDescription>
-            Un dossier complet accélère la revue. Tous les champs * sont
-            obligatoires.
-          </CardDescription>
+          <CardDescription>{c.cardSub}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={onSubmit} className="space-y-5">
             <div className="grid md:grid-cols-2 gap-4">
               <div className="space-y-1.5 md:col-span-2">
-                <Label htmlFor="org">Nom de l'organisation *</Label>
+                <Label htmlFor="org">{c.org}</Label>
                 <Input
                   id="org"
                   required
@@ -149,16 +240,16 @@ const ApplyOrganization = () => {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="industry">Secteur</Label>
+                <Label htmlFor="industry">{c.industry}</Label>
                 <Input
                   id="industry"
                   value={form.industry}
                   onChange={(e) => set("industry", e.target.value)}
-                  placeholder="Tech, Banque, Sport…"
+                  placeholder={c.industryPh}
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="size">Taille</Label>
+                <Label htmlFor="size">{c.size}</Label>
                 <Select
                   value={form.size_range}
                   onValueChange={(v) => set("size_range", v)}
@@ -176,7 +267,7 @@ const ApplyOrganization = () => {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="city">Ville</Label>
+                <Label htmlFor="city">{c.city}</Label>
                 <Input
                   id="city"
                   value={form.city}
@@ -184,7 +275,7 @@ const ApplyOrganization = () => {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="web">Site web</Label>
+                <Label htmlFor="web">{c.web}</Label>
                 <Input
                   id="web"
                   type="url"
@@ -224,7 +315,7 @@ const ApplyOrganization = () => {
 
             <div className="border-t pt-5 grid md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label htmlFor="cn">Nom du contact *</Label>
+                <Label htmlFor="cn">{c.contact}</Label>
                 <Input
                   id="cn"
                   required
@@ -233,7 +324,7 @@ const ApplyOrganization = () => {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="ce">Email *</Label>
+                <Label htmlFor="ce">{c.email}</Label>
                 <Input
                   id="ce"
                   type="email"
@@ -243,7 +334,7 @@ const ApplyOrganization = () => {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="cp">Téléphone</Label>
+                <Label htmlFor="cp">{c.phone}</Label>
                 <Input
                   id="cp"
                   type="tel"
@@ -252,7 +343,7 @@ const ApplyOrganization = () => {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="seats">Sièges souhaités</Label>
+                <Label htmlFor="seats">{c.seats}</Label>
                 <Input
                   id="seats"
                   type="number"
@@ -266,31 +357,27 @@ const ApplyOrganization = () => {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="uc">Cas d'usage principal</Label>
+              <Label htmlFor="uc">{c.useCase}</Label>
               <Input
                 id="uc"
                 value={form.use_case}
                 onChange={(e) => set("use_case", e.target.value)}
-                placeholder="Burnout, accompagnement managers, athlètes haut niveau…"
+                placeholder={c.useCasePh}
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="msg">Message</Label>
+              <Label htmlFor="msg">{c.message}</Label>
               <Textarea
                 id="msg"
                 rows={4}
                 value={form.message}
                 onChange={(e) => set("message", e.target.value)}
-                placeholder="Contexte, objectifs, échéance…"
+                placeholder={c.messagePh}
               />
             </div>
 
-            <p className="text-xs text-muted-foreground">
-              Conformément à la loi 09-08 sur la protection des données
-              personnelles, vos informations sont traitées de manière
-              confidentielle.
-            </p>
+            <p className="text-xs text-muted-foreground">{c.law}</p>
 
             <Button
               type="submit"
@@ -300,10 +387,10 @@ const ApplyOrganization = () => {
             >
               {submitting ? (
                 <>
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" /> Envoi…
+                  <Loader2 className="h-4 w-4 me-2 animate-spin" /> {c.sending}
                 </>
               ) : (
-                "Envoyer ma demande"
+                c.submit
               )}
             </Button>
             <PrivacyNotice />

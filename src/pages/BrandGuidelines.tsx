@@ -4,6 +4,8 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import logoUrl from "@/assets/upsy-logo-hero.png";
+import { useLocale } from "@/contexts/LocaleContext";
+import { BRAND_COPY } from "./brandCopy";
 
 const colors = [
   {
@@ -158,6 +160,31 @@ const ColorSwatch = ({ color }: { color: (typeof colors)[0] }) => {
 };
 
 const BrandGuidelines = () => {
+  const { locale } = useLocale();
+  const c =
+    locale === "fr"
+      ? BRAND_COPY.fr
+      : locale === "ar"
+        ? BRAND_COPY.ar
+        : BRAND_COPY.en;
+  const palette = colors.map((col, i) => ({
+    ...col,
+    name: c.colors[i][0],
+    usage: c.colors[i][1],
+  }));
+  const type = typography.map((t, i) => ({ ...t, sample: c.typeSamples[i] }));
+  const motion = motionTypes.map((m, i) => ({
+    ...m,
+    name: c.motions[i][0],
+    desc: c.motions[i][1],
+  }));
+  const logo = (h: string) => (
+    <img
+      src={logoUrl}
+      alt={c.logoAlt}
+      className={`${h} w-auto object-contain`}
+    />
+  );
   return (
     <main className="flex-1">
       {/* Hero */}
@@ -166,13 +193,10 @@ const BrandGuidelines = () => {
           <ScrollReveal>
             <div className="max-w-3xl">
               <p className="text-u-gold text-sm font-medium tracking-widest uppercase mb-4">
-                Visual Identity
+                {c.eyebrow}
               </p>
-              <h1 className="text-display mb-6">U.Psy Brand Guidelines</h1>
-              <p className="text-body text-u-gray-200 max-w-xl">
-                A comprehensive design system ensuring consistency across
-                website, social media, documents, and all brand touchpoints.
-              </p>
+              <h1 className="text-display mb-6">{c.title}</h1>
+              <p className="text-body text-u-gray-200 max-w-xl">{c.sub}</p>
             </div>
           </ScrollReveal>
         </div>
@@ -182,64 +206,39 @@ const BrandGuidelines = () => {
       <section className="section-spacing liquid-bg">
         <div className="container-custom">
           <ScrollReveal>
-            <h2 className="text-h2 mb-4">Logo System</h2>
+            <h2 className="text-h2 mb-4">{c.logoTitle}</h2>
             <p className="text-body text-u-gray-300 mb-10 max-w-2xl">
-              Three logo variants for different contexts — from full lockup to
-              compact icon mark.
+              {c.logoSub}
             </p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              {
-                label: "Primary Lockup",
-                desc: "Website header, presentations, documents",
-                content: (
-                  <img
-                    src={logoUrl}
-                    alt="U.Psy logo"
-                    className="h-12 w-auto object-contain"
-                  />
-                ),
-              },
-              {
-                label: "Compact Logo",
-                desc: "Mobile nav, social banners",
-                content: (
-                  <img
-                    src={logoUrl}
-                    alt="U.Psy logo"
-                    className="h-9 w-auto object-contain"
-                  />
-                ),
-              },
-              {
-                label: "Icon Mark",
-                desc: "Favicon, app icon, avatars",
-                content: (
-                  <img
-                    src={logoUrl}
-                    alt="U.Psy logo"
-                    className="h-16 w-auto object-contain"
-                  />
-                ),
-              },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="glass-card flex flex-col items-center text-center"
-              >
-                <div className="h-24 flex items-center justify-center mb-4">
-                  {item.content}
+              { content: logo("h-12") },
+              { content: logo("h-9") },
+              { content: logo("h-16") },
+            ]
+              .map((item, i) => ({
+                ...item,
+                label: c.logos[i][0],
+                desc: c.logos[i][1],
+              }))
+              .map((item) => (
+                <div
+                  key={item.label}
+                  className="glass-card flex flex-col items-center text-center"
+                >
+                  <div className="h-24 flex items-center justify-center mb-4">
+                    {item.content}
+                  </div>
+                  <h3 className="text-sm font-semibold text-foreground">
+                    {item.label}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {item.desc}
+                  </p>
                 </div>
-                <h3 className="text-sm font-semibold text-foreground">
-                  {item.label}
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </section>
@@ -248,15 +247,14 @@ const BrandGuidelines = () => {
       <section className="section-spacing liquid-bg">
         <div className="container-custom">
           <ScrollReveal>
-            <h2 className="text-h2 mb-4">Color Palette</h2>
+            <h2 className="text-h2 mb-4">{c.colorTitle}</h2>
             <p className="text-body text-u-gray-300 mb-10 max-w-2xl">
-              Burgundy for identity, gold for actions, charcoal for surfaces.
-              Click any swatch to copy the hex value.
+              {c.colorSub}
             </p>
           </ScrollReveal>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {colors.map((c) => (
-              <ColorSwatch key={c.hex} color={c} />
+            {palette.map((col) => (
+              <ColorSwatch key={col.hex} color={col} />
             ))}
           </div>
         </div>
@@ -266,14 +264,13 @@ const BrandGuidelines = () => {
       <section className="section-spacing liquid-bg">
         <div className="container-custom">
           <ScrollReveal>
-            <h2 className="text-h2 mb-4">Typography</h2>
+            <h2 className="text-h2 mb-4">{c.typeTitle}</h2>
             <p className="text-body text-u-gray-300 mb-10 max-w-2xl">
-              Outfit as the primary typeface — clean, modern, and highly legible
-              across all sizes.
+              {c.typeSub}
             </p>
           </ScrollReveal>
           <div className="space-y-6">
-            {typography.map((t) => (
+            {type.map((t) => (
               <div
                 key={t.level}
                 className="glass-card !p-6 flex flex-col md:flex-row md:items-center gap-4"
@@ -306,30 +303,23 @@ const BrandGuidelines = () => {
       <section className="section-spacing liquid-bg">
         <div className="container-custom">
           <ScrollReveal>
-            <h2 className="text-h2 mb-4">Glass UI Components</h2>
+            <h2 className="text-h2 mb-4">{c.glassTitle}</h2>
             <p className="text-body text-u-gray-300 mb-10 max-w-2xl">
-              Semi-transparent surfaces with subtle borders, simulating glass
-              depth without performance-heavy blur.
+              {c.glassSub}
             </p>
           </ScrollReveal>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="glass-card">
-              <h3 className="text-h3 mb-2">Standard Card</h3>
-              <p className="text-sm text-muted-foreground">
-                Default glass card with hover lift + scale + gold border glow.
-              </p>
+              <h3 className="text-h3 mb-2">{c.cards[0][0]}</h3>
+              <p className="text-sm text-muted-foreground">{c.cards[0][1]}</p>
             </div>
             <div className="card-float p-7">
-              <h3 className="text-h3 mb-2">Float Card</h3>
-              <p className="text-sm text-muted-foreground">
-                Alternative with gold border highlight on hover.
-              </p>
+              <h3 className="text-h3 mb-2">{c.cards[1][0]}</h3>
+              <p className="text-sm text-muted-foreground">{c.cards[1][1]}</p>
             </div>
             <div className="glass-card motion-shimmer">
-              <h3 className="text-h3 mb-2">Shimmer Card</h3>
-              <p className="text-sm text-muted-foreground">
-                Achievement or completion state with gold shimmer sweep.
-              </p>
+              <h3 className="text-h3 mb-2">{c.cards[2][0]}</h3>
+              <p className="text-sm text-muted-foreground">{c.cards[2][1]}</p>
             </div>
           </div>
         </div>
@@ -339,16 +329,15 @@ const BrandGuidelines = () => {
       <section className="section-spacing liquid-bg">
         <div className="container-custom">
           <ScrollReveal>
-            <h2 className="text-h2 mb-4">Motion Language</h2>
+            <h2 className="text-h2 mb-4">{c.motionTitle}</h2>
             <p className="text-body text-u-gray-300 mb-10 max-w-2xl">
-              All animations follow a calm, breathing rhythm — never faster than
-              200ms, never aggressive.
+              {c.motionSub}
             </p>
           </ScrollReveal>
           <div className="grid md:grid-cols-3 gap-6">
-            {motionTypes.map((m) => (
+            {motion.map((m) => (
               <div
-                key={m.name}
+                key={m.class}
                 className="glass-card !p-6 flex flex-col items-center text-center"
               >
                 <div
@@ -375,22 +364,21 @@ const BrandGuidelines = () => {
       <section className="section-spacing liquid-bg">
         <div className="container-custom">
           <ScrollReveal>
-            <h2 className="text-h2 mb-4">Brand Voice</h2>
+            <h2 className="text-h2 mb-4">{c.voiceTitle}</h2>
             <p className="text-body text-u-gray-300 mb-10 max-w-2xl">
-              Clear, supportive, and evidence-based. Never alarmist or
-              prescriptive.
+              {c.voiceSub}
             </p>
           </ScrollReveal>
           <div className="grid md:grid-cols-2 gap-6 max-w-3xl">
             <div className="glass-card !p-6 border-destructive/20">
               <p className="text-xs text-destructive font-medium uppercase tracking-wider mb-3">
-                Avoid
+                {c.avoid}
               </p>
               <p className="text-sm text-muted-foreground italic">
-                "Fix your anxiety."
+                {c.avoidSamples[0]}
               </p>
               <p className="text-sm text-muted-foreground italic mt-2">
-                "You need therapy now."
+                {c.avoidSamples[1]}
               </p>
             </div>
             <div
@@ -398,13 +386,11 @@ const BrandGuidelines = () => {
               style={{ borderColor: "rgba(255,179,0,0.2)" }}
             >
               <p className="text-xs text-u-gold font-medium uppercase tracking-wider mb-3">
-                Preferred
+                {c.preferred}
               </p>
-              <p className="text-sm text-foreground">
-                "Learn strategies to manage anxiety and improve wellbeing."
-              </p>
+              <p className="text-sm text-foreground">{c.preferredSamples[0]}</p>
               <p className="text-sm text-foreground mt-2">
-                "Explore how professional support can help you thrive."
+                {c.preferredSamples[1]}
               </p>
             </div>
           </div>

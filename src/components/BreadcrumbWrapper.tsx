@@ -31,6 +31,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/contexts/LocaleContext";
 import { stripLocalePrefix, addLocalePrefix } from "@/lib/i18n/utils";
+import { BRAND, seoForPath } from "@/lib/seo/meta";
 
 const breadcrumbConfig: Record<
   string,
@@ -142,10 +143,14 @@ export function BreadcrumbWrapper() {
           color: config.color,
         });
       } else {
+        // The page's curated title in this language ("سياسة الخصوصية", not
+        // "Privacy"), up to any subtitle; else the URL segment.
+        const seo = seoForPath(addLocalePrefix(path, locale));
         crumbs.push({
-          label:
-            segment.charAt(0).toUpperCase() +
-            segment.slice(1).replace(/-/g, " "),
+          label: seo.curated
+            ? seo.title.replace(BRAND, "").split(/\s*:\s/)[0]
+            : segment.charAt(0).toUpperCase() +
+              segment.slice(1).replace(/-/g, " "),
           href: addLocalePrefix(path, locale),
           icon: FileText,
           color: "text-u-gray-400",

@@ -103,7 +103,6 @@ export const MORE_PAGES: Record<string, PageCopy> = {
       fr: "Logo, couleurs, typographie et règles d'usage de la marque U.Psy, pour les partenaires et la presse.",
       ar: "الشعار والألوان والخطوط وقواعد استعمال علامة U.Psy، للشركاء والصحافة.",
     },
-    langs: ["en"],
   },
   "/apply/organization": {
     title: {
@@ -116,7 +115,6 @@ export const MORE_PAGES: Record<string, PageCopy> = {
       fr: "Clubs, écoles, entreprises et associations : postulez pour construire avec les psychologues U.Psy un programme pour vos équipes.",
       ar: "أندية ومدارس ومقاولات وجمعيات: قدّموا طلبكم لبناء برنامج لفرقكم مع أخصائيي U.Psy.",
     },
-    langs: ["fr"],
   },
   "/for-athletes": {
     title: {
@@ -165,7 +163,6 @@ export const MORE_PAGES: Record<string, PageCopy> = {
       fr: "Sport, travail et campus : diagnostics, programmes et formations par les psychologues U.Psy pour clubs, entreprises et universités.",
       ar: "الرياضة والعمل والجامعة: تشخيصات وبرامج وتكوينات من أخصائيي U.Psy للأندية والمقاولات والجامعات.",
     },
-    langs: ["en"],
   },
   "/talent-innovation-hub": {
     title: {
@@ -250,7 +247,6 @@ export const MORE_PAGES: Record<string, PageCopy> = {
       fr: "Règlement intérieur, charte éthique et déclaration sur l'honneur de la Ligue : les textes qui engagent chaque membre.",
       ar: "النظام الداخلي وميثاق الأخلاقيات والتصريح بالشرف للرابطة: النصوص التي يلتزم بها كل عضو.",
     },
-    langs: ["fr", "en"],
   },
   "/academy": {
     title: {
@@ -263,7 +259,6 @@ export const MORE_PAGES: Record<string, PageCopy> = {
       fr: "Quatre parcours certifiants, en présentiel et en ligne : psychologie du sport, préparation mentale, résilience et leadership, pratique clinique avancée.",
       ar: "أربعة مسارات بشهادة، حضورياً وعن بعد: علم نفس الرياضة والأداء، التحضير الذهني، المرونة والقيادة، الممارسة الإكلينيكية المتقدمة.",
     },
-    langs: ["fr"],
   },
   "/legal": {
     title: {
@@ -276,7 +271,6 @@ export const MORE_PAGES: Record<string, PageCopy> = {
       fr: "Éditeur et hébergement, éthique et confidentialité, et sécurité de la téléconsultation chez U.Psy.",
       ar: "معلومات الناشر والاستضافة، الأخلاقيات والسرية، وأمن الاستشارة عن بعد في U.Psy.",
     },
-    langs: ["fr", "en"],
   },
   "/privacy": {
     title: {
@@ -289,7 +283,6 @@ export const MORE_PAGES: Record<string, PageCopy> = {
       fr: "Comment U.Psy collecte, utilise, conserve et protège les données personnelles et de santé, conformément à la loi 09-08 et au RGPD.",
       ar: "كيف تجمع U.Psy البيانات الشخصية والصحية وتستعملها وتحفظها وتحميها، وفق القانون المغربي 09-08 والنظام الأوروبي.",
     },
-    langs: ["fr", "en"],
   },
   "/terms": {
     title: {
@@ -302,7 +295,6 @@ export const MORE_PAGES: Record<string, PageCopy> = {
       fr: "Les conditions qui encadrent l'utilisation de U.Psy : compte, réservations, annulations, paiements, spécialistes et responsabilité.",
       ar: "الشروط التي تؤطر استعمال U.Psy: الحساب، الحجوزات، الإلغاء، الأداء، المختصون والمسؤولية.",
     },
-    langs: ["fr", "en"],
   },
   "/observatoire": {
     title: {
