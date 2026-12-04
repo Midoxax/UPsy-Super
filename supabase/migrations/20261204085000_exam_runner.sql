@@ -46,6 +46,7 @@ CREATE INDEX IF NOT EXISTS exam_integrity_events_attempt_idx
 ALTER TABLE public.exam_integrity_events ENABLE ROW LEVEL SECURITY;
 -- No policies: read through exam_attempt_events() only.
 REVOKE ALL ON public.exam_integrity_events FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.exam_integrity_events TO service_role;
 
 -- 2. Helpers (internal) ---------------------------------------------------------------
 -- Caller's IP, country and browser, from the request headers.

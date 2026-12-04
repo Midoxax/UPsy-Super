@@ -20,6 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables, TablesInsert } from "@/integrations/supabase/types";
+import { useAdminExamCopy } from "@/lib/exams/admin-copy";
 import { Link } from "@/lib/router-compat";
 import { cn } from "@/lib/utils";
 import {
@@ -46,6 +47,7 @@ const fail = (e: unknown) =>
   toast.error(e instanceof Error ? e.message : "That didn't work.");
 
 export default function AdminExams() {
+  const a = useAdminExamCopy();
   const qc = useQueryClient();
   const exams = useQuery({
     queryKey: ["admin-exams"],
@@ -94,13 +96,10 @@ export default function AdminExams() {
             <h1 className="text-2xl md:text-3xl font-bold font-[Outfit]">
               Exams
             </h1>
-            <p className="text-sm text-muted-foreground">
-              Certification exams, sessions, question bank and candidates.
-              Payments to verify also appear in the Inbox.
-            </p>
+            <p className="text-sm text-muted-foreground">{a.lead}</p>
           </div>
           <Button onClick={() => create.mutate()} disabled={create.isPending}>
-            <Plus className="h-4 w-4 me-1" /> New exam
+            <Plus className="h-4 w-4 me-1" /> {a.newExam}
           </Button>
         </header>
 
@@ -110,9 +109,7 @@ export default function AdminExams() {
           <div className="grid md:grid-cols-[240px_1fr] gap-6">
             <nav aria-label="Exams" className="space-y-1">
               {exams.data?.length === 0 && (
-                <p className="text-sm text-muted-foreground">
-                  No exam yet. Create the first one.
-                </p>
+                <p className="text-sm text-muted-foreground">{a.noExam}</p>
               )}
               {exams.data?.map((e) => (
                 <button
@@ -183,6 +180,7 @@ function Field(props: {
 const num = (v: string) => (v === "" ? null : Number(v));
 
 function ExamSettings({ exam }: { exam: ExamRow }) {
+  const a = useAdminExamCopy();
   const qc = useQueryClient();
   const [f, setF] = useState<ExamRow>(exam);
   useEffect(() => setF(exam), [exam]);
@@ -295,7 +293,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4">
-        <Field label="Title (FR)" className="sm:col-span-2">
+        <Field label={a.titleFr} className="sm:col-span-2">
           <Input
             value={f.title}
             onChange={(e) => set("title", e.target.value)}
@@ -306,20 +304,20 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             required
           />
         </Field>
-        <Field label="Title (AR)">
+        <Field label={a.titleAr}>
           <Input
             dir="rtl"
             value={f.title_ar ?? ""}
             onChange={(e) => set("title_ar", e.target.value || null)}
           />
         </Field>
-        <Field label="Title (EN)">
+        <Field label={a.titleEn}>
           <Input
             value={f.title_en ?? ""}
             onChange={(e) => set("title_en", e.target.value || null)}
           />
         </Field>
-        <Field label="Address (slug)">
+        <Field label={a.slug}>
           <Input
             value={f.slug}
             onChange={(e) => set("slug", slugify(e.target.value))}
@@ -336,7 +334,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             <option value="lsspm">LSSPM × U.Psy</option>
           </select>
         </Field>
-        <Field label="Description (FR)" className="sm:col-span-2">
+        <Field label={a.descFr} className="sm:col-span-2">
           <Textarea
             rows={3}
             value={f.description ?? ""}
@@ -344,7 +342,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
           />
         </Field>
         <Field
-          label="Assessment criteria (FR)"
+          label={a.criteriaFr}
           className="sm:col-span-2"
           hint="Shown to candidates before they register: what is assessed, how, and what passing means."
         >
@@ -354,7 +352,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             onChange={(e) => set("criteria", e.target.value || null)}
           />
         </Field>
-        <Field label="Criteria (AR)">
+        <Field label={a.criteriaAr}>
           <Textarea
             dir="rtl"
             rows={3}
@@ -362,7 +360,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             onChange={(e) => set("criteria_ar", e.target.value || null)}
           />
         </Field>
-        <Field label="Criteria (EN)">
+        <Field label={a.criteriaEn}>
           <Textarea
             rows={3}
             value={f.criteria_en ?? ""}
@@ -372,7 +370,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
       </div>
 
       <fieldset className="space-y-3 rounded-2xl border p-4">
-        <legend className="px-1 text-sm font-semibold">Who may sit it</legend>
+        <legend className="px-1 text-sm font-semibold">{a.whoMay}</legend>
         <div className="flex flex-wrap gap-2">
           {PROFILES.map((p) => (
             <button
@@ -400,10 +398,10 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             checked={f.league_members_only}
             onCheckedChange={(v) => set("league_members_only", v)}
           />
-          Active League members only
+          {a.membersOnly}
         </label>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Field label="Linked training">
+          <Field label={a.training}>
             <select
               className="h-10 w-full rounded-md border bg-background px-3 text-sm"
               value={f.training_id ?? ""}
@@ -420,24 +418,24 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
               ))}
             </select>
           </Field>
-          <Field label="Training rule">
+          <Field label={a.trainingRule}>
             <select
               className="h-10 w-full rounded-md border bg-background px-3 text-sm"
               value={f.training_rule}
               disabled={!f.training_id}
               onChange={(e) => set("training_rule", e.target.value)}
             >
-              <option value="none">Not required</option>
-              <option value="enrolled">Must be enrolled</option>
-              <option value="completed">Must have completed it</option>
+              <option value="none">{a.notRequired}</option>
+              <option value="enrolled">{a.mustEnroll}</option>
+              <option value="completed">{a.mustComplete}</option>
             </select>
           </Field>
         </div>
       </fieldset>
 
       <fieldset className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-2xl border p-4">
-        <legend className="px-1 text-sm font-semibold">Format and fees</legend>
-        <Field label="Questions drawn">
+        <legend className="px-1 text-sm font-semibold">{a.format}</legend>
+        <Field label={a.drawn}>
           <Input
             type="number"
             min={1}
@@ -446,7 +444,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             onChange={(e) => set("question_count", Number(e.target.value))}
           />
         </Field>
-        <Field label="Duration (min)">
+        <Field label={a.duration}>
           <Input
             type="number"
             min={5}
@@ -455,7 +453,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             onChange={(e) => set("duration_minutes", Number(e.target.value))}
           />
         </Field>
-        <Field label="Pass mark (%)">
+        <Field label={a.passMark}>
           <Input
             type="number"
             min={1}
@@ -474,7 +472,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             onChange={(e) => set("max_attempts", Number(e.target.value))}
           />
         </Field>
-        <Field label="Fee (MAD)">
+        <Field label={a.fee}>
           <Input
             type="number"
             min={0}
@@ -482,7 +480,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             onChange={(e) => set("price_mad", Number(e.target.value))}
           />
         </Field>
-        <Field label="Member fee (MAD)">
+        <Field label={a.memberFee}>
           <Input
             type="number"
             min={0}
@@ -490,7 +488,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             onChange={(e) => set("member_price_mad", num(e.target.value))}
           />
         </Field>
-        <Field label="Valid (months)">
+        <Field label={a.validity}>
           <Input
             type="number"
             min={1}
@@ -499,7 +497,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
             onChange={(e) => set("validity_months", num(e.target.value))}
           />
         </Field>
-        <Field label="CPD hours">
+        <Field label={a.cpd}>
           <Input
             type="number"
             min={0.5}
@@ -537,7 +535,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
               ) && remove.mutate()
             }
           >
-            <Trash2 className="h-4 w-4 me-1" /> Delete draft
+            <Trash2 className="h-4 w-4 me-1" /> {a.deleteDraft}
           </Button>
         )}
       </div>
@@ -546,6 +544,7 @@ function ExamSettings({ exam }: { exam: ExamRow }) {
 }
 
 function ExamSessions({ exam }: { exam: ExamRow }) {
+  const a = useAdminExamCopy();
   const qc = useQueryClient();
   const key = ["exam-windows", exam.id];
   const windows = useQuery({
@@ -614,7 +613,7 @@ function ExamSessions({ exam }: { exam: ExamRow }) {
     <div className="space-y-6 pt-4">
       <ul className="space-y-2">
         {windows.data?.length === 0 && (
-          <p className="text-sm text-muted-foreground">No session yet.</p>
+          <p className="text-sm text-muted-foreground">{a.noSession}</p>
         )}
         {windows.data?.map((w) => (
           <li key={w.id} className="rounded-2xl border p-3">
@@ -637,7 +636,7 @@ function ExamSessions({ exam }: { exam: ExamRow }) {
                 </Button>
                 <Button size="sm" variant="outline" asChild>
                   <Link to={`/admin/exams/room/${w.id}`}>
-                    <Radio className="h-4 w-4 me-1" /> Live room
+                    <Radio className="h-4 w-4 me-1" /> {a.liveRoom}
                   </Link>
                 </Button>
                 <Button
@@ -666,11 +665,13 @@ function ExamSessions({ exam }: { exam: ExamRow }) {
           add.mutate();
         }}
       >
-        <p className="sm:col-span-2 text-sm font-semibold">Add a session</p>
-        <Field label="Label (optional)" className="sm:col-span-2">
+        <p className="sm:col-span-2 text-sm font-semibold">
+          {a.addSessionTitle}
+        </p>
+        <Field label={a.sessionLabel} className="sm:col-span-2">
           <Input
             value={draft.label}
-            placeholder="Session de printemps"
+            placeholder={a.sessionPlaceholder}
             onChange={(e) => setDraft({ ...draft, label: e.target.value })}
           />
         </Field>
@@ -690,17 +691,14 @@ function ExamSessions({ exam }: { exam: ExamRow }) {
             required
           />
         </Field>
-        <Field
-          label="Registration closes"
-          hint="Default: when the session opens."
-        >
+        <Field label={a.regCloses} hint="Default: when the session opens.">
           <Input
             type="datetime-local"
             value={draft.regCloses}
             onChange={(e) => setDraft({ ...draft, regCloses: e.target.value })}
           />
         </Field>
-        <Field label="Seats (optional)">
+        <Field label={a.seats}>
           <Input
             type="number"
             min={1}
@@ -710,7 +708,7 @@ function ExamSessions({ exam }: { exam: ExamRow }) {
         </Field>
         <div className="sm:col-span-2">
           <Button type="submit" disabled={!valid || add.isPending}>
-            <Plus className="h-4 w-4 me-1" /> Add session
+            <Plus className="h-4 w-4 me-1" /> {a.addSession}
           </Button>
         </div>
       </form>
@@ -723,6 +721,7 @@ function ExamSessions({ exam }: { exam: ExamRow }) {
 }
 
 function Roster({ windowId }: { windowId: string }) {
+  const a = useAdminExamCopy();
   const qc = useQueryClient();
   const key = ["exam-roster", windowId];
   const roster = useQuery({
@@ -759,7 +758,7 @@ function Roster({ windowId }: { windowId: string }) {
     return <Loader2 className="mt-3 h-4 w-4 animate-spin" />;
   if (!roster.data?.length)
     return (
-      <p className="mt-3 text-sm text-muted-foreground">No candidate yet.</p>
+      <p className="mt-3 text-sm text-muted-foreground">{a.noCandidate}</p>
     );
   return (
     <div className="mt-3 overflow-x-auto">
@@ -807,7 +806,7 @@ function Roster({ windowId }: { windowId: string }) {
                       onClick={() =>
                         verify.mutate({ id: r.registration_id, ok: true })
                       }
-                      aria-label="Confirm payment"
+                      aria-label={a.confirmPayment}
                     >
                       <Check className="h-4 w-4" />
                     </Button>
@@ -817,7 +816,7 @@ function Roster({ windowId }: { windowId: string }) {
                       onClick={() =>
                         verify.mutate({ id: r.registration_id, ok: false })
                       }
-                      aria-label="Reject payment"
+                      aria-label={a.rejectPayment}
                     >
                       <X className="h-4 w-4" />
                     </Button>
@@ -833,6 +832,7 @@ function Roster({ windowId }: { windowId: string }) {
 }
 
 function QuestionBank({ exam }: { exam: ExamRow }) {
+  const a = useAdminExamCopy();
   const qc = useQueryClient();
   const key = ["exam-questions", exam.id];
   const questions = useQuery({
@@ -932,7 +932,7 @@ function QuestionBank({ exam }: { exam: ExamRow }) {
 
       <div className="space-y-2 rounded-2xl border p-4">
         <Label htmlFor="bulk-questions" className="font-semibold">
-          Add questions
+          {a.addQuestions}
         </Label>
         <div className="flex gap-1" role="radiogroup" aria-label="Pool">
           {(["exam", "practice"] as const).map((p) => (

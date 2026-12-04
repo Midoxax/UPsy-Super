@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS public.inbox_triage (
 ALTER TABLE public.inbox_triage ENABLE ROW LEVEL SECURITY;
 -- No policies: read and written only through the functions below.
 REVOKE ALL ON public.inbox_triage FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.inbox_triage TO service_role;
 
 -- Which queue a kind belongs to.
 CREATE OR REPLACE FUNCTION public.inbox_section(_kind text) RETURNS text

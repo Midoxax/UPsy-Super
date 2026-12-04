@@ -225,10 +225,15 @@ DROP POLICY IF EXISTS exam_attempts_read ON public.exam_attempts;
 CREATE POLICY exam_attempts_read ON public.exam_attempts FOR SELECT TO authenticated
   USING ((SELECT public.has_role((SELECT auth.uid()), 'admin')));
 
-GRANT SELECT ON public.exams, public.exam_windows TO anon;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.exams, public.exam_windows, public.exam_questions TO authenticated;
+-- One table per statement (scripts/check-migrations-safety.mjs reads them so).
+GRANT SELECT ON public.exams TO anon;
+GRANT SELECT ON public.exam_windows TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.exams TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.exam_windows TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.exam_questions TO authenticated;
 REVOKE ALL ON public.exam_registrations, public.exam_attempts FROM anon;
-GRANT SELECT ON public.exam_registrations, public.exam_attempts TO authenticated;
+GRANT SELECT ON public.exam_registrations TO authenticated;
+GRANT SELECT ON public.exam_attempts TO authenticated;
 
 -- 6. Eligibility -----------------------------------------------------------------
 -- Reasons (codes the page translates): sign_in, profile, members_only,
