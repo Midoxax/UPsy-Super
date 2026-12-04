@@ -5134,6 +5134,13 @@ export type Database = {
       };
       exam_attempts: {
         Row: {
+          answers_seq: number;
+          session_key: string | null;
+          last_seen_at: string | null;
+          start_ip: string | null;
+          last_ip: string | null;
+          country: string | null;
+          user_agent: string | null;
           id: string;
           registration_id: string;
           exam_id: string;
@@ -5151,6 +5158,13 @@ export type Database = {
           certificate_id: string | null;
         };
         Insert: {
+          answers_seq?: number;
+          session_key?: string | null;
+          last_seen_at?: string | null;
+          start_ip?: string | null;
+          last_ip?: string | null;
+          country?: string | null;
+          user_agent?: string | null;
           id?: string;
           registration_id: string;
           exam_id: string;
@@ -5168,6 +5182,13 @@ export type Database = {
           certificate_id?: string | null;
         };
         Update: {
+          answers_seq?: number;
+          session_key?: string | null;
+          last_seen_at?: string | null;
+          start_ip?: string | null;
+          last_ip?: string | null;
+          country?: string | null;
+          user_agent?: string | null;
           id?: string;
           registration_id?: string;
           exam_id?: string;
@@ -5183,6 +5204,39 @@ export type Database = {
           reviewed_at?: string | null;
           review_note?: string | null;
           certificate_id?: string | null;
+        };
+        Relationships: [];
+      };
+      exam_integrity_events: {
+        Row: {
+          id: number;
+          attempt_id: string;
+          kind: string;
+          severity: string;
+          detail: Json;
+          ip: string | null;
+          client_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: number;
+          attempt_id: string;
+          kind: string;
+          severity: string;
+          detail?: Json;
+          ip?: string | null;
+          client_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: number;
+          attempt_id?: string;
+          kind?: string;
+          severity?: string;
+          detail?: Json;
+          ip?: string | null;
+          client_at?: string | null;
+          created_at?: string;
         };
         Relationships: [];
       };
@@ -9810,7 +9864,10 @@ export type Database = {
       };
       exam_catalog: { Args: Record<PropertyKey, never>; Returns: Json };
       register_exam: { Args: { _window: string }; Returns: string };
-      cancel_exam_registration: { Args: { _registration: string }; Returns: undefined };
+      cancel_exam_registration: {
+        Args: { _registration: string };
+        Returns: undefined;
+      };
       submit_exam_payment: {
         Args: { _registration: string; _reference: string };
         Returns: undefined;
@@ -9820,6 +9877,48 @@ export type Database = {
         Returns: string;
       };
       exam_payment_info: { Args: { _registration: string }; Returns: Json };
+      exam_start: {
+        Args: { _registration: string; _session?: string };
+        Returns: Json;
+      };
+      exam_save: {
+        Args: {
+          _attempt: string;
+          _answers: Json;
+          _seq: number;
+          _session?: string;
+        };
+        Returns: Json;
+      };
+      exam_events: {
+        Args: { _attempt: string; _events: Json; _session?: string };
+        Returns: undefined;
+      };
+      exam_submit: {
+        Args: {
+          _attempt: string;
+          _answers: Json;
+          _seq: number;
+          _session?: string;
+        };
+        Returns: Json;
+      };
+      exam_room: { Args: { _window: string }; Returns: Json };
+      exam_attempt_events: {
+        Args: { _attempt: string };
+        Returns: {
+          kind: string;
+          severity: string;
+          detail: Json;
+          ip: string | null;
+          client_at: string | null;
+          created_at: string;
+        }[];
+      };
+      exam_review: {
+        Args: { _attempt: string; _validate: boolean; _note?: string };
+        Returns: string;
+      };
       exam_bank_size: { Args: { _exam: string }; Returns: number };
       exam_window_roster: {
         Args: { _window: string };

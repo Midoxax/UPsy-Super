@@ -135,6 +135,7 @@ import { Route as DashboardClientRouteImport } from './routes/dashboard/client'
 import { Route as DashboardOrganizationRouteImport } from './routes/dashboard/organization'
 import { Route as DashboardSpecialistRouteImport } from './routes/dashboard/specialist'
 import { Route as ExamsIndexRouteImport } from './routes/exams/index'
+import { Route as ExamsRegistrationIdRouteImport } from './routes/exams/$registrationId'
 import { Route as IntakeIndexRouteImport } from './routes/intake/index'
 import { Route as IntakeBookingIdRouteImport } from './routes/intake/$bookingId'
 import { Route as InviteCodeRouteImport } from './routes/invite/$code'
@@ -197,6 +198,7 @@ import { Route as LocaleDashboardClientRouteImport } from './routes/$locale/dash
 import { Route as LocaleDashboardOrganizationRouteImport } from './routes/$locale/dashboard/organization'
 import { Route as LocaleDashboardSpecialistRouteImport } from './routes/$locale/dashboard/specialist'
 import { Route as LocaleExamsIndexRouteImport } from './routes/$locale/exams/index'
+import { Route as LocaleExamsRegistrationIdRouteImport } from './routes/$locale/exams/$registrationId'
 import { Route as LocaleIntakeIndexRouteImport } from './routes/$locale/intake/index'
 import { Route as LocaleIntakeBookingIdRouteImport } from './routes/$locale/intake/$bookingId'
 import { Route as LocaleInviteCodeRouteImport } from './routes/$locale/invite/$code'
@@ -242,12 +244,14 @@ import { Route as LocaleLearnLiveIdRouteImport } from './routes/$locale/learn/li
 import { Route as LocaleLearnLiveManageRouteImport } from './routes/$locale/learn/live/manage'
 import { Route as LocaleLearnTrainingsIndexRouteImport } from './routes/$locale/learn/trainings/index'
 import { Route as LocaleLearnTrainingsSlugRouteImport } from './routes/$locale/learn/trainings/$slug'
+import { Route as AdminExamsRoomWindowIdRouteImport } from './routes/admin/exams_.room.$windowId'
 import { Route as LearnLiveManageSeriesRouteImport } from './routes/learn/live/manage/series'
 import { Route as LearnLiveSeriesIndexRouteImport } from './routes/learn/live/series/index'
 import { Route as LearnLiveSeriesIdRouteImport } from './routes/learn/live/series/$id'
 import { Route as OpsWorkspaceEventsIndexRouteImport } from './routes/ops/$workspace/events/index'
 import { Route as OpsWorkspaceEventsEventIdRouteImport } from './routes/ops/$workspace/events/$eventId'
 import { Route as OpsWorkspaceEventsNewRouteImport } from './routes/ops/$workspace/events/new'
+import { Route as LocaleAdminExamsRoomWindowIdRouteImport } from './routes/$locale/admin/exams_.room.$windowId'
 import { Route as LocaleLearnLiveManageSeriesRouteImport } from './routes/$locale/learn/live/manage/series'
 import { Route as LocaleLearnLiveSeriesIndexRouteImport } from './routes/$locale/learn/live/series/index'
 import { Route as LocaleLearnLiveSeriesIdRouteImport } from './routes/$locale/learn/live/series/$id'
@@ -891,6 +895,11 @@ const ExamsIndexRoute = ExamsIndexRouteImport.update({
   path: '/exams/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamsRegistrationIdRoute = ExamsRegistrationIdRouteImport.update({
+  id: '/exams/$registrationId',
+  path: '/exams/$registrationId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IntakeIndexRoute = IntakeIndexRouteImport.update({
   id: '/intake/',
   path: '/intake/',
@@ -1217,6 +1226,12 @@ const LocaleExamsIndexRoute = LocaleExamsIndexRouteImport.update({
   path: '/$locale/exams/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleExamsRegistrationIdRoute =
+  LocaleExamsRegistrationIdRouteImport.update({
+    id: '/$locale/exams/$registrationId',
+    path: '/$locale/exams/$registrationId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LocaleIntakeIndexRoute = LocaleIntakeIndexRouteImport.update({
   id: '/$locale/intake/',
   path: '/$locale/intake/',
@@ -1449,6 +1464,11 @@ const LocaleLearnTrainingsSlugRoute =
     path: '/$locale/learn/trainings/$slug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AdminExamsRoomWindowIdRoute = AdminExamsRoomWindowIdRouteImport.update({
+  id: '/admin/exams_/room/$windowId',
+  path: '/admin/exams/room/$windowId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnLiveManageSeriesRoute = LearnLiveManageSeriesRouteImport.update({
   id: '/series',
   path: '/series',
@@ -1480,6 +1500,12 @@ const OpsWorkspaceEventsNewRoute = OpsWorkspaceEventsNewRouteImport.update({
   path: '/events/new',
   getParentRoute: () => OpsWorkspaceRoute,
 } as any)
+const LocaleAdminExamsRoomWindowIdRoute =
+  LocaleAdminExamsRoomWindowIdRouteImport.update({
+    id: '/$locale/admin/exams_/room/$windowId',
+    path: '/$locale/admin/exams/room/$windowId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LocaleLearnLiveManageSeriesRoute =
   LocaleLearnLiveManageSeriesRouteImport.update({
     id: '/series',
@@ -1617,6 +1643,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/client': typeof DashboardClientRoute
   '/dashboard/organization': typeof DashboardOrganizationRoute
   '/dashboard/specialist': typeof DashboardSpecialistRoute
+  '/exams/$registrationId': typeof ExamsRegistrationIdRoute
   '/intake/$bookingId': typeof IntakeBookingIdRoute
   '/invite/$code': typeof InviteCodeRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -1680,6 +1707,7 @@ export interface FileRoutesByFullPath {
   '/$locale/dashboard/client': typeof LocaleDashboardClientRoute
   '/$locale/dashboard/organization': typeof LocaleDashboardOrganizationRoute
   '/$locale/dashboard/specialist': typeof LocaleDashboardSpecialistRoute
+  '/$locale/exams/$registrationId': typeof LocaleExamsRegistrationIdRoute
   '/$locale/intake/$bookingId': typeof LocaleIntakeBookingIdRoute
   '/$locale/invite/$code': typeof LocaleInviteCodeRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
@@ -1730,6 +1758,7 @@ export interface FileRoutesByFullPath {
   '/$locale/learn/live/$id': typeof LocaleLearnLiveIdRoute
   '/$locale/learn/live/manage': typeof LocaleLearnLiveManageRouteWithChildren
   '/$locale/learn/trainings/$slug': typeof LocaleLearnTrainingsSlugRoute
+  '/admin/exams/room/$windowId': typeof AdminExamsRoomWindowIdRoute
   '/learn/live/manage/series': typeof LearnLiveManageSeriesRoute
   '/learn/live/series/$id': typeof LearnLiveSeriesIdRoute
   '/ops/$workspace/events/$eventId': typeof OpsWorkspaceEventsEventIdRoute
@@ -1738,6 +1767,7 @@ export interface FileRoutesByFullPath {
   '/$locale/learn/trainings/': typeof LocaleLearnTrainingsIndexRoute
   '/learn/live/series/': typeof LearnLiveSeriesIndexRoute
   '/ops/$workspace/events/': typeof OpsWorkspaceEventsIndexRoute
+  '/$locale/admin/exams/room/$windowId': typeof LocaleAdminExamsRoomWindowIdRoute
   '/$locale/learn/live/manage/series': typeof LocaleLearnLiveManageSeriesRoute
   '/$locale/learn/live/series/$id': typeof LocaleLearnLiveSeriesIdRoute
   '/$locale/learn/live/series/': typeof LocaleLearnLiveSeriesIndexRoute
@@ -1861,6 +1891,7 @@ export interface FileRoutesByTo {
   '/dashboard/client': typeof DashboardClientRoute
   '/dashboard/organization': typeof DashboardOrganizationRoute
   '/dashboard/specialist': typeof DashboardSpecialistRoute
+  '/exams/$registrationId': typeof ExamsRegistrationIdRoute
   '/intake/$bookingId': typeof IntakeBookingIdRoute
   '/invite/$code': typeof InviteCodeRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -1923,6 +1954,7 @@ export interface FileRoutesByTo {
   '/$locale/dashboard/client': typeof LocaleDashboardClientRoute
   '/$locale/dashboard/organization': typeof LocaleDashboardOrganizationRoute
   '/$locale/dashboard/specialist': typeof LocaleDashboardSpecialistRoute
+  '/$locale/exams/$registrationId': typeof LocaleExamsRegistrationIdRoute
   '/$locale/intake/$bookingId': typeof LocaleIntakeBookingIdRoute
   '/$locale/invite/$code': typeof LocaleInviteCodeRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
@@ -1973,6 +2005,7 @@ export interface FileRoutesByTo {
   '/$locale/learn/live/$id': typeof LocaleLearnLiveIdRoute
   '/$locale/learn/live/manage': typeof LocaleLearnLiveManageRouteWithChildren
   '/$locale/learn/trainings/$slug': typeof LocaleLearnTrainingsSlugRoute
+  '/admin/exams/room/$windowId': typeof AdminExamsRoomWindowIdRoute
   '/learn/live/manage/series': typeof LearnLiveManageSeriesRoute
   '/learn/live/series/$id': typeof LearnLiveSeriesIdRoute
   '/ops/$workspace/events/$eventId': typeof OpsWorkspaceEventsEventIdRoute
@@ -1981,6 +2014,7 @@ export interface FileRoutesByTo {
   '/$locale/learn/trainings': typeof LocaleLearnTrainingsIndexRoute
   '/learn/live/series': typeof LearnLiveSeriesIndexRoute
   '/ops/$workspace/events': typeof OpsWorkspaceEventsIndexRoute
+  '/$locale/admin/exams/room/$windowId': typeof LocaleAdminExamsRoomWindowIdRoute
   '/$locale/learn/live/manage/series': typeof LocaleLearnLiveManageSeriesRoute
   '/$locale/learn/live/series/$id': typeof LocaleLearnLiveSeriesIdRoute
   '/$locale/learn/live/series': typeof LocaleLearnLiveSeriesIndexRoute
@@ -2105,6 +2139,7 @@ export interface FileRoutesById {
   '/dashboard/client': typeof DashboardClientRoute
   '/dashboard/organization': typeof DashboardOrganizationRoute
   '/dashboard/specialist': typeof DashboardSpecialistRoute
+  '/exams/$registrationId': typeof ExamsRegistrationIdRoute
   '/intake/$bookingId': typeof IntakeBookingIdRoute
   '/invite/$code': typeof InviteCodeRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -2168,6 +2203,7 @@ export interface FileRoutesById {
   '/$locale/dashboard/client': typeof LocaleDashboardClientRoute
   '/$locale/dashboard/organization': typeof LocaleDashboardOrganizationRoute
   '/$locale/dashboard/specialist': typeof LocaleDashboardSpecialistRoute
+  '/$locale/exams/$registrationId': typeof LocaleExamsRegistrationIdRoute
   '/$locale/intake/$bookingId': typeof LocaleIntakeBookingIdRoute
   '/$locale/invite/$code': typeof LocaleInviteCodeRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
@@ -2218,6 +2254,7 @@ export interface FileRoutesById {
   '/$locale/learn/live/$id': typeof LocaleLearnLiveIdRoute
   '/$locale/learn/live/manage': typeof LocaleLearnLiveManageRouteWithChildren
   '/$locale/learn/trainings/$slug': typeof LocaleLearnTrainingsSlugRoute
+  '/admin/exams_/room/$windowId': typeof AdminExamsRoomWindowIdRoute
   '/learn/live/manage/series': typeof LearnLiveManageSeriesRoute
   '/learn/live/series/$id': typeof LearnLiveSeriesIdRoute
   '/ops/$workspace/events/$eventId': typeof OpsWorkspaceEventsEventIdRoute
@@ -2226,6 +2263,7 @@ export interface FileRoutesById {
   '/$locale/learn/trainings/': typeof LocaleLearnTrainingsIndexRoute
   '/learn/live/series/': typeof LearnLiveSeriesIndexRoute
   '/ops/$workspace/events/': typeof OpsWorkspaceEventsIndexRoute
+  '/$locale/admin/exams_/room/$windowId': typeof LocaleAdminExamsRoomWindowIdRoute
   '/$locale/learn/live/manage/series': typeof LocaleLearnLiveManageSeriesRoute
   '/$locale/learn/live/series/$id': typeof LocaleLearnLiveSeriesIdRoute
   '/$locale/learn/live/series/': typeof LocaleLearnLiveSeriesIndexRoute
@@ -2351,6 +2389,7 @@ export interface FileRouteTypes {
     | '/dashboard/client'
     | '/dashboard/organization'
     | '/dashboard/specialist'
+    | '/exams/$registrationId'
     | '/intake/$bookingId'
     | '/invite/$code'
     | '/learn/$slug'
@@ -2414,6 +2453,7 @@ export interface FileRouteTypes {
     | '/$locale/dashboard/client'
     | '/$locale/dashboard/organization'
     | '/$locale/dashboard/specialist'
+    | '/$locale/exams/$registrationId'
     | '/$locale/intake/$bookingId'
     | '/$locale/invite/$code'
     | '/$locale/learn/$slug'
@@ -2464,6 +2504,7 @@ export interface FileRouteTypes {
     | '/$locale/learn/live/$id'
     | '/$locale/learn/live/manage'
     | '/$locale/learn/trainings/$slug'
+    | '/admin/exams/room/$windowId'
     | '/learn/live/manage/series'
     | '/learn/live/series/$id'
     | '/ops/$workspace/events/$eventId'
@@ -2472,6 +2513,7 @@ export interface FileRouteTypes {
     | '/$locale/learn/trainings/'
     | '/learn/live/series/'
     | '/ops/$workspace/events/'
+    | '/$locale/admin/exams/room/$windowId'
     | '/$locale/learn/live/manage/series'
     | '/$locale/learn/live/series/$id'
     | '/$locale/learn/live/series/'
@@ -2595,6 +2637,7 @@ export interface FileRouteTypes {
     | '/dashboard/client'
     | '/dashboard/organization'
     | '/dashboard/specialist'
+    | '/exams/$registrationId'
     | '/intake/$bookingId'
     | '/invite/$code'
     | '/learn/$slug'
@@ -2657,6 +2700,7 @@ export interface FileRouteTypes {
     | '/$locale/dashboard/client'
     | '/$locale/dashboard/organization'
     | '/$locale/dashboard/specialist'
+    | '/$locale/exams/$registrationId'
     | '/$locale/intake/$bookingId'
     | '/$locale/invite/$code'
     | '/$locale/learn/$slug'
@@ -2707,6 +2751,7 @@ export interface FileRouteTypes {
     | '/$locale/learn/live/$id'
     | '/$locale/learn/live/manage'
     | '/$locale/learn/trainings/$slug'
+    | '/admin/exams/room/$windowId'
     | '/learn/live/manage/series'
     | '/learn/live/series/$id'
     | '/ops/$workspace/events/$eventId'
@@ -2715,6 +2760,7 @@ export interface FileRouteTypes {
     | '/$locale/learn/trainings'
     | '/learn/live/series'
     | '/ops/$workspace/events'
+    | '/$locale/admin/exams/room/$windowId'
     | '/$locale/learn/live/manage/series'
     | '/$locale/learn/live/series/$id'
     | '/$locale/learn/live/series'
@@ -2838,6 +2884,7 @@ export interface FileRouteTypes {
     | '/dashboard/client'
     | '/dashboard/organization'
     | '/dashboard/specialist'
+    | '/exams/$registrationId'
     | '/intake/$bookingId'
     | '/invite/$code'
     | '/learn/$slug'
@@ -2901,6 +2948,7 @@ export interface FileRouteTypes {
     | '/$locale/dashboard/client'
     | '/$locale/dashboard/organization'
     | '/$locale/dashboard/specialist'
+    | '/$locale/exams/$registrationId'
     | '/$locale/intake/$bookingId'
     | '/$locale/invite/$code'
     | '/$locale/learn/$slug'
@@ -2951,6 +2999,7 @@ export interface FileRouteTypes {
     | '/$locale/learn/live/$id'
     | '/$locale/learn/live/manage'
     | '/$locale/learn/trainings/$slug'
+    | '/admin/exams_/room/$windowId'
     | '/learn/live/manage/series'
     | '/learn/live/series/$id'
     | '/ops/$workspace/events/$eventId'
@@ -2959,6 +3008,7 @@ export interface FileRouteTypes {
     | '/$locale/learn/trainings/'
     | '/learn/live/series/'
     | '/ops/$workspace/events/'
+    | '/$locale/admin/exams_/room/$windowId'
     | '/$locale/learn/live/manage/series'
     | '/$locale/learn/live/series/$id'
     | '/$locale/learn/live/series/'
@@ -3083,6 +3133,7 @@ export interface RootRouteChildren {
   DashboardClientRoute: typeof DashboardClientRoute
   DashboardOrganizationRoute: typeof DashboardOrganizationRoute
   DashboardSpecialistRoute: typeof DashboardSpecialistRoute
+  ExamsRegistrationIdRoute: typeof ExamsRegistrationIdRoute
   IntakeBookingIdRoute: typeof IntakeBookingIdRoute
   InviteCodeRoute: typeof InviteCodeRoute
   LearnSlugRoute: typeof LearnSlugRoute
@@ -3146,6 +3197,7 @@ export interface RootRouteChildren {
   LocaleDashboardClientRoute: typeof LocaleDashboardClientRoute
   LocaleDashboardOrganizationRoute: typeof LocaleDashboardOrganizationRoute
   LocaleDashboardSpecialistRoute: typeof LocaleDashboardSpecialistRoute
+  LocaleExamsRegistrationIdRoute: typeof LocaleExamsRegistrationIdRoute
   LocaleIntakeBookingIdRoute: typeof LocaleIntakeBookingIdRoute
   LocaleInviteCodeRoute: typeof LocaleInviteCodeRoute
   LocaleLearnSlugRoute: typeof LocaleLearnSlugRoute
@@ -3192,10 +3244,12 @@ export interface RootRouteChildren {
   LocaleLearnLiveIdRoute: typeof LocaleLearnLiveIdRoute
   LocaleLearnLiveManageRoute: typeof LocaleLearnLiveManageRouteWithChildren
   LocaleLearnTrainingsSlugRoute: typeof LocaleLearnTrainingsSlugRoute
+  AdminExamsRoomWindowIdRoute: typeof AdminExamsRoomWindowIdRoute
   LearnLiveSeriesIdRoute: typeof LearnLiveSeriesIdRoute
   LocaleLearnLiveIndexRoute: typeof LocaleLearnLiveIndexRoute
   LocaleLearnTrainingsIndexRoute: typeof LocaleLearnTrainingsIndexRoute
   LearnLiveSeriesIndexRoute: typeof LearnLiveSeriesIndexRoute
+  LocaleAdminExamsRoomWindowIdRoute: typeof LocaleAdminExamsRoomWindowIdRoute
   LocaleLearnLiveSeriesIdRoute: typeof LocaleLearnLiveSeriesIdRoute
   LocaleLearnLiveSeriesIndexRoute: typeof LocaleLearnLiveSeriesIndexRoute
 }
@@ -4084,6 +4138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exams/$registrationId': {
+      id: '/exams/$registrationId'
+      path: '/exams/$registrationId'
+      fullPath: '/exams/$registrationId'
+      preLoaderRoute: typeof ExamsRegistrationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/intake/': {
       id: '/intake/'
       path: '/intake'
@@ -4518,6 +4579,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleExamsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$locale/exams/$registrationId': {
+      id: '/$locale/exams/$registrationId'
+      path: '/$locale/exams/$registrationId'
+      fullPath: '/$locale/exams/$registrationId'
+      preLoaderRoute: typeof LocaleExamsRegistrationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$locale/intake/': {
       id: '/$locale/intake/'
       path: '/$locale/intake'
@@ -4833,6 +4901,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleLearnTrainingsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/exams_/room/$windowId': {
+      id: '/admin/exams_/room/$windowId'
+      path: '/admin/exams/room/$windowId'
+      fullPath: '/admin/exams/room/$windowId'
+      preLoaderRoute: typeof AdminExamsRoomWindowIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/live/manage/series': {
       id: '/learn/live/manage/series'
       path: '/series'
@@ -4874,6 +4949,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/ops/$workspace/events/new'
       preLoaderRoute: typeof OpsWorkspaceEventsNewRouteImport
       parentRoute: typeof OpsWorkspaceRoute
+    }
+    '/$locale/admin/exams_/room/$windowId': {
+      id: '/$locale/admin/exams_/room/$windowId'
+      path: '/$locale/admin/exams/room/$windowId'
+      fullPath: '/$locale/admin/exams/room/$windowId'
+      preLoaderRoute: typeof LocaleAdminExamsRoomWindowIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/$locale/learn/live/manage/series': {
       id: '/$locale/learn/live/manage/series'
@@ -5067,6 +5149,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardClientRoute: DashboardClientRoute,
   DashboardOrganizationRoute: DashboardOrganizationRoute,
   DashboardSpecialistRoute: DashboardSpecialistRoute,
+  ExamsRegistrationIdRoute: ExamsRegistrationIdRoute,
   IntakeBookingIdRoute: IntakeBookingIdRoute,
   InviteCodeRoute: InviteCodeRoute,
   LearnSlugRoute: LearnSlugRoute,
@@ -5133,6 +5216,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleDashboardClientRoute: LocaleDashboardClientRoute,
   LocaleDashboardOrganizationRoute: LocaleDashboardOrganizationRoute,
   LocaleDashboardSpecialistRoute: LocaleDashboardSpecialistRoute,
+  LocaleExamsRegistrationIdRoute: LocaleExamsRegistrationIdRoute,
   LocaleIntakeBookingIdRoute: LocaleIntakeBookingIdRoute,
   LocaleInviteCodeRoute: LocaleInviteCodeRoute,
   LocaleLearnSlugRoute: LocaleLearnSlugRoute,
@@ -5180,10 +5264,12 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleLearnLiveIdRoute: LocaleLearnLiveIdRoute,
   LocaleLearnLiveManageRoute: LocaleLearnLiveManageRouteWithChildren,
   LocaleLearnTrainingsSlugRoute: LocaleLearnTrainingsSlugRoute,
+  AdminExamsRoomWindowIdRoute: AdminExamsRoomWindowIdRoute,
   LearnLiveSeriesIdRoute: LearnLiveSeriesIdRoute,
   LocaleLearnLiveIndexRoute: LocaleLearnLiveIndexRoute,
   LocaleLearnTrainingsIndexRoute: LocaleLearnTrainingsIndexRoute,
   LearnLiveSeriesIndexRoute: LearnLiveSeriesIndexRoute,
+  LocaleAdminExamsRoomWindowIdRoute: LocaleAdminExamsRoomWindowIdRoute,
   LocaleLearnLiveSeriesIdRoute: LocaleLearnLiveSeriesIdRoute,
   LocaleLearnLiveSeriesIndexRoute: LocaleLearnLiveSeriesIndexRoute,
 }

@@ -6,6 +6,7 @@ import {
   EyeOff,
   Loader2,
   Plus,
+  Radio,
   Trash2,
   Users,
   X,
@@ -19,6 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables, TablesInsert } from "@/integrations/supabase/types";
+import { Link } from "@/lib/router-compat";
 import { cn } from "@/lib/utils";
 import {
   formatQuestion,
@@ -632,6 +634,11 @@ function ExamSessions({ exam }: { exam: ExamRow }) {
                   onClick={() => setRoster(roster === w.id ? null : w.id)}
                 >
                   <Users className="h-4 w-4 me-1" /> Candidates
+                </Button>
+                <Button size="sm" variant="outline" asChild>
+                  <Link to={`/admin/exams/room/${w.id}`}>
+                    <Radio className="h-4 w-4 me-1" /> Live room
+                  </Link>
                 </Button>
                 <Button
                   size="sm"

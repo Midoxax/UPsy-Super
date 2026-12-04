@@ -34,10 +34,10 @@ CREATE OR REPLACE FUNCTION public.inbox_section(_kind text) RETURNS text
 LANGUAGE sql IMMUTABLE SET search_path = public AS $$
   SELECT CASE
     WHEN _kind IN ('league_membership', 'league_payment', 'league_commitment',
-                   'league_contribution', 'passport_entry') THEN 'league'
+                   'league_contribution', 'passport_entry', 'league_exam_review') THEN 'league'
     WHEN _kind IN ('psy_application', 'org_application', 'proposal_request',
                    'contact_message', 'support_ticket', 'data_request',
-                   'payment_proof', 'webinar_payment', 'exam_payment',
+                   'payment_proof', 'webinar_payment', 'exam_payment', 'exam_review',
                    'publication_order', 'recruitment_file') THEN 'upsy'
     ELSE NULL END
 $$;
@@ -132,6 +132,19 @@ BEGIN
     JOIN public.exam_windows ew ON ew.id = er.window_id
     LEFT JOIN public.profiles pr8 ON pr8.id = er.user_id
     WHERE _upsy AND er.payment_status = 'submitted' AND er.cancelled_at IS NULL
+    UNION ALL
+    -- Papers with integrity signals, waiting for a human (League exams go
+    -- to the League's reviewers).
+    SELECT CASE WHEN ex2.organizer = 'lsspm' THEN 'league_exam_review' ELSE 'exam_review' END,
+      ea.id, coalesce(pr9.full_name, 'Copie d''examen'),
+      concat_ws(' · ', ex2.title, trim(to_char(ea.score_pct, 'FM990.##')) || ' %'), NULL, NULL,
+      ea.submitted_at, NULL, '/admin/exams/room/' || er2.window_id
+    FROM public.exam_attempts ea
+    JOIN public.exams ex2 ON ex2.id = ea.exam_id
+    JOIN public.exam_registrations er2 ON er2.id = ea.registration_id
+    LEFT JOIN public.profiles pr9 ON pr9.id = ea.user_id
+    WHERE ea.status = 'under_review'
+      AND ((ex2.organizer = 'lsspm' AND _league) OR (ex2.organizer <> 'lsspm' AND _upsy))
     UNION ALL
     SELECT 'publication_order', po.id, coalesce(po.ship_name, 'Commande de publication'),
       concat_ws(' · ', po.quantity || ' × ' || po.format, po.ship_city, po.pay_reference), NULL,

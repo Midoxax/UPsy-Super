@@ -106,7 +106,8 @@ export function BreadcrumbWrapper() {
     cleanPath === "/" ||
     cleanPath === "/404" ||
     cleanPath === "/pitch" ||
-    cleanPath.startsWith("/crew/")
+    cleanPath.startsWith("/crew/") ||
+    cleanPath.startsWith("/admin/exams/room/")
   ) {
     return null;
   }

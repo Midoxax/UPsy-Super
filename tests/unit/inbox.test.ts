@@ -39,6 +39,7 @@ const KINDS = [
   "payment_proof",
   "webinar_payment",
   "exam_payment",
+  "exam_review",
   "publication_order",
   "recruitment_file",
   "league_membership",
@@ -46,6 +47,7 @@ const KINDS = [
   "league_commitment",
   "league_contribution",
   "passport_entry",
+  "league_exam_review",
 ];
 
 describe("inbox kinds", () => {
