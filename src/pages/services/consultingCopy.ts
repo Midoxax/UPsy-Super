@@ -1,5 +1,5 @@
 // Copy for /services/consulting-for-organizations, in the three site
-// languages. The French and Arabic are translations of the English.
+// languages.
 type Program = {
   title: string;
   description: string;
@@ -16,7 +16,6 @@ export interface ConsultingCopy {
   title: string;
   sub: string;
   requestProposal: string;
-  downloadPdf: string;
   modulesTitle: string;
   modulesSub: string;
   inputs: string;
@@ -103,7 +102,7 @@ const en: ConsultingCopy = {
       ],
       deliverables: [
         "Peer support training",
-        "24/7 crisis hotline setup",
+        "Crisis referral pathway to emergency and local care services",
         "Faculty mental health literacy workshops",
       ],
       kpis: [
@@ -142,7 +141,7 @@ const en: ConsultingCopy = {
     {
       question: "Do you offer services in multiple languages?",
       answer:
-        "Yes. Our network includes psychologists fluent in English, Spanish, Portuguese, French, and German. We can arrange interpretation services for additional languages as needed.",
+        "Yes. Our psychologists work in Moroccan Darija, Arabic, French and English. Tell us if your teams need another language and we will tell you honestly whether we can cover it.",
     },
     {
       question:
@@ -153,19 +152,18 @@ const en: ConsultingCopy = {
     {
       question: "How do you handle data governance and confidentiality?",
       answer:
-        "All individual-level data is encrypted, GDPR/HIPAA-compliant, and never shared with employers. Organizations receive only aggregated, anonymized insights. We sign NDAs and can accommodate custom data residency requirements.",
+        "Individual data is encrypted and handled under Moroccan law 09-08 and the GDPR, as set out in our privacy policy. It is never shared with the employer: the organization receives only aggregated, anonymized results. We can sign a confidentiality agreement.",
     },
     {
       question: "What is your pricing model?",
       answer:
-        "We use transparent value-based pricing: pilot programs start at €15K, workforce programs scale per-employee (€40-120/employee/year), and elite sport/executive coaching is quoted based on scope. All proposals include clear deliverables and ROI projections.",
+        "Each programme is quoted in Moroccan dirhams (MAD) according to its scope, the number of people involved and the format (onsite, remote or hybrid). We can start with a short pilot. Request a proposal and we will send a written quote with the deliverables spelled out.",
     },
   ],
   badge: "Institutional Solutions",
   title: "Sport, Work, Campus",
   sub: "Outcomes-driven, evidence-based psychological interventions for organizations that demand excellence",
   requestProposal: "Request a Proposal",
-  downloadPdf: "Download Program PDF",
   modulesTitle: "Program Modules",
   modulesSub:
     "Modular, scalable interventions designed for measurable impact across sport, corporate, and academic environments",
@@ -273,7 +271,7 @@ const fr: ConsultingCopy = {
       ],
       deliverables: [
         "Formation au soutien entre pairs",
-        "Mise en place d'une ligne de crise 24h/24",
+        "Protocole d'orientation de crise vers les urgences et les soins de proximité",
         "Ateliers de sensibilisation à la santé mentale pour les enseignants",
       ],
       kpis: [
@@ -312,7 +310,7 @@ const fr: ConsultingCopy = {
     {
       question: "Proposez-vous vos services en plusieurs langues ?",
       answer:
-        "Oui. Notre réseau compte des psychologues qui parlent couramment l'anglais, l'espagnol, le portugais, le français et l'allemand. Nous pouvons organiser une interprétation pour d'autres langues si besoin.",
+        "Oui. Nos psychologues interviennent en darija, en arabe, en français et en anglais. Si vos équipes ont besoin d'une autre langue, dites-le-nous et nous vous dirons franchement si nous pouvons la couvrir.",
     },
     {
       question:
@@ -324,19 +322,18 @@ const fr: ConsultingCopy = {
       question:
         "Comment gérez-vous la gouvernance des données et la confidentialité ?",
       answer:
-        "Toutes les données individuelles sont chiffrées, conformes au RGPD et à la HIPAA, et ne sont jamais transmises à l'employeur. L'organisation ne reçoit que des résultats agrégés et anonymisés. Nous signons des accords de confidentialité et pouvons répondre à des exigences particulières de localisation des données.",
+        "Les données individuelles sont chiffrées et traitées conformément à la loi marocaine 09-08 et au RGPD, comme le décrit notre politique de confidentialité. Elles ne sont jamais transmises à l'employeur : l'organisation ne reçoit que des résultats agrégés et anonymisés. Nous pouvons signer un accord de confidentialité.",
     },
     {
       question: "Quel est votre modèle tarifaire ?",
       answer:
-        "Nos tarifs sont transparents et fondés sur la valeur : les programmes pilotes démarrent à 15 000 €, les programmes pour les équipes sont facturés par collaborateur (40 à 120 € par collaborateur et par an), et le sport d'élite comme le coaching de dirigeants font l'objet d'un devis selon le périmètre. Chaque proposition détaille les livrables et le retour sur investissement attendu.",
+        "Chaque programme fait l'objet d'un devis en dirhams (MAD) selon son périmètre, le nombre de personnes concernées et le format (sur site, à distance ou hybride). Nous pouvons commencer par un court programme pilote. Demandez une proposition : nous vous envoyons un devis écrit qui détaille les livrables.",
     },
   ],
   badge: "Solutions institutionnelles",
   title: "Sport, travail, campus",
   sub: "Des interventions psychologiques fondées sur les preuves et orientées résultats, pour les organisations exigeantes",
   requestProposal: "Demander une proposition",
-  downloadPdf: "Télécharger le programme (PDF)",
   modulesTitle: "Modules du programme",
   modulesSub:
     "Des interventions modulaires et évolutives, conçues pour un impact mesurable dans le sport, l'entreprise et l'enseignement",
@@ -429,7 +426,7 @@ const ar: ConsultingCopy = {
       ],
       deliverables: [
         "تكوين في الدعم بين الأقران",
-        "إحداث خط للأزمات على مدار الساعة",
+        "مسار توجيه في حالات الأزمة نحو المستعجلات وخدمات الرعاية القريبة",
         "ورشات توعية بالصحة النفسية للأساتذة",
       ],
       kpis: [
@@ -467,7 +464,7 @@ const ar: ConsultingCopy = {
     {
       question: "هل تقدّمون خدماتكم بعدة لغات؟",
       answer:
-        "نعم. تضم شبكتنا أخصائيين نفسيين يتقنون الإنجليزية والإسبانية والبرتغالية والفرنسية والألمانية. ويمكننا توفير الترجمة الفورية للغات أخرى عند الحاجة.",
+        "نعم. يشتغل أخصائيونا بالدارجة المغربية والعربية والفرنسية والإنجليزية. وإذا احتاجت فرقكم إلى لغة أخرى، أخبرونا وسنقول لكم بصراحة إن كنا نستطيع تغطيتها.",
     },
     {
       question: "هل يمكن تقديم البرامج عن بعد، أم يلزم الحضور في عين المكان؟",
@@ -477,19 +474,18 @@ const ar: ConsultingCopy = {
     {
       question: "كيف تدبّرون حوكمة البيانات والسرية؟",
       answer:
-        "كل البيانات الفردية مشفّرة ومطابقة للنظام الأوروبي لحماية البيانات (GDPR) ولقانون HIPAA، ولا تُشارَك أبداً مع المشغّل. لا تتلقى المؤسسة سوى نتائج مجمّعة ومجهولة الهوية. نوقّع اتفاقيات سرية ويمكننا الاستجابة لمتطلبات خاصة بمكان تخزين البيانات.",
+        "البيانات الفردية مشفّرة وتُعالَج وفق القانون المغربي 09-08 والنظام الأوروبي لحماية البيانات، كما توضّح سياسة الخصوصية لدينا. ولا تُشارَك أبداً مع المشغّل: لا تتلقى المؤسسة سوى نتائج مجمّعة ومجهولة الهوية. ويمكننا توقيع اتفاقية سرية.",
     },
     {
       question: "ما هو نموذج التسعير لديكم؟",
       answer:
-        "نعتمد تسعيراً شفافاً قائماً على القيمة: تبدأ البرامج التجريبية من 15 ألف يورو، وتُحتسب برامج الموظفين لكل موظف (من 40 إلى 120 يورو للموظف سنوياً)، أما رياضة النخبة ومرافقة القادة فتُسعَّر حسب النطاق. يتضمّن كل عرض مخرجات واضحة وتوقعات للعائد على الاستثمار.",
+        "يُسعَّر كل برنامج بالدرهم المغربي حسب نطاقه وعدد الأشخاص المعنيين والصيغة (حضورياً أو عن بعد أو بشكل هجين). ويمكننا البدء ببرنامج تجريبي قصير. اطلبوا عرضاً وسنرسل لكم عرض أسعار مكتوباً يفصّل المخرجات.",
     },
   ],
   badge: "حلول مؤسساتية",
   title: "الرياضة، العمل، الجامعة",
   sub: "تدخّلات نفسية مبنية على الأدلة وموجّهة نحو النتائج، للمؤسسات التي تطلب التميّز",
   requestProposal: "اطلب عرضاً",
-  downloadPdf: "تحميل البرنامج (PDF)",
   modulesTitle: "وحدات البرنامج",
   modulesSub:
     "تدخّلات معيارية وقابلة للتوسّع، مصمّمة لأثر قابل للقياس في الرياضة والمقاولة والجامعة",

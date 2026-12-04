@@ -7,7 +7,6 @@ import {
   Trophy,
   Target,
   FileText,
-  Download,
   ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -63,10 +62,6 @@ const ConsultingForOrganizations = () => {
               >
                 <FileText className="w-5 h-5" />
                 {c.requestProposal}
-              </Button>
-              <Button size="lg" variant="outline" className="gap-2">
-                <Download className="w-5 h-5" />
-                {c.downloadPdf}
               </Button>
             </div>
           </div>
@@ -243,10 +238,6 @@ const ConsultingForOrganizations = () => {
                 >
                   <FileText className="w-5 h-5" />
                   {c.requestProposal}
-                </Button>
-                <Button size="lg" variant="outline" className="gap-2">
-                  <Download className="w-5 h-5" />
-                  {c.downloadPdf}
                 </Button>
               </div>
             </CardContent>
