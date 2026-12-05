@@ -6,8 +6,9 @@
 --    Re-letter each vignette's options in a fixed pseudo-random order (from
 --    a hash of the vignette id) and carry the key along. Only the letters
 --    change: the text, the points and the on-screen shuffle stay the same.
---    No assessment has been taken yet, so no stored answer refers to the old
---    letters; the guard below refuses to run once one has.
+--    Answers already stored (one assessment was completed before this ran)
+--    are re-lettered the same way first, so they keep pointing at the same
+--    option and the same points.
 --
 -- 2. recruitment_assessment_submit accepted blank or partial answers through
 --    a direct call. A blank personality item is read as 3 (the middle), so
@@ -15,12 +16,16 @@
 --    Submission now requires every questionnaire item and every vignette,
 --    each with a value from its own scale.
 
-DO $$
-BEGIN
-  IF EXISTS (SELECT 1 FROM public.recruitment_assessments WHERE sjt_answers <> '{}'::jsonb) THEN
-    RAISE EXCEPTION 'vignette answers exist: re-lettering would corrupt them';
-  END IF;
-END $$;
+WITH m AS (
+  SELECT i.id, o ->> 'id' AS old_id,
+         chr(96 + (row_number() OVER (PARTITION BY i.id ORDER BY md5(i.id || ':' || (o ->> 'id'))))::int) AS new_id
+  FROM public.recruitment_sjt_items i, jsonb_array_elements(i.options) o
+)
+UPDATE public.recruitment_assessments a
+SET sjt_answers = (SELECT jsonb_object_agg(e.key, to_jsonb(coalesce(m.new_id, e.value)))
+                   FROM jsonb_each_text(a.sjt_answers) e
+                   LEFT JOIN m ON m.id = e.key AND m.old_id = e.value)
+WHERE a.sjt_answers <> '{}'::jsonb;
 
 WITH m AS (
   SELECT i.id, o ->> 'id' AS old_id, o,
