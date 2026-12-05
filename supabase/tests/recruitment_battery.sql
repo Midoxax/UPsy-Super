@@ -12,7 +12,7 @@ CREATE FUNCTION pg_temp.raises(_sql text, _msg text, _what text) RETURNS void LA
 BEGIN
   EXECUTE _sql;
   RAISE EXCEPTION 'FAILED: % (no error)', _what;
-EXCEPTION WHEN raise_exception THEN
+EXCEPTION WHEN OTHERS THEN
   IF SQLERRM LIKE 'FAILED%' THEN RAISE; END IF;
   IF SQLERRM <> _msg THEN RAISE EXCEPTION 'FAILED: % (got %)', _what, SQLERRM; END IF;
   RAISE NOTICE 'ok: %', _what;
@@ -43,8 +43,23 @@ CREATE TEMP TABLE best AS
   SELECT jsonb_object_agg(i.id, (SELECT k FROM jsonb_each_text(i.key) e(k, p) ORDER BY p::int DESC LIMIT 1)) AS ans
   FROM public.recruitment_sjt_items i WHERE i.niche IN ('core', 'sport');
 GRANT SELECT ON best TO authenticated;
+CREATE TEMP TABLE lk AS
+  SELECT jsonb_object_agg(k, 4) AS full_ FROM (
+    SELECT 'ipip_' || g AS k FROM generate_series(1, 24) g
+    UNION ALL SELECT 'att_' || g FROM generate_series(1, 3) g
+    UNION ALL SELECT 'who5_' || g FROM generate_series(1, 5) g
+    UNION ALL SELECT 'k6_' || g FROM generate_series(1, 6) g) s;
+GRANT SELECT ON lk TO authenticated;
+SELECT pg_temp.expect((SELECT count(DISTINCT (SELECT k FROM jsonb_each_text(i.key) e(k, p) WHERE p = '3')) >= 3
+  FROM public.recruitment_sjt_items i), 'the best answer is not always the same letter');
 SET LOCAL ROLE authenticated;
-SELECT public.recruitment_assessment_submit((SELECT id FROM a), '{"ipip_1": 4}'::jsonb, (SELECT ans FROM best));
+SELECT pg_temp.raises(format('SELECT public.recruitment_assessment_submit(%L, %L, %L)', (SELECT id FROM a),
+  '{"ipip_1": 4}', (SELECT ans FROM best)), 'incomplete questionnaire', 'a partial questionnaire is refused');
+SELECT pg_temp.raises(format('SELECT public.recruitment_assessment_submit(%L, %L, %L)', (SELECT id FROM a),
+  (SELECT full_ || '{"k6_1": 5}' FROM lk), (SELECT ans FROM best)), 'incomplete questionnaire', 'an answer off its scale is refused');
+SELECT pg_temp.raises(format('SELECT public.recruitment_assessment_submit(%L, %L, %L)', (SELECT id FROM a),
+  (SELECT full_ FROM lk), '{}'), 'incomplete vignettes', 'unanswered vignettes are refused');
+SELECT public.recruitment_assessment_submit((SELECT id FROM a), (SELECT full_ FROM lk), (SELECT ans FROM best));
 SELECT pg_temp.expect((SELECT (sjt_scores -> 'core' ->> 'pct')::int = 100 AND (sjt_scores -> 'sport' ->> 'pct')::int = 100
   FROM public.recruitment_assessments), 'the server scores the vignettes per module');
 SELECT pg_temp.raises($q$SELECT public.recruitment_assessment_start(ARRAY['neuro'])$q$,

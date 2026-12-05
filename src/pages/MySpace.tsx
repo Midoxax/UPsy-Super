@@ -4,8 +4,11 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
 
-import { useRef } from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TabsContent, TabsTrigger } from "@/components/ui/tabs";
+import {
+  DashboardTabs,
+  DashboardTabsList,
+} from "@/components/dashboard/DashboardTabs";
 import {
   User,
   Calendar,
@@ -36,26 +39,11 @@ import OrganizationDashboard from "@/pages/OrganizationDashboard";
 import AthleteHub from "@/pages/AthleteHub";
 
 const PsychologistDashboard = () => {
-  const tabsTopRef = useRef<HTMLDivElement>(null);
-  const handleTabChange = () => {
-    // Scroll the tab list back into view so panel content starts at the top.
-    requestAnimationFrame(() => {
-      tabsTopRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    });
-  };
   return (
     <section className="section-spacing">
       <div className="container-custom">
-        <div ref={tabsTopRef} className="scroll-mt-20" />
-        <Tabs
-          defaultValue="profile"
-          className="space-y-6"
-          onValueChange={handleTabChange}
-        >
-          <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto sm:flex-wrap">
+        <DashboardTabs defaultValue="profile">
+          <DashboardTabsList>
             <TabsTrigger value="profile" className="gap-1.5">
               <User className="h-4 w-4" />
               <span>Profile</span>
@@ -104,7 +92,7 @@ const PsychologistDashboard = () => {
               <ShieldCheck className="h-4 w-4" />
               <span>Privacy</span>
             </TabsTrigger>
-          </TabsList>
+          </DashboardTabsList>
 
           <TabsContent value="profile">
             <ProfileTab />
@@ -142,7 +130,7 @@ const PsychologistDashboard = () => {
           <TabsContent value="privacy">
             <DataPrivacyTab />
           </TabsContent>
-        </Tabs>
+        </DashboardTabs>
       </div>
     </section>
   );

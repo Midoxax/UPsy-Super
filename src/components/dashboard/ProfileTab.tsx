@@ -21,12 +21,158 @@ import { useSpecialties, useLanguages } from "@/hooks/usePsychologists";
 import { Loader2, Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLocale } from "@/contexts/LocaleContext";
 import { ShareBookingLinkCard } from "@/components/dashboard/ShareBookingLinkCard";
 import { PhotoUploader } from "@/components/dashboard/PhotoUploader";
+
+const en = {
+  title: "Profile information",
+  subtitle: "Update your professional profile details",
+  fullName: "Full name *",
+  city: "City",
+  cityPh: "e.g. Casablanca",
+  photo: "Profile photo",
+  bio: "Bio",
+  bioPh:
+    "Tell clients about your experience, approach and expertise (at least 80 characters to publish)...",
+  specialties: "Specialties",
+  languages: "Languages",
+  selected: (n: number) => `${n} selected`,
+  sessions: "Session options",
+  online: "Offer online sessions",
+  inPerson: "Offer in-person sessions",
+  office: "Office address",
+  officePh: "Start typing and pick your address",
+  pinned:
+    "Your office is pinned on the map and clients near you see their distance.",
+  notPinned:
+    "Pick an address from the suggestions to appear at your exact location on the map. Until then you show at your city's centre.",
+  publish: "Publish profile (make visible in directory)",
+  saving: "Saving...",
+  save: "Save profile",
+  updated: "Profile updated",
+  updatedDesc: "Your profile has been saved.",
+  failed: "Update failed",
+  failedDesc: "Failed to update profile",
+};
+type Copy = typeof en;
+
+const fr: Copy = {
+  title: "Informations du profil",
+  subtitle: "Mettez à jour votre profil professionnel",
+  fullName: "Nom complet *",
+  city: "Ville",
+  cityPh: "ex. Casablanca",
+  photo: "Photo de profil",
+  bio: "Présentation",
+  bioPh:
+    "Présentez votre expérience, votre approche et vos domaines d'expertise (80 caractères minimum pour publier)...",
+  specialties: "Spécialités",
+  languages: "Langues",
+  selected: (n) => `${n} sélectionnée${n > 1 ? "s" : ""}`,
+  sessions: "Modalités de séance",
+  online: "Proposer des séances en ligne",
+  inPerson: "Proposer des séances en cabinet",
+  office: "Adresse du cabinet",
+  officePh: "Commencez à taper puis choisissez votre adresse",
+  pinned:
+    "Votre cabinet est placé sur la carte : les clients proches voient leur distance.",
+  notPinned:
+    "Choisissez une adresse dans les suggestions pour apparaître à votre emplacement exact sur la carte. En attendant, vous apparaissez au centre de votre ville.",
+  publish: "Publier le profil (visible dans l'annuaire)",
+  saving: "Enregistrement...",
+  save: "Enregistrer le profil",
+  updated: "Profil mis à jour",
+  updatedDesc: "Votre profil a été enregistré.",
+  failed: "Échec de la mise à jour",
+  failedDesc: "Impossible de mettre à jour le profil",
+};
+
+const ar: Copy = {
+  title: "معلومات الملف الشخصي",
+  subtitle: "حدّث معلومات ملفك المهني",
+  fullName: "الاسم الكامل *",
+  city: "المدينة",
+  cityPh: "مثلاً: الدار البيضاء",
+  photo: "صورة الملف",
+  bio: "نبذة تعريفية",
+  bioPh:
+    "عرّف العملاء بخبرتك ومقاربتك ومجالات اختصاصك (80 حرفاً على الأقل للنشر)...",
+  specialties: "التخصصات",
+  languages: "اللغات",
+  selected: (n) => `${n} مختارة`,
+  sessions: "طرق الجلسات",
+  online: "أقدّم جلسات عن بُعد",
+  inPerson: "أقدّم جلسات حضورية",
+  office: "عنوان العيادة",
+  officePh: "ابدأ الكتابة ثم اختر عنوانك",
+  pinned: "عيادتك محددة على الخريطة، ويرى العملاء القريبون المسافة إليها.",
+  notPinned:
+    "اختر عنواناً من الاقتراحات لتظهر في موقعك الدقيق على الخريطة. إلى ذلك الحين تظهر في وسط مدينتك.",
+  publish: "نشر الملف (الظهور في الدليل)",
+  saving: "جارٍ الحفظ...",
+  save: "حفظ الملف",
+  updated: "تم تحديث الملف",
+  updatedDesc: "تم حفظ ملفك.",
+  failed: "تعذّر التحديث",
+  failedDesc: "تعذّر تحديث الملف",
+};
+
+/** Checkbox list that shows every option: no nested scroll box on phones. */
+function ChoiceList({
+  legend,
+  count,
+  idPrefix,
+  options,
+  selected,
+  onChange,
+}: {
+  legend: string;
+  count: string;
+  idPrefix: string;
+  options: { id: string; name: string }[];
+  selected: string[];
+  onChange: (ids: string[]) => void;
+}) {
+  return (
+    <fieldset className="space-y-3">
+      <legend className="flex w-full items-baseline justify-between gap-2 text-sm font-medium">
+        <span>{legend}</span>
+        <span className="text-xs font-normal text-muted-foreground">
+          {count}
+        </span>
+      </legend>
+      <div className="grid grid-cols-1 gap-2 rounded-lg bg-background p-3 sm:grid-cols-2 lg:grid-cols-3">
+        {options.map((o) => (
+          <label
+            key={o.id}
+            htmlFor={`${idPrefix}-${o.id}`}
+            className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md px-2 text-sm hover:bg-muted"
+          >
+            <Checkbox
+              id={`${idPrefix}-${o.id}`}
+              checked={selected.includes(o.id)}
+              onCheckedChange={(checked) =>
+                onChange(
+                  checked
+                    ? [...selected, o.id]
+                    : selected.filter((id) => id !== o.id),
+                )
+              }
+            />
+            {o.name}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 
 export const ProfileTab = () => {
   const { toast } = useToast();
   const { user } = useAuth();
+  const { locale } = useLocale();
+  const c = locale === "en" ? en : locale === "ar" ? ar : fr;
   const { data: profile, isLoading } = usePsychologistProfile();
   const { data: allSpecialties = [] } = useSpecialties();
   const { data: allLanguages = [] } = useLanguages();
@@ -68,60 +214,51 @@ export const ProfileTab = () => {
     }
   }, [profile]);
 
+  // Replace one link table's rows; any error stops the save and is shown.
+  const replaceLinks = async (
+    table: "psychologist_specialties" | "psychologist_languages",
+    column: "specialty_id" | "language_id",
+    ids: string[],
+  ) => {
+    const del = await supabase
+      .from(table)
+      .delete()
+      .eq("psychologist_id", user!.id);
+    if (del.error) throw del.error;
+    if (ids.length === 0) return;
+    const ins = await supabase
+      .from(table)
+      .insert(
+        ids.map((id) => ({ psychologist_id: user!.id, [column]: id })) as any,
+      );
+    if (ins.error) throw ins.error;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     try {
-      // Update profile
       await updateProfile.mutateAsync(formData);
-
-      // Update specialties
       if (user) {
-        // Delete existing specialties
-        await supabase
-          .from("psychologist_specialties")
-          .delete()
-          .eq("psychologist_id", user.id);
-
-        // Insert new specialties
-        if (selectedSpecialties.length > 0) {
-          await supabase.from("psychologist_specialties").insert(
-            selectedSpecialties.map((specialtyId) => ({
-              psychologist_id: user.id,
-              specialty_id: specialtyId,
-            })),
-          );
-        }
-
-        // Delete existing languages
-        await supabase
-          .from("psychologist_languages")
-          .delete()
-          .eq("psychologist_id", user.id);
-
-        // Insert new languages
-        if (selectedLanguages.length > 0) {
-          await supabase.from("psychologist_languages").insert(
-            selectedLanguages.map((languageId) => ({
-              psychologist_id: user.id,
-              language_id: languageId,
-            })),
-          );
-        }
+        await replaceLinks(
+          "psychologist_specialties",
+          "specialty_id",
+          selectedSpecialties,
+        );
+        await replaceLinks(
+          "psychologist_languages",
+          "language_id",
+          selectedLanguages,
+        );
       }
-
-      toast({
-        title: "Profile Updated",
-        description: "Your profile has been successfully updated.",
-      });
+      toast({ title: c.updated, description: c.updatedDesc });
     } catch (error) {
       toast({
-        title: "Update Failed",
+        title: c.failed,
         // PostgREST errors are plain objects; the publish check's message
         // ("Before publishing, add: …") must reach the specialist.
         description:
-          (error as { message?: string } | null)?.message ??
-          "Failed to update profile",
+          (error as { message?: string } | null)?.message ?? c.failedDesc,
         variant: "destructive",
       });
     }
@@ -140,10 +277,8 @@ export const ProfileTab = () => {
   return (
     <Card className="bg-surface border-border">
       <CardHeader>
-        <CardTitle>Profile Information</CardTitle>
-        <CardDescription>
-          Update your professional profile details
-        </CardDescription>
+        <CardTitle>{c.title}</CardTitle>
+        <CardDescription>{c.subtitle}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="mb-6">
@@ -155,7 +290,7 @@ export const ProfileTab = () => {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <Label htmlFor="full_name">Full Name *</Label>
+              <Label htmlFor="full_name">{c.fullName}</Label>
               <Input
                 id="full_name"
                 required
@@ -168,21 +303,21 @@ export const ProfileTab = () => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="city">City</Label>
+              <Label htmlFor="city">{c.city}</Label>
               <Input
                 id="city"
                 value={formData.city}
                 onChange={(e) =>
                   setFormData({ ...formData, city: e.target.value })
                 }
-                placeholder="e.g., Casablanca"
+                placeholder={c.cityPh}
                 className="bg-background"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label>Profile photo</Label>
+            <Label>{c.photo}</Label>
             <PhotoUploader
               value={formData.photo_url}
               onChange={(url) =>
@@ -192,88 +327,40 @@ export const ProfileTab = () => {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="bio">Bio</Label>
+            <Label htmlFor="bio">{c.bio}</Label>
             <Textarea
               id="bio"
               value={formData.bio}
               onChange={(e) =>
                 setFormData({ ...formData, bio: e.target.value })
               }
-              placeholder="Tell clients about your experience, approach, and expertise..."
+              placeholder={c.bioPh}
               className="bg-background min-h-[150px]"
             />
           </div>
 
-          <div className="space-y-3">
-            <Label>Specialties</Label>
-            <div className="grid md:grid-cols-2 gap-3 max-h-48 overflow-y-auto p-3 bg-background rounded-lg">
-              {allSpecialties.map((specialty) => (
-                <div key={specialty.id} className="flex items-center space-x-2">
-                  <Checkbox
-                    id={`specialty-${specialty.id}`}
-                    checked={selectedSpecialties.includes(specialty.id)}
-                    onCheckedChange={(checked) => {
-                      if (checked) {
-                        setSelectedSpecialties([
-                          ...selectedSpecialties,
-                          specialty.id,
-                        ]);
-                      } else {
-                        setSelectedSpecialties(
-                          selectedSpecialties.filter(
-                            (id) => id !== specialty.id,
-                          ),
-                        );
-                      }
-                    }}
-                  />
-                  <label
-                    htmlFor={`specialty-${specialty.id}`}
-                    className="text-sm cursor-pointer"
-                  >
-                    {specialty.name}
-                  </label>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ChoiceList
+            legend={c.specialties}
+            count={c.selected(selectedSpecialties.length)}
+            idPrefix="specialty"
+            options={allSpecialties}
+            selected={selectedSpecialties}
+            onChange={setSelectedSpecialties}
+          />
 
-          <div className="space-y-3">
-            <Label>Languages</Label>
-            <div className="grid md:grid-cols-3 gap-3 p-3 bg-background rounded-lg">
-              {allLanguages.map((language) => (
-                <div key={language.id} className="flex items-center space-x-2">
-                  <Checkbox
-                    id={`language-${language.id}`}
-                    checked={selectedLanguages.includes(language.id)}
-                    onCheckedChange={(checked) => {
-                      if (checked) {
-                        setSelectedLanguages([
-                          ...selectedLanguages,
-                          language.id,
-                        ]);
-                      } else {
-                        setSelectedLanguages(
-                          selectedLanguages.filter((id) => id !== language.id),
-                        );
-                      }
-                    }}
-                  />
-                  <label
-                    htmlFor={`language-${language.id}`}
-                    className="text-sm cursor-pointer"
-                  >
-                    {language.name}
-                  </label>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ChoiceList
+            legend={c.languages}
+            count={c.selected(selectedLanguages.length)}
+            idPrefix="language"
+            options={allLanguages}
+            selected={selectedLanguages}
+            onChange={setSelectedLanguages}
+          />
 
-          <div className="space-y-3">
-            <Label>Session Options</Label>
+          <fieldset className="space-y-3">
+            <legend className="text-sm font-medium">{c.sessions}</legend>
             <div className="space-y-2">
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center gap-2">
                 <Checkbox
                   id="offers_online"
                   checked={formData.offers_online}
@@ -288,10 +375,10 @@ export const ProfileTab = () => {
                   htmlFor="offers_online"
                   className="text-sm cursor-pointer"
                 >
-                  Offer online sessions
+                  {c.online}
                 </label>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center gap-2">
                 <Checkbox
                   id="offers_in_person"
                   checked={formData.offers_in_person}
@@ -306,15 +393,15 @@ export const ProfileTab = () => {
                   htmlFor="offers_in_person"
                   className="text-sm cursor-pointer"
                 >
-                  Offer in-person sessions
+                  {c.inPerson}
                 </label>
               </div>
             </div>
-          </div>
+          </fieldset>
 
           {formData.offers_in_person && (
             <div className="space-y-2">
-              <Label htmlFor="office_address">Office address</Label>
+              <Label htmlFor="office_address">{c.office}</Label>
               <AddressAutocomplete
                 id="office_address"
                 value={formData.office_address}
@@ -335,17 +422,15 @@ export const ProfileTab = () => {
                     office_lng: lng,
                   }))
                 }
-                placeholder="Start typing and pick your address"
+                placeholder={c.officePh}
               />
               <p className="text-xs text-muted-foreground">
-                {formData.office_lat != null
-                  ? "Your office is pinned on the map and clients near you see their distance."
-                  : "Pick an address from the suggestions to appear at your exact location on the map. Until then you show at your city's centre."}
+                {formData.office_lat != null ? c.pinned : c.notPinned}
               </p>
             </div>
           )}
 
-          <div className="flex items-center space-x-2 p-4 bg-primary/10 rounded-lg">
+          <div className="flex items-center gap-2 p-4 bg-primary/10 rounded-lg">
             <Checkbox
               id="is_published"
               checked={formData.is_published}
@@ -357,7 +442,7 @@ export const ProfileTab = () => {
               htmlFor="is_published"
               className="text-sm cursor-pointer font-medium"
             >
-              Publish profile (make visible in directory)
+              {c.publish}
             </label>
           </div>
 
@@ -368,13 +453,13 @@ export const ProfileTab = () => {
           >
             {updateProfile.isPending ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Saving...
+                <Loader2 className="me-2 h-4 w-4 animate-spin" />
+                {c.saving}
               </>
             ) : (
               <>
-                <Save className="mr-2 h-4 w-4" />
-                Save Profile
+                <Save className="me-2 h-4 w-4" />
+                {c.save}
               </>
             )}
           </Button>
