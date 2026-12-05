@@ -3,7 +3,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocale } from "@/contexts/LocaleContext";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TabsContent, TabsTrigger } from "@/components/ui/tabs";
+import {
+  DashboardTabs,
+  DashboardTabsList,
+} from "@/components/dashboard/DashboardTabs";
 import { useToast } from "@/hooks/use-toast";
 import ScrollReveal from "@/components/ScrollReveal";
 import MaroonDivider from "@/components/ui/maroon-divider";
@@ -245,8 +249,7 @@ const PatientDashboard = () => {
             <CandidateInterviewsCard />
             <AssessmentCard />
           </div>
-          <div id="patient-tabs-top" className="scroll-mt-20" />
-          <Tabs
+          <DashboardTabs
             // ?tab=billing&pay=<booking> lands on the payment of one session
             // (link in the confirmation email).
             defaultValue={
@@ -256,16 +259,8 @@ const PatientDashboard = () => {
                 ? "billing"
                 : "overview"
             }
-            className="space-y-6"
-            onValueChange={() => {
-              requestAnimationFrame(() => {
-                document
-                  .getElementById("patient-tabs-top")
-                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
-              });
-            }}
           >
-            <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto sm:flex-wrap">
+            <DashboardTabsList>
               <TabsTrigger value="overview" className="gap-1.5">
                 <BarChart3 className="h-4 w-4" />
                 <span>Overview</span>
@@ -306,7 +301,7 @@ const PatientDashboard = () => {
                 <ShieldCheck className="h-4 w-4" />
                 <span>Privacy</span>
               </TabsTrigger>
-            </TabsList>
+            </DashboardTabsList>
 
             {/* Overview Tab */}
             <TabsContent value="overview" className="space-y-8">
@@ -807,7 +802,7 @@ const PatientDashboard = () => {
             <TabsContent value="privacy">
               <DataPrivacyTab />
             </TabsContent>
-          </Tabs>
+          </DashboardTabs>
         </div>
       </section>
     </div>

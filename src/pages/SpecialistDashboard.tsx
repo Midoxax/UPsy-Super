@@ -1,5 +1,9 @@
 import { Link } from "@/lib/router-compat";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TabsContent, TabsTrigger } from "@/components/ui/tabs";
+import {
+  DashboardTabs,
+  DashboardTabsList,
+} from "@/components/dashboard/DashboardTabs";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -76,20 +80,8 @@ const SpecialistDashboard = () => {
             <AssessmentCard />
             <CandidateInterviewsCard />
             <UpcomingSessionsCard as="specialist" />
-
-            <div id="specialist-tabs-top" className="scroll-mt-20" />
-            <Tabs
-              defaultValue="profile"
-              className="space-y-6"
-              onValueChange={() => {
-                requestAnimationFrame(() => {
-                  document
-                    .getElementById("specialist-tabs-top")
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
-                });
-              }}
-            >
-              <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto sm:flex-wrap">
+            <DashboardTabs defaultValue="profile">
+              <DashboardTabsList>
                 <TabsTrigger value="profile" className="gap-1.5">
                   <User className="h-4 w-4" />
                   <span>Profile</span>
@@ -178,7 +170,7 @@ const SpecialistDashboard = () => {
                   <ShieldCheck className="h-4 w-4" />
                   <span>Privacy</span>
                 </TabsTrigger>
-              </TabsList>
+              </DashboardTabsList>
 
               <TabsContent value="profile">
                 <ProfileTab />
@@ -246,11 +238,11 @@ const SpecialistDashboard = () => {
               <TabsContent value="privacy">
                 <DataPrivacyTab />
               </TabsContent>
-            </Tabs>
+            </DashboardTabs>
           </div>
 
           {/* Sidebar */}
-          <aside className="space-y-4 lg:sticky lg:top-24 self-start">
+          <aside className="space-y-4 self-start">
             <Card className="p-5 bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20">
               <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="h-4 w-4 text-primary" />

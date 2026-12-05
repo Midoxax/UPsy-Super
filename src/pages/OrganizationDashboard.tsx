@@ -1,5 +1,9 @@
 import { useAuth } from "@/contexts/AuthContext";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TabsContent, TabsTrigger } from "@/components/ui/tabs";
+import {
+  DashboardTabs,
+  DashboardTabsList,
+} from "@/components/dashboard/DashboardTabs";
 import {
   LayoutDashboard,
   Users,
@@ -27,19 +31,8 @@ const OrganizationDashboard = () => {
   return (
     <section className="section-spacing">
       <div className="container-custom">
-        <div id="org-tabs-top" className="scroll-mt-20" />
-        <Tabs
-          defaultValue="overview"
-          className="space-y-6"
-          onValueChange={() => {
-            requestAnimationFrame(() => {
-              document
-                .getElementById("org-tabs-top")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" });
-            });
-          }}
-        >
-          <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto sm:flex-wrap">
+        <DashboardTabs defaultValue="overview">
+          <DashboardTabsList>
             <TabsTrigger value="overview" className="gap-1.5">
               <LayoutDashboard className="h-4 w-4" />
               <span>Overview</span>
@@ -76,7 +69,7 @@ const OrganizationDashboard = () => {
               <Palette className="h-4 w-4" />
               <span>Branding</span>
             </TabsTrigger>
-          </TabsList>
+          </DashboardTabsList>
 
           <TabsContent value="overview">
             <OrgOverviewTab />
@@ -105,7 +98,7 @@ const OrganizationDashboard = () => {
           <TabsContent value="branding">
             <OrgBrandingTab />
           </TabsContent>
-        </Tabs>
+        </DashboardTabs>
       </div>
     </section>
   );
