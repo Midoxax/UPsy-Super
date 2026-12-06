@@ -40,6 +40,7 @@ import {
 
 const BUCKET = "campaign-assets";
 const MAX_SLIDES = 10;
+const BOTH_BRANDS = "U.Psy + LSSPM";
 
 type UiLang = "fr" | "en" | "ar";
 const T = {
@@ -406,7 +407,7 @@ export function Studio({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="both">U.Psy + LSSPM</SelectItem>
+                <SelectItem value="both">{BOTH_BRANDS}</SelectItem>
                 <SelectItem value="upsy">U.Psy</SelectItem>
                 <SelectItem value="lsspm">LSSPM</SelectItem>
               </SelectContent>

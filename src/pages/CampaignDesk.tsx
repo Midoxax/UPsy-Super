@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -1001,10 +1001,7 @@ function FunnelPanel({
   networks?: Record<string, boolean>;
   loading: boolean;
 }) {
-  const keys = useMemo(
-    () => Object.keys(t.stats) as (keyof Tr["stats"])[],
-    [t],
-  );
+  const keys = Object.keys(t.stats) as (keyof Tr["stats"])[];
   if (loading) return <Loader2 className="h-5 w-5 animate-spin" />;
   return (
     <div className="space-y-6">
