@@ -83,7 +83,7 @@ const SpecialistDashboard = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
           {/* Main */}
           <div className="space-y-6 min-w-0">
-            <DashboardTabs defaultValue="overview">
+            <DashboardTabs defaultValue="profile">
               <DashboardTabsList>
                 <TabsTrigger value="overview" className="gap-1.5">
                   <LayoutDashboard className="h-4 w-4" />
