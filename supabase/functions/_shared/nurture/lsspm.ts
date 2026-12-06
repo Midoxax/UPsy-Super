@@ -38,7 +38,8 @@ const fr: EmailCopy[] = [
         list: [
           "une carte de membre numérique avec QR code, vérifiable par tous",
           "une attestation d'adhésion et un reçu pour chaque paiement",
-          "3 mois sans commission U.Psy sur vos consultations, dès votre première adhésion confirmée",
+          "3 mois sans commission U.Psy sur vos consultations, dès votre première adhésion confirmée, puis 15 % de commission en moins",
+          "une meilleure place dans la recherche des patients sur U.Psy",
           "le badge LSSPM sur votre profil, vu par les patients",
           "formation continue, supervision et intervision entre pairs",
         ],
@@ -114,7 +115,8 @@ const en: EmailCopy[] = [
         list: [
           "a digital member card with a QR code anyone can verify",
           "a membership certificate and a receipt for every payment",
-          "3 months without U.Psy commission on your sessions, from your first confirmed membership",
+          "3 months without U.Psy commission on your sessions, from your first confirmed membership, then 15% less commission",
+          "a higher place in patients' search results on U.Psy",
           "the LSSPM badge on your profile, seen by patients",
           "continuing education, supervision and peer review",
         ],
@@ -189,7 +191,8 @@ const ar: EmailCopy[] = [
         list: [
           "بطاقة عضوية رقمية برمز QR يمكن لأي شخص التحقق منها",
           "شهادة انخراط ووصل عن كل أداء",
-          "3 أشهر بدون عمولة U.Psy على حصصك، ابتداءً من أول انخراط مصادق عليه",
+          "3 أشهر بدون عمولة U.Psy على حصصك، ابتداءً من أول انخراط مصادق عليه، ثم عمولة أقل بـ15%",
+          "مكانة أعلى في نتائج بحث المرضى على U.Psy",
           "شارة LSSPM على ملفك، يراها المرضى",
           "تكوين مستمر وإشراف وتبادل بين الزملاء",
         ],

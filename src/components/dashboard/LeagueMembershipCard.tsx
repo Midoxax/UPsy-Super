@@ -183,12 +183,14 @@ export default function LeagueMembershipCard() {
         <div className="space-y-1 text-sm">
           <MemberCard m={active} />
           {active.commission_free_until &&
-            active.commission_free_until >=
-              new Date().toISOString().slice(0, 10) && (
-              <p className="text-primary">
-                {t.commissionFree(date(active.commission_free_until))}
-              </p>
-            )}
+          active.commission_free_until >=
+            new Date().toISOString().slice(0, 10) ? (
+            <p className="text-primary">
+              {t.commissionFree(date(active.commission_free_until))}
+            </p>
+          ) : (
+            <p className="text-primary">{t.memberPerks}</p>
+          )}
           {published === false && (
             <p className="rounded-md border border-dashed border-primary/40 bg-primary/5 p-2.5 text-xs">
               {t.badgeHidden}
