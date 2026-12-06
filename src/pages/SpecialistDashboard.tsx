@@ -1,4 +1,5 @@
 import { Link } from "@/lib/router-compat";
+import { useLocale } from "@/contexts/LocaleContext";
 import { TabsContent, TabsTrigger } from "@/components/ui/tabs";
 import {
   DashboardTabs,
@@ -7,6 +8,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
+  LayoutDashboard,
   User,
   Calendar,
   DollarSign,
@@ -68,20 +70,25 @@ import CandidateInterviewsCard from "@/components/recruitment/CandidateInterview
 
 const SpecialistDashboard = () => {
   const { t: passportT } = usePassportCopy();
+  const { locale } = useLocale();
+  const overviewEmpty =
+    locale === "en"
+      ? "Nothing needs your attention right now. Your sessions, League membership and recruitment steps will appear here."
+      : locale === "ar"
+        ? "لا شيء يتطلب انتباهك الآن. ستظهر هنا جلساتك وعضويتك في الرابطة وخطوات التوظيف."
+        : "Rien ne demande votre attention pour le moment. Vos séances, votre adhésion à la Ligue et les étapes de recrutement apparaîtront ici.";
   return (
     <section className="section-spacing">
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
           {/* Main */}
           <div className="space-y-6 min-w-0">
-            <LeagueMembershipCard />
-            <LeagueEngagementCard />
-            <LeadDesk />
-            <AssessmentCard />
-            <CandidateInterviewsCard />
-            <UpcomingSessionsCard as="specialist" />
-            <DashboardTabs defaultValue="profile">
+            <DashboardTabs defaultValue="overview">
               <DashboardTabsList>
+                <TabsTrigger value="overview" className="gap-1.5">
+                  <LayoutDashboard className="h-4 w-4" />
+                  <span>Overview</span>
+                </TabsTrigger>
                 <TabsTrigger value="profile" className="gap-1.5">
                   <User className="h-4 w-4" />
                   <span>Profile</span>
@@ -172,6 +179,20 @@ const SpecialistDashboard = () => {
                 </TabsTrigger>
               </DashboardTabsList>
 
+              {/* Status cards load at different speeds and most show only
+                  when they apply, so they live in their own tab instead of
+                  above the tab bar, where each one pushed the panel down. */}
+              <TabsContent value="overview" className="space-y-6">
+                <LeagueMembershipCard />
+                <LeagueEngagementCard />
+                <LeadDesk />
+                <AssessmentCard />
+                <CandidateInterviewsCard />
+                <UpcomingSessionsCard as="specialist" />
+                <Card className="hidden p-6 text-sm text-muted-foreground first:block">
+                  {overviewEmpty}
+                </Card>
+              </TabsContent>
               <TabsContent value="profile">
                 <ProfileTab />
               </TabsContent>
