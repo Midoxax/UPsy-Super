@@ -10,7 +10,7 @@ import { stripLocalePrefix } from "@/lib/i18n/utils";
  * lists and tab bars inside panels.
  */
 const APP_AREA =
-  /^\/(dashboard|my-space|admin|league|inbox|notifications|exams|athlete-hub|ops|crew|center|session|intake|booking|apply)(\/|$)/;
+  /^\/(dashboard|my-space|admin|league|inbox|notifications|exams|athlete-hub|ops|crew|center|session|intake|booking|apply|campaign-desk)(\/|$)/;
 
 const isAppArea = (pathname: string) =>
   APP_AREA.test(stripLocalePrefix(pathname));

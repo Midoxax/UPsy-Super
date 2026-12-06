@@ -976,6 +976,7 @@ const ADMIN_TOOLS = [
   { to: "/admin/audit", label: "Audit & privacy requests" },
   { to: "/admin/study", label: "Athlete study" },
   { to: "/admin/growth-leads", label: "Growth leads" },
+  { to: "/campaign-desk", label: "Campaign desk" },
   { to: "/admin/dns", label: "DNS & domains" },
   { to: "/ops", label: "Ops workspaces" },
 ];

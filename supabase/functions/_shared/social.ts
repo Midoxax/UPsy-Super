@@ -146,3 +146,121 @@ export function caption(
   }
   return `${it.title}\n\n${it.description}\n\n👉 ${it.url}\n\n${tags.join(" ")}`;
 }
+
+export interface MediaPostInput {
+  caption: string;
+  link: string;
+  /** Public image URLs, in order (one image, or a carousel of 2–10). */
+  images: string[];
+  /** Public MP4 URL for a reel. */
+  video_url?: string | null;
+}
+
+/** Wait for an Instagram media container to finish processing. */
+async function igReady(id: string, token: string, tries = 30) {
+  for (let i = 0; i < tries; i++) {
+    const s = await json(
+      await fetch(`${GRAPH}/${id}?fields=status_code&access_token=${token}`),
+    );
+    if (s.status_code === "FINISHED") return;
+    if (s.status_code === "ERROR")
+      throw new Error("Instagram could not process the media");
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  throw new Error("Instagram is still processing the media; try again later");
+}
+
+/**
+ * A studio post: Instagram image, carousel or reel; Facebook photo(s) or
+ * video; LinkedIn falls back to a link share with the caption.
+ */
+export async function publishMedia(
+  n: Network,
+  p: MediaPostInput,
+): Promise<string> {
+  const token = Deno.env.get("META_PAGE_TOKEN") ?? "";
+  const post = async (url: string, body: Record<string, unknown>) =>
+    json(
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, access_token: token }),
+      }),
+    );
+
+  if (n === "instagram") {
+    const ig = Deno.env.get("META_IG_USER_ID");
+    let creation: string;
+    if (p.video_url) {
+      const c = await post(`${GRAPH}/${ig}/media`, {
+        media_type: "REELS",
+        video_url: p.video_url,
+        caption: p.caption,
+      });
+      await igReady(c.id, token, 60);
+      creation = c.id;
+    } else if (p.images.length > 1) {
+      const children: string[] = [];
+      for (const url of p.images.slice(0, 10)) {
+        const c = await post(`${GRAPH}/${ig}/media`, {
+          image_url: url,
+          is_carousel_item: true,
+        });
+        await igReady(c.id, token);
+        children.push(c.id);
+      }
+      const c = await post(`${GRAPH}/${ig}/media`, {
+        media_type: "CAROUSEL",
+        children: children.join(","),
+        caption: p.caption,
+      });
+      await igReady(c.id, token);
+      creation = c.id;
+    } else if (p.images.length === 1) {
+      const c = await post(`${GRAPH}/${ig}/media`, {
+        image_url: p.images[0],
+        caption: p.caption,
+      });
+      await igReady(c.id, token);
+      creation = c.id;
+    } else throw new Error("Instagram needs an image or a video");
+    return (
+      await post(`${GRAPH}/${ig}/media_publish`, { creation_id: creation })
+    ).id;
+  }
+
+  if (n === "facebook") {
+    const page = Deno.env.get("META_PAGE_ID");
+    if (p.video_url)
+      return (
+        await post(`${GRAPH}/${page}/videos`, {
+          file_url: p.video_url,
+          description: p.caption,
+        })
+      ).id;
+    if (p.images.length === 0)
+      return publish("facebook", {
+        caption: p.caption,
+        link: p.link,
+        image_url: null,
+      });
+    // Several photos: upload each unpublished, then one post with all of them.
+    const ids: string[] = [];
+    for (const url of p.images.slice(0, 10))
+      ids.push(
+        (await post(`${GRAPH}/${page}/photos`, { url, published: false })).id,
+      );
+    return (
+      await post(`${GRAPH}/${page}/feed`, {
+        message: p.caption,
+        attached_media: ids.map((id) => ({ media_fbid: id })),
+      })
+    ).id;
+  }
+
+  return publish("linkedin", {
+    caption: p.caption,
+    link: p.link,
+    image_url: p.images[0] ?? null,
+  });
+}
