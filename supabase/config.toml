@@ -58,3 +58,6 @@ verify_jwt = false
 
 [functions.send-publish-link]
 verify_jwt = false
+
+[functions.campaign-desk]
+verify_jwt = false

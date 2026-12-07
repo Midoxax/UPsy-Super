@@ -6,7 +6,7 @@ export const LEAGUE_NAME =
 const fr = {
   title: "Adhésion LSSPM",
   intro:
-    "Devenez membre de la Ligue : badge LSSPM sur votre profil, tarifs membres sur les formations et publications, et 3 mois sans commission U.Psy pour une première adhésion.",
+    "Devenez membre de la Ligue : badge LSSPM sur votre profil, tarifs membres sur les formations et publications, 3 mois sans commission U.Psy pour une première adhésion, puis 15 % de commission en moins et une meilleure place dans la recherche.",
   notOpen:
     "Les adhésions ouvriront dès que la Ligue aura publié ses cotisations.",
   choose: "Choisissez votre catégorie",
@@ -38,6 +38,8 @@ const fr = {
   number: "N° de membre",
   validUntil: (d: string) => `Valable jusqu'au ${d}`,
   commissionFree: (d: string) => `Sans commission U.Psy jusqu'au ${d}`,
+  memberPerks:
+    "Membre : 15 % de commission U.Psy en moins et meilleure place dans la recherche.",
   renew: "Renouveler",
   renewTitle: (y: string) => `Renouveler votre adhésion pour ${y}`,
   renewHint:
@@ -133,7 +135,7 @@ const en: Copy = {
   ...fr,
   title: "LSSPM membership",
   intro:
-    "Become a League member: LSSPM badge on your profile, member prices on trainings and publications, and 3 months without U.Psy commission for a first membership.",
+    "Become a League member: LSSPM badge on your profile, member prices on trainings and publications, 3 months without U.Psy commission for a first membership, then 15% less commission and a higher place in search.",
   notOpen: "Membership opens as soon as the League publishes its fees.",
   choose: "Choose your category",
   apply: "Apply for membership",
@@ -164,6 +166,8 @@ const en: Copy = {
   number: "Member no.",
   validUntil: (d: string) => `Valid until ${d}`,
   commissionFree: (d: string) => `No U.Psy commission until ${d}`,
+  memberPerks:
+    "Member: 15% less U.Psy commission and a higher place in search.",
   renew: "Renew",
   renewTitle: (y: string) => `Renew your membership for ${y}`,
   renewHint:
@@ -254,7 +258,7 @@ const ar: Copy = {
   ...fr,
   title: "العضوية في الرابطة",
   intro:
-    "كن عضوا في الرابطة: شارة الرابطة على ملفك، أسعار الأعضاء على التكوينات والمنشورات، و3 أشهر دون عمولة U.Psy لأول عضوية.",
+    "كن عضوا في الرابطة: شارة الرابطة على ملفك، أسعار الأعضاء على التكوينات والمنشورات، 3 أشهر دون عمولة U.Psy لأول عضوية، ثم عمولة أقل بـ15% ومكانة أعلى في البحث.",
   notOpen: "ستفتح العضوية بمجرد نشر الرابطة لرسومها.",
   choose: "اختر فئتك",
   apply: "طلب العضوية",
@@ -282,6 +286,7 @@ const ar: Copy = {
   number: "رقم العضوية",
   validUntil: (d: string) => `صالحة حتى ${d}`,
   commissionFree: (d: string) => `دون عمولة U.Psy حتى ${d}`,
+  memberPerks: "عضو: عمولة U.Psy أقل بـ15% ومكانة أعلى في البحث.",
   renew: "تجديد",
   renewTitle: (y: string) => `جدد انخراطك لسنة ${y}`,
   renewHint:

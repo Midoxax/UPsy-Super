@@ -18,6 +18,7 @@ import { Route as AssessmentsRouteImport } from './routes/assessments'
 import { Route as AthleteHubRouteImport } from './routes/athlete-hub'
 import { Route as BookACallRouteImport } from './routes/book-a-call'
 import { Route as BrandRouteImport } from './routes/brand'
+import { Route as CampaignDeskRouteImport } from './routes/campaign-desk'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ForAthletesRouteImport } from './routes/for-athletes'
@@ -303,6 +304,11 @@ const BookACallRoute = BookACallRouteImport.update({
 const BrandRoute = BrandRouteImport.update({
   id: '/brand',
   path: '/brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampaignDeskRoute = CampaignDeskRouteImport.update({
+  id: '/campaign-desk',
+  path: '/campaign-desk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -1559,6 +1565,7 @@ export interface FileRoutesByFullPath {
   '/athlete-hub': typeof AthleteHubRoute
   '/book-a-call': typeof BookACallRoute
   '/brand': typeof BrandRoute
+  '/campaign-desk': typeof CampaignDeskRoute
   '/contact': typeof ContactRoute
   '/explore': typeof ExploreRoute
   '/for-athletes': typeof ForAthletesRoute
@@ -1811,6 +1818,7 @@ export interface FileRoutesByTo {
   '/athlete-hub': typeof AthleteHubRoute
   '/book-a-call': typeof BookACallRoute
   '/brand': typeof BrandRoute
+  '/campaign-desk': typeof CampaignDeskRoute
   '/contact': typeof ContactRoute
   '/explore': typeof ExploreRoute
   '/for-athletes': typeof ForAthletesRoute
@@ -2063,6 +2071,7 @@ export interface FileRoutesById {
   '/athlete-hub': typeof AthleteHubRoute
   '/book-a-call': typeof BookACallRoute
   '/brand': typeof BrandRoute
+  '/campaign-desk': typeof CampaignDeskRoute
   '/contact': typeof ContactRoute
   '/explore': typeof ExploreRoute
   '/for-athletes': typeof ForAthletesRoute
@@ -2317,6 +2326,7 @@ export interface FileRouteTypes {
     | '/athlete-hub'
     | '/book-a-call'
     | '/brand'
+    | '/campaign-desk'
     | '/contact'
     | '/explore'
     | '/for-athletes'
@@ -2569,6 +2579,7 @@ export interface FileRouteTypes {
     | '/athlete-hub'
     | '/book-a-call'
     | '/brand'
+    | '/campaign-desk'
     | '/contact'
     | '/explore'
     | '/for-athletes'
@@ -2820,6 +2831,7 @@ export interface FileRouteTypes {
     | '/athlete-hub'
     | '/book-a-call'
     | '/brand'
+    | '/campaign-desk'
     | '/contact'
     | '/explore'
     | '/for-athletes'
@@ -3073,6 +3085,7 @@ export interface RootRouteChildren {
   AthleteHubRoute: typeof AthleteHubRoute
   BookACallRoute: typeof BookACallRoute
   BrandRoute: typeof BrandRoute
+  CampaignDeskRoute: typeof CampaignDeskRoute
   ContactRoute: typeof ContactRoute
   ExploreRoute: typeof ExploreRoute
   ForAthletesRoute: typeof ForAthletesRoute
@@ -3370,6 +3383,13 @@ declare module '@tanstack/react-router' {
       path: '/brand'
       fullPath: '/brand'
       preLoaderRoute: typeof BrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campaign-desk': {
+      id: '/campaign-desk'
+      path: '/campaign-desk'
+      fullPath: '/campaign-desk'
+      preLoaderRoute: typeof CampaignDeskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -5121,6 +5141,7 @@ const rootRouteChildren: RootRouteChildren = {
   AthleteHubRoute: AthleteHubRoute,
   BookACallRoute: BookACallRoute,
   BrandRoute: BrandRoute,
+  CampaignDeskRoute: CampaignDeskRoute,
   ContactRoute: ContactRoute,
   ExploreRoute: ExploreRoute,
   ForAthletesRoute: ForAthletesRoute,

@@ -116,7 +116,16 @@ serve(async (req) => {
       .limit(1)
       .single();
 
-    const commissionRate = Number(pricing?.commission_rate ?? 20) / 100;
+    // The psychologist's own rate: League members pay 15% less, and the
+    // 0% offers apply (psychologist_commission_rate, 20261207090000).
+    const { data: rate, error: rateErr } = await admin.rpc(
+      "psychologist_commission_rate",
+      { _psy: input.psychologistId },
+    );
+    const commissionRate =
+      Number(
+        rateErr || rate == null ? (pricing?.commission_rate ?? 20) : rate,
+      ) / 100;
     const vatRate = Number(pricing?.vat_rate ?? 20) / 100;
     const total = Number(psy.hourly_rate_mad);
     const depositPct =

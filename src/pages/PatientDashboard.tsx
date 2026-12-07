@@ -245,10 +245,6 @@ const PatientDashboard = () => {
 
       <section className="section-spacing liquid-bg">
         <div className="container-custom">
-          <div className="mb-6">
-            <CandidateInterviewsCard />
-            <AssessmentCard />
-          </div>
           <DashboardTabs
             // ?tab=billing&pay=<booking> lands on the payment of one session
             // (link in the confirmation email).
@@ -305,6 +301,8 @@ const PatientDashboard = () => {
 
             {/* Overview Tab */}
             <TabsContent value="overview" className="space-y-8">
+              <CandidateInterviewsCard />
+              <AssessmentCard />
               {/* Phase 3: Today's state + MPS */}
               <div className="grid lg:grid-cols-2 gap-6">
                 <TodaysStateCard onLogged={() => setRefreshKey((k) => k + 1)} />

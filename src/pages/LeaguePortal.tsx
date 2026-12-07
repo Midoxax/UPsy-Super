@@ -321,9 +321,16 @@ export default function LeaguePortal() {
         </Badge>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-h1">{c.title}</h1>
-          <Button size="sm" variant="outline" asChild>
-            <Link to="/inbox">{inboxCopy.title}</Link>
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" asChild>
+              <Link to="/campaign-desk">
+                {locale === "en" ? "Campaign desk" : "Desk campagne"}
+              </Link>
+            </Button>
+            <Button size="sm" variant="outline" asChild>
+              <Link to="/inbox">{inboxCopy.title}</Link>
+            </Button>
+          </div>
         </div>
         <p className="text-muted-foreground max-w-3xl">{c.subtitle}</p>
         <p className="text-xs text-muted-foreground flex gap-2 max-w-3xl">

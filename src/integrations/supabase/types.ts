@@ -14,6 +14,156 @@ export type Database = {
   };
   public: {
     Tables: {
+      campaign_actions: {
+        Row: {
+          id: string;
+          ticket_id: string | null;
+          kind: string;
+          title: string;
+          payload: Json;
+          status: string;
+          proposed_by: string | null;
+          decided_by: string | null;
+          decided_at: string | null;
+          result: Json | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          ticket_id?: string | null;
+          kind: string;
+          title: string;
+          payload: Json;
+          status?: string;
+          proposed_by?: string | null;
+          decided_by?: string | null;
+          decided_at?: string | null;
+          result?: Json | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          ticket_id?: string | null;
+          kind?: string;
+          title?: string;
+          payload?: Json;
+          status?: string;
+          proposed_by?: string | null;
+          decided_by?: string | null;
+          decided_at?: string | null;
+          result?: Json | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      campaign_assets: {
+        Row: {
+          id: string;
+          kind: string;
+          title: string;
+          lang: string;
+          template: string;
+          spec: Json;
+          files: string[];
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          kind: string;
+          title: string;
+          lang?: string;
+          template: string;
+          spec?: Json;
+          files?: string[];
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          kind?: string;
+          title?: string;
+          lang?: string;
+          template?: string;
+          spec?: Json;
+          files?: string[];
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      campaign_messages: {
+        Row: {
+          id: string;
+          ticket_id: string | null;
+          author_id: string | null;
+          to_assistant: boolean;
+          body: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          ticket_id?: string | null;
+          author_id?: string | null;
+          to_assistant?: boolean;
+          body: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          ticket_id?: string | null;
+          author_id?: string | null;
+          to_assistant?: boolean;
+          body?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      campaign_tickets: {
+        Row: {
+          id: string;
+          title: string;
+          body: string;
+          status: string;
+          priority: string;
+          channel: string;
+          team: string;
+          assignee_id: string | null;
+          due_on: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          body?: string;
+          status?: string;
+          priority?: string;
+          channel?: string;
+          team?: string;
+          assignee_id?: string | null;
+          due_on?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          body?: string;
+          status?: string;
+          priority?: string;
+          channel?: string;
+          team?: string;
+          assignee_id?: string | null;
+          due_on?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       accreditation_decisions: {
         Row: {
           application_id: string;
@@ -9552,6 +9702,18 @@ export type Database = {
       };
     };
     Functions: {
+      campaign_decide_action: {
+        Args: { _id: string; _approve: boolean };
+        Returns: string;
+      };
+      campaign_funnel: {
+        Args: never;
+        Returns: Json;
+      };
+      campaign_staff: {
+        Args: { _uid: string };
+        Returns: boolean;
+      };
       course_done: {
         Args: { _course: string; _uid: string };
         Returns: boolean;
