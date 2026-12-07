@@ -53,6 +53,32 @@ SELECT pg_temp.expect(public.psychologist_commission_rate('00000000-0000-0000-00
   'first 3 months on U.Psy: 0%');
 RESET ROLE;
 
+-- Plan rates: Pro 12%, Elite 8%; the member 15% stacks on the plan.
+INSERT INTO public.subscriptions (psychologist_id, plan_type, status) VALUES
+  ('00000000-0000-0000-0000-00000000ba01', 'pro', 'active'),
+  ('00000000-0000-0000-0000-00000000bb01', 'elite', 'active');
+SET LOCAL ROLE service_role;
+SELECT pg_temp.expect(public.psychologist_commission_rate('00000000-0000-0000-0000-00000000bb01') = 8,
+  'Elite pays 8%');
+SELECT pg_temp.expect(public.psychologist_commission_rate('00000000-0000-0000-0000-00000000ba01') = 10.2,
+  'a Pro member pays 12% less 15% (10.2%)');
+RESET ROLE;
+UPDATE public.subscriptions SET plan_type = 'premium' WHERE psychologist_id = '00000000-0000-0000-0000-00000000ba01';
+UPDATE public.subscriptions SET plan_type = 'basic' WHERE psychologist_id = '00000000-0000-0000-0000-00000000bb01';
+SET LOCAL ROLE service_role;
+SELECT pg_temp.expect(public.psychologist_commission_rate('00000000-0000-0000-0000-00000000ba01') = 6.8,
+  'an Elite (legacy premium) member pays 6.8%');
+SELECT pg_temp.expect(public.psychologist_commission_rate('00000000-0000-0000-0000-00000000bb01') = 12,
+  'Pro (legacy basic) pays 12%');
+RESET ROLE;
+UPDATE public.subscriptions SET status = 'cancelled';
+SET LOCAL ROLE service_role;
+SELECT pg_temp.expect(public.psychologist_commission_rate('00000000-0000-0000-0000-00000000bb01') = 20,
+  'a cancelled plan falls back to the platform rate');
+RESET ROLE;
+DELETE FROM public.subscriptions WHERE psychologist_id IN
+  ('00000000-0000-0000-0000-00000000ba01', '00000000-0000-0000-0000-00000000bb01');
+
 -- An expired membership is no longer discounted.
 UPDATE public.league_memberships SET ends_on = current_date - 1 WHERE member_number = 'BEN-1';
 SET LOCAL ROLE service_role;

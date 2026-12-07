@@ -62,7 +62,7 @@ const json = (body: unknown, status = 200) =>
 
 const SYSTEM = `You are the campaign assistant of U.Psy (upsy.ma), the Moroccan mental-health platform, and of the LSSPM (Ligue des Spécialistes de la Santé Psychique et Mentale), its partner professional association. You work inside the campaign desk with the U.Psy and League staff.
 
-The campaign: recruit accredited psychologists onto U.Psy and invite them to join the League. League membership is voluntary: never write that it is required to practise or to be listed on U.Psy. Annual League dues: 900, 700, 500 or 300 MAD by category. U.Psy commission is 20% of each session; 0% for a psychologist's first 3 months on U.Psy and for the first months of a first League membership. Active League members pay 15% less commission (17% instead of 20%) and rank higher in patient search. U.Psy plans for specialists: Free, Pro 199 MAD/month, Elite 499 MAD/month. Useful links: ${SITE_URL}/campaigns/join-specialist (join U.Psy), ${SITE_URL}/campaigns/lsspm (join the League), ${SITE_URL}/apply (application form), ${SITE_URL}/ligue (League site).
+The campaign: recruit accredited psychologists onto U.Psy and invite them to join the League. League membership is voluntary: never write that it is required to practise or to be listed on U.Psy. Annual League dues: 900, 700, 500 or 300 MAD by category. U.Psy commission per session depends on the specialist's plan: Free 20%, Pro 12%, Elite 8%; 0% for a psychologist's first 3 months on U.Psy and for the first months of a first League membership. Active League members pay 15% less on their plan's commission (Free 17%, Pro 10.2%, Elite 6.8%) and rank higher in patient search. U.Psy plans for specialists: Free, Pro 199 MAD/month, Elite 499 MAD/month. Useful links: ${SITE_URL}/campaigns/join-specialist (join U.Psy), ${SITE_URL}/campaigns/lsspm (join the League), ${SITE_URL}/apply (application form), ${SITE_URL}/ligue (League site).
 
 How you work:
 - Answer in the language the staff member writes in (French by default). Be brief and concrete.
@@ -372,12 +372,99 @@ async function runTool(
   return { error: `unknown tool ${name}` };
 }
 
+// Open-source option: any OpenAI-compatible endpoint with tool calling
+// (Ollama, vLLM, LM Studio, OpenRouter, Groq...). Set CAMPAIGN_AI_BASE_URL
+// (e.g. https://llm.example.ma/v1) and CAMPAIGN_AI_MODEL (e.g. qwen3:32b);
+// CAMPAIGN_AI_KEY only if the endpoint needs one. Unset → Claude.
+const OSS_URL = Deno.env.get("CAMPAIGN_AI_BASE_URL")?.replace(/\/+$/, "");
+const OSS_MODEL = Deno.env.get("CAMPAIGN_AI_MODEL") ?? "";
+
+type ToolRunner = (
+  name: string,
+  input: Record<string, unknown>,
+) => Promise<unknown>;
+type OssMsg = {
+  role: "system" | "user" | "assistant" | "tool";
+  content: string | null;
+  tool_calls?: {
+    id: string;
+    type: "function";
+    function: { name: string; arguments: string };
+  }[];
+  tool_call_id?: string;
+};
+
+async function chatOss(
+  system: string,
+  turns: { role: "user" | "assistant"; content: string }[],
+  run: ToolRunner,
+) {
+  if (!OSS_MODEL)
+    throw new AiError(503, "AI is not configured: set CAMPAIGN_AI_MODEL");
+  const key = Deno.env.get("CAMPAIGN_AI_KEY");
+  const fnTools = tools.map((t) => ({
+    type: "function",
+    function: {
+      name: t.name,
+      description: t.description,
+      parameters: t.input_schema,
+    },
+  }));
+  const messages: OssMsg[] = [{ role: "system", content: system }, ...turns];
+  let reply = "";
+  for (let turn = 0; turn < 8; turn++) {
+    const res = await fetch(`${OSS_URL}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        ...(key ? { authorization: `Bearer ${key}` } : {}),
+      },
+      body: JSON.stringify({
+        model: OSS_MODEL,
+        messages,
+        tools: fnTools,
+        temperature: 0.4,
+      }),
+    });
+    if (res.status === 429)
+      throw new AiError(429, "AI rate limit reached, try again in a moment");
+    if (!res.ok) throw new AiError(502, `AI error ${res.status}`);
+    const msg = (await res.json())?.choices?.[0]?.message as OssMsg | undefined;
+    if (!msg) throw new AiError(502, "AI error: empty response");
+    reply = (msg.content ?? "").trim() || reply;
+    const calls = msg.tool_calls ?? [];
+    if (!calls.length) break;
+    messages.push({
+      role: "assistant",
+      content: msg.content ?? null,
+      tool_calls: calls,
+    });
+    for (const c of calls) {
+      let out: unknown;
+      try {
+        out = await run(
+          c.function.name,
+          JSON.parse(c.function.arguments || "{}"),
+        );
+      } catch (e) {
+        out = { error: e instanceof Error ? e.message : "tool failed" };
+      }
+      messages.push({
+        role: "tool",
+        tool_call_id: c.id,
+        content: JSON.stringify(out).slice(0, 20000),
+      });
+    }
+  }
+  return reply;
+}
+
 async function chat(db: Db, user: string, ticketId: string | null) {
   const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
-  if (!apiKey)
+  if (!OSS_URL && !apiKey)
     throw new AiError(
       503,
-      "AI is not configured: set ANTHROPIC_API_KEY in the function secrets",
+      "AI is not configured: set ANTHROPIC_API_KEY or CAMPAIGN_AI_BASE_URL in the function secrets",
     );
 
   let q = db
@@ -428,6 +515,31 @@ async function chat(db: Db, user: string, ticketId: string | null) {
   }
   const system = `${SYSTEM}\n\nToday is ${new Date().toISOString().slice(0, 10)}.${context}`;
 
+  const run: ToolRunner = (name, input) =>
+    runTool(db, user, ticketId, name, input);
+  const reply =
+    (OSS_URL
+      ? await chatOss(
+          system,
+          messages as { role: "user" | "assistant"; content: string }[],
+          run,
+        )
+      : await chatClaude(apiKey!, system, messages, run)) ||
+    "C'est fait. / Done.";
+  await db.from("campaign_messages").insert({
+    ticket_id: ticketId,
+    author_id: null,
+    body: reply.slice(0, 8000),
+  });
+  return { reply };
+}
+
+async function chatClaude(
+  apiKey: string,
+  system: string,
+  messages: Anthropic.Beta.BetaMessageParam[],
+  run: ToolRunner,
+) {
   const client = new Anthropic({ apiKey });
   let reply = "";
   for (let turn = 0; turn < 8; turn++) {
@@ -467,13 +579,7 @@ async function chat(db: Db, user: string, ticketId: string | null) {
     for (const u of uses) {
       let out: unknown;
       try {
-        out = await runTool(
-          db,
-          user,
-          ticketId,
-          u.name,
-          (u.input ?? {}) as Record<string, unknown>,
-        );
+        out = await run(u.name, (u.input ?? {}) as Record<string, unknown>);
       } catch (e) {
         out = { error: e instanceof Error ? e.message : "tool failed" };
       }
@@ -490,13 +596,7 @@ async function chat(db: Db, user: string, ticketId: string | null) {
     }
     messages.push({ role: "user", content: results });
   }
-  if (!reply) reply = "C'est fait. / Done.";
-  await db.from("campaign_messages").insert({
-    ticket_id: ticketId,
-    author_id: null,
-    body: reply.slice(0, 8000),
-  });
-  return { reply };
+  return reply;
 }
 
 type I18n = { fr: string; ar: string; en: string };
@@ -693,6 +793,7 @@ Deno.serve(async (req) => {
     if (body.action === "status") {
       return json({
         networks: Object.fromEntries(NETWORKS.map((n) => [n, configured(n)])),
+        ai: OSS_URL ? `open-source (${OSS_MODEL || "no model set"})` : "claude",
       });
     }
     return json({ error: "unknown action" }, 400);

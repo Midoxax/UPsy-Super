@@ -69,7 +69,7 @@ const fr = {
     },
     {
       title: "Commission U.Psy réduite",
-      text: "3 mois sans commission dès votre première adhésion, puis 15 % de moins (17 % au lieu de 20 %) et une meilleure place dans la recherche des patients.",
+      text: "3 mois sans commission dès votre première adhésion, puis 15 % de moins sur la commission de votre formule (17 % au lieu de 20 % en Free) et une meilleure place dans la recherche des patients.",
     },
     {
       title: "Tarifs membres sur les publications",
@@ -286,7 +286,7 @@ const en: Copy = {
     },
     {
       title: "Lower U.Psy commission",
-      text: "3 months without commission from your first membership, then 15% less (17% instead of 20%) and a higher place in patients' search results.",
+      text: "3 months without commission from your first membership, then 15% less on your plan's commission (17% instead of 20% on Free) and a higher place in patients' search results.",
     },
     {
       title: "Member prices on publications",
@@ -498,7 +498,7 @@ const ar: Copy = {
     },
     {
       title: "عمولة U.Psy مخفضة",
-      text: "3 أشهر بدون عمولة من انخراطك الأول، ثم عمولة أقل بـ15% (17% بدل 20%) ومكانة أعلى في نتائج بحث المرضى.",
+      text: "3 أشهر بدون عمولة من انخراطك الأول، ثم عمولة أقل بـ15% على عمولة باقتك (17% بدل 20% في الباقة المجانية) ومكانة أعلى في نتائج بحث المرضى.",
     },
     {
       title: "أسعار الأعضاء على المنشورات",

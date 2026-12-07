@@ -7,14 +7,17 @@
 --      - 0% for the first 3 months on U.Psy (specialist campaign page),
 --        counted from the profile's creation;
 --      - 0% until commission_free_until for a first League membership.
---    Base rate: the active platform_pricing_config row (20 today).
+--    Base rate: the specialist's paid plan (Pro 12%, Elite 8%, from
+--    specialist_plans.commission_rate); Free and no plan use the active
+--    platform_pricing_config row (20 today). The member 15% stacks on the
+--    base: Free 17%, Pro 10.2%, Elite 6.8%.
 -- 2. Search: active members get +10 in rank_psychologists' "recommended"
 --    score (a paid search boost is +12). Price, rating, distance and
 --    soonest sorts are unchanged.
 
 CREATE OR REPLACE FUNCTION public.psychologist_commission_rate(_psy uuid)
 RETURNS numeric LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
-DECLARE _base numeric;
+DECLARE _base numeric; _plan numeric;
 BEGIN
   IF NOT (_psy = auth.uid() OR public.has_role(auth.uid(), 'admin')
           OR coalesce(auth.role(), '') = 'service_role') THEN
@@ -23,6 +26,16 @@ BEGIN
   SELECT commission_rate INTO _base FROM public.platform_pricing_config
   WHERE is_active ORDER BY created_at DESC LIMIT 1;
   _base := coalesce(_base, 20);
+  -- Same plan lookup as get_specialist_plan (legacy basic/premium = pro/elite).
+  SELECT sp.commission_rate * 100 INTO _plan
+  FROM public.subscriptions s
+  JOIN public.specialist_plans sp ON sp.id = CASE
+    WHEN s.plan_type IN ('pro', 'basic') THEN 'pro'
+    WHEN s.plan_type IN ('elite', 'premium') THEN 'elite' END
+  WHERE s.psychologist_id = _psy AND s.status = 'active'
+    AND (s.ends_at IS NULL OR s.ends_at > now())
+  LIMIT 1;
+  _base := coalesce(_plan, _base);
   IF EXISTS (SELECT 1 FROM public.psychologist_profiles
              WHERE id = _psy AND created_at > now() - interval '3 months')
      OR EXISTS (SELECT 1 FROM public.league_memberships
