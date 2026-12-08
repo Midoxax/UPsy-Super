@@ -1,0 +1,14 @@
+:{$PORT} {
+	# /health stays open for the host's health checks; everything else
+	# needs the shared token, which is stripped before going upstream.
+	@denied {
+		not path /health
+		not header X-Proxy-Token {$PROXY_TOKEN}
+	}
+	respond @denied 401
+
+	reverse_proxy 127.0.0.1:8787 {
+		header_up -X-Proxy-Token
+		flush_interval -1
+	}
+}
