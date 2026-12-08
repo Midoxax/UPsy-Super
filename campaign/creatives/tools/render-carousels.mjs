@@ -14,7 +14,9 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
 const out = path.resolve(here, "../carousels");
-const require = createRequire(path.join(process.env.NODE_PATH?.split(path.delimiter)[0] || root, "x"));
+const require = createRequire(
+  path.join(process.env.NODE_PATH?.split(path.delimiter)[0] || root, "x"),
+);
 const { build } = require("esbuild");
 let chromium;
 try {
@@ -23,7 +25,11 @@ try {
   ({ chromium } = createRequire(import.meta.url)("playwright"));
 }
 const fontFile = (pkg, f) =>
-  path.join(path.dirname(require.resolve(`@fontsource/${pkg}/package.json`)), "files", f);
+  path.join(
+    path.dirname(require.resolve(`@fontsource/${pkg}/package.json`)),
+    "files",
+    f,
+  );
 
 const fonts = [
   ["Fraunces", 700, "fraunces", "latin"],
@@ -62,18 +68,29 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.route("http://studio.local/**", async (route) => {
   const url = new URL(route.request().url());
-  if (url.pathname === "/") return route.fulfill({ body: html, contentType: "text/html" });
+  if (url.pathname === "/")
+    return route.fulfill({ body: html, contentType: "text/html" });
   if (url.pathname.startsWith("/fonts/")) {
     const name = path.basename(url.pathname);
     const pkg = name.split("-")[0];
-    return route.fulfill({ body: await readFile(fontFile(pkg, name)), contentType: "font/woff2" });
+    return route.fulfill({
+      body: await readFile(fontFile(pkg, name)),
+      contentType: "font/woff2",
+    });
   }
   return route.fulfill({ path: path.join(root, "public", url.pathname) });
 });
 await page.goto("http://studio.local/");
 // Load every face up front so the first canvas draw doesn't fall back.
 await page.evaluate(async () => {
-  for (const f of ["700 80px Fraunces", "500 40px Manrope", "600 32px Manrope", "700 40px Manrope", "700 80px Amiri", "400 40px Amiri"])
+  for (const f of [
+    "700 80px Fraunces",
+    "500 40px Manrope",
+    "600 32px Manrope",
+    "700 40px Manrope",
+    "700 80px Amiri",
+    "400 40px Amiri",
+  ])
     await document.fonts.load(f, "Aa ب");
 });
 
@@ -98,7 +115,10 @@ for (const id of ids) {
     const dir = path.join(out, id, lang);
     await mkdir(dir, { recursive: true });
     for (const [i, b64] of pngs.entries())
-      await writeFile(path.join(dir, `slide-${i + 1}.png`), Buffer.from(b64, "base64"));
+      await writeFile(
+        path.join(dir, `slide-${i + 1}.png`),
+        Buffer.from(b64, "base64"),
+      );
     console.log(`${id}/${lang}: ${pngs.length} slides`);
   }
 }
