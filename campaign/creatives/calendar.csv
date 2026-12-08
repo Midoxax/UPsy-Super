@@ -1,0 +1,26 @@
+week,date,day,time,network,format,piece,files,text,link
+1,2026-12-09,Wed,09:00,LinkedIn,Document,L1 · Manifeste (doc A),linkedin/A-manifeste-fr.pdf,carousels/CAPTIONS.md › A › LinkedIn,https://upsy.ma/campaigns/lsspm?utm_source=linkedin&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=l1
+1,2026-12-09,Wed,19:00,IG+FB,Carousel,A · Manifeste,carousels/A-manifeste/,carousels/CAPTIONS.md › A,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=a
+1,2026-12-09,Wed,19:30,IG story,Story,S1 · Lancement,stories/S1-lancement/,Link sticker,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=s1
+1,2026-12-11,Fri,09:00,LinkedIn,Text,L2 · Founder's voice (rewrite first),,linkedin/LINKEDIN.md › L2,https://upsy.ma/campaigns/lsspm?utm_source=linkedin&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=l2
+1,2026-12-11,Fri,19:30,IG story,Story,S3 · Badge,stories/S3-badge/,Link sticker,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=s3
+1,2026-12-12,Sat,19:00,IG+FB,Reel,R1 · L'adhésion en 20 secondes,reels/R1-adhesion-20s/,reels/REELS.md › Captions › R1,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=r1
+1,2026-12-14,Mon,09:00,LinkedIn,Text,"L3 · Un dossier, deux validations",,linkedin/LINKEDIN.md › L3,https://upsy.ma/campaigns/lsspm?utm_source=linkedin&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=l3
+1,2026-12-14,Mon,19:30,IG story,Story,S4 · Question box (open all week),stories/S4-question/,Question sticker,
+2,2026-12-16,Wed,09:00,LinkedIn,Text,B · Avantages (text post),,carousels/CAPTIONS.md › B › LinkedIn,https://upsy.ma/campaigns/lsspm?utm_source=linkedin&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=b
+2,2026-12-16,Wed,19:00,IG+FB,Carousel,B · Avantages,carousels/B-avantages/,carousels/CAPTIONS.md › B,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=b
+2,2026-12-16,Wed,19:30,IG story,Story,S2 · Cotisation,stories/S2-cotisation/,Link sticker,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=s2
+2,2026-12-17,Thu,09:00,LinkedIn,Document,L4 · Le calcul (doc C),linkedin/C-le-calcul-fr.pdf,carousels/CAPTIONS.md › C › LinkedIn,https://upsy.ma/campaigns/lsspm?utm_source=linkedin&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=l4
+2,2026-12-19,Sat,19:00,IG+FB,Reel,R2 · 17 % au lieu de 20 %,reels/R2-le-calcul/,reels/REELS.md › Captions › R2,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=r2
+2,2026-12-21,Mon,09:00,LinkedIn,Text,E · Nouveau sur U.Psy (text post),,carousels/CAPTIONS.md › E › LinkedIn,https://upsy.ma/campaigns/join-specialist?utm_source=linkedin&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=e
+2,2026-12-21,Mon,19:00,IG+FB,Carousel,C · Le calcul,carousels/C-le-calcul/,carousels/CAPTIONS.md › C,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=c
+2,2026-12-22,Tue,19:30,IG story,Story,Answers to S4 questions (make in-app),,No personal or clinical details,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=answers
+3,2026-12-23,Wed,09:00,LinkedIn,Text,D · Le parcours (text post),,carousels/CAPTIONS.md › D › LinkedIn,https://upsy.ma/campaigns/lsspm?utm_source=linkedin&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=d
+3,2026-12-23,Wed,19:00,IG+FB,Carousel,D · Le parcours,carousels/D-parcours/,carousels/CAPTIONS.md › D,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=d
+3,2026-12-26,Sat,19:00,IG+FB,Reel,"R3 · Votre dossier, étape par étape",reels/R3-parcours/,reels/REELS.md › Captions › R3,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=r3
+3,2026-12-26,Sat,19:30,IG story,Story,S3 · Badge (repeat),stories/S3-badge/,Link sticker,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=s3
+3,2026-12-28,Mon,19:00,IG+FB,Carousel,E · Nouveau sur U.Psy,carousels/E-nouveau-upsy/,carousels/CAPTIONS.md › E,https://upsy.ma/campaigns/join-specialist?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=e
+4,2026-12-30,Wed,19:30,IG story,Story,S4 · Question box (second round),stories/S4-question/,Question sticker,
+4,2027-01-04,Mon,09:00,LinkedIn,Text + poll,L5 · Questions fréquentes + sondage,,linkedin/LINKEDIN.md › L5,https://upsy.ma/campaigns/lsspm?utm_source=linkedin&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=l5
+4,2027-01-04,Mon,19:00,IG+FB,Text post (FB) / story answers (IG),FAQ: adapt L5,,linkedin/LINKEDIN.md › L5,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=faq:
+4,2027-01-05,Tue,19:30,IG story,Story,S1 + S2 · Reminder,stories/S1-lancement/ + stories/S2-cotisation/,Link sticker,https://upsy.ma/campaigns/lsspm?utm_source=instagram&utm_medium=social&utm_campaign=adhesion-lsspm&utm_content=s1

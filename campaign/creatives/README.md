@@ -1,6 +1,7 @@
 # LSSPM × U.Psy membership campaign: creatives
 
 - `STRATEGY.md`: content strategy (pillars, mix, clusters, positioning).
+- `CALENDAR.md`, `calendar.csv`: 4-week posting plan from 9 Dec 2026, with tagged links. Regenerate with `python3 campaign/creatives/tools/make-calendar.py YYYY-MM-DD`.
 - `carousels/specs.json`: slide text for each carousel and language, in the Campaign desk studio format (`src/lib/campaign/studio.ts`), so the team can reproduce or tweak them in /campaign-desk.
 - `carousels/<id>/<fr|ar|en>/slide-N.png`: exports at 1080×1350, ready to post.
 - `carousels/CAPTIONS.md`: Instagram/Facebook and LinkedIn captions plus hashtags.

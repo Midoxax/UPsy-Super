@@ -1,13 +1,13 @@
 # LinkedIn set
 
-Five posts, one per campaign beat. **L1** and **L4** are *document* posts: upload the PDF in this folder ("Add a document" on LinkedIn) and LinkedIn shows it as a swipeable carousel. Their text is already in `../carousels/CAPTIONS.md` (LinkedIn sections of A and C).
+Five posts, plus the LinkedIn captions of B, D and E in `../carousels/CAPTIONS.md` used as text posts. Dates: `../CALENDAR.md`. **L1** and **L4** are *document* posts: upload the PDF in this folder ("Add a document" on LinkedIn) and LinkedIn shows it as a swipeable carousel. Their text is already in `../carousels/CAPTIONS.md` (LinkedIn sections of A and C).
 
 | # | Week | Pillar | Format | Files |
 |---|---|---|---|---|
 | L1 | 1 | The standard | Document + text | `A-manifeste-{fr,ar,en}.pdf` · text: CAPTIONS A |
 | L2 | 1 | Founder's voice | Text post, **to rewrite in your own words** | below |
-| L3 | 2 | The standard | Text post | below |
-| L4 | 3 | Practice, in plain numbers | Document + text | `C-le-calcul-{fr,ar,en}.pdf` · text: CAPTIONS C |
+| L3 | 1 | The standard | Text post | below |
+| L4 | 2 | Practice, in plain numbers | Document + text | `C-le-calcul-{fr,ar,en}.pdf` · text: CAPTIONS C |
 | L5 | 4 | Open questions | Text post + poll | below |
 
 LinkedIn advice: put the link in the post (or in the first comment if you prefer), use 3 hashtags at most (#LSSPM #UPsy #SantéMentale), and reply to comments in the first hour.
