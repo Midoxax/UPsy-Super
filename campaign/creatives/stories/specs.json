@@ -135,5 +135,39 @@
         }
       ]
     }
+  },
+  "S5-validite-2027": {
+    "template": "gold",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Calendrier",
+          "title": "Validée avant le 31 décembre, votre adhésion court jusqu'à fin 2027.",
+          "body": "Une adhésion validée à partir du 1er octobre est valable jusqu'au 31 décembre de l'année suivante. La validation suit le parcours : dossier, bilan, entretien. Adhésion volontaire."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "انخراطكم",
+          "title": "صودق عليه قبل 31 دجنبر؟\nصالح حتى نهاية 2027.",
+          "body": "الانخراط المصادق عليه ابتداء من فاتح أكتوبر صالح إلى 31 دجنبر من السنة الموالية. تتم المصادقة بعد المسار: الملف، التقييم، المقابلة. الانخراط اختياري."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Timing",
+          "title": "Validated before 31 December, your membership runs to the end of 2027.",
+          "body": "Membership validated from 1 October is valid until 31 December of the following year. Validation follows the journey: file, assessment, interview. Membership is voluntary."
+        }
+      ]
+    }
   }
 }

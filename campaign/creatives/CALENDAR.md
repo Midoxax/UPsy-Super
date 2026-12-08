@@ -23,9 +23,11 @@
 | 2 · Benefits and numbers | Wed 12-16 | 19:00 | IG+FB | Carousel | B · Avantages | carousels/CAPTIONS.md › B | lsspm |
 | 2 · Benefits and numbers | Wed 12-16 | 19:30 | IG story | Story | S2 · Cotisation | Link sticker | lsspm |
 | 2 · Benefits and numbers | Thu 12-17 | 09:00 | LinkedIn | Document | L4 · Le calcul (doc C) | carousels/CAPTIONS.md › C › LinkedIn | lsspm |
+| 2 · Benefits and numbers | Thu 12-17 | 19:30 | IG story | Story | S5 · Validité 2027 | Link sticker | lsspm |
 | 2 · Benefits and numbers | Sat 12-19 | 19:00 | IG+FB | Reel | R2 · 17 % au lieu de 20 % | reels/REELS.md › Captions › R2 | lsspm |
 | 2 · Benefits and numbers | Mon 12-21 | 09:00 | LinkedIn | Text | E · Nouveau sur U.Psy (text post) | carousels/CAPTIONS.md › E › LinkedIn | join-specialist |
 | 2 · Benefits and numbers | Mon 12-21 | 19:00 | IG+FB | Carousel | C · Le calcul | carousels/CAPTIONS.md › C | lsspm |
+| 2 · Benefits and numbers | Mon 12-21 | 19:30 | IG story | Story | S5 · Validité 2027 (last push before year end) | Link sticker | lsspm |
 | 2 · Benefits and numbers | Tue 12-22 | 19:30 | IG story | Story | Answers to S4 questions (make in-app) | No personal or clinical details | lsspm |
 | 3 · The journey | Wed 12-23 | 09:00 | LinkedIn | Text | D · Le parcours (text post) | carousels/CAPTIONS.md › D › LinkedIn | lsspm |
 | 3 · The journey | Wed 12-23 | 19:00 | IG+FB | Carousel | D · Le parcours | carousels/CAPTIONS.md › D | lsspm |
@@ -37,6 +39,6 @@
 | 4 · Questions and reminder | Mon 01-04 | 19:00 | IG+FB | Text post (FB) / story answers (IG) | FAQ: adapt L5 | linkedin/LINKEDIN.md › L5 | lsspm |
 | 4 · Questions and reminder | Tue 01-05 | 19:30 | IG story | Story | S1 + S2 · Reminder | Link sticker | lsspm |
 
-**Volume:** 9 Instagram/Facebook posts, 8 story days, 8 LinkedIn posts.
+**Volume:** 9 Instagram/Facebook posts, 10 story days, 8 LinkedIn posts.
 
 **Before each post:** re-read the caption in its language, check that the link works, and keep the "membership is voluntary" line wherever it appears.
