@@ -251,3 +251,160 @@ Before posting, add UTM parameters per network if you track them (for example `?
 > Do the maths for your practice. Annual dues range from 300 to 900 MAD depending on category, and membership stays voluntary.
 >
 > https://upsy.ma/campaigns/lsspm
+
+---
+
+## D · Le parcours / The journey (ivory)
+
+### FR
+**Instagram / Facebook**
+> Devenir membre de la Ligue, en 6 étapes 👇
+>
+> 1. Déposez votre dossier sur U.Psy (environ 12 minutes)
+> 2. Passez le bilan (environ 25 minutes)
+> 3. Rencontrez le comité en entretien
+> 4. Réglez votre cotisation (reçu numéroté)
+> 5. Recevez votre carte numérique avec QR code
+> 6. Engagez-vous : choisissez votre pôle et contribuez
+>
+> Un seul dossier pour deux validations. Votre CIN et votre RIB ne sont jamais transmis à la Ligue. Adhésion volontaire.
+>
+> 👉 Lien en bio · upsy.ma/campaigns/lsspm
+
+**LinkedIn**
+> Comment devient-on membre de la LSSPM ? Six étapes, sans surprise :
+>
+> 1. Un dossier, déposé une seule fois sur U.Psy : diplômes, autorisation d'exercice, CV.
+> 2. Un bilan d'environ 25 minutes. Il éclaire la décision du comité, il ne décide jamais seul.
+> 3. Un entretien avec le comité.
+> 4. La cotisation, par virement ou dépôt, avec un reçu numéroté.
+> 5. La carte de membre numérique et l'attestation d'adhésion.
+> 6. L'engagement : choisir son pôle et contribuer.
+>
+> L'adhésion est volontaire. Tout commence par votre dossier : https://upsy.ma/campaigns/lsspm
+
+### AR
+**Instagram / Facebook**
+> الانضمام إلى الرابطة في 6 خطوات 👇
+>
+> 1. قدموا ملفكم على U.Psy (حوالي 12 دقيقة)
+> 2. اجتازوا التقييم (حوالي 25 دقيقة)
+> 3. التقوا باللجنة في مقابلة
+> 4. أدوا واجب الانخراط (وصل مرقم)
+> 5. توصلوا ببطاقتكم الرقمية برمز QR
+> 6. انخرطوا في العمل: اختاروا قطبكم وساهموا
+>
+> ملف واحد لمصادقتين. لا تُرسل بطاقتكم الوطنية ولا معلوماتكم البنكية إلى الرابطة أبدا. الانخراط اختياري.
+>
+> 👈 الرابط في البايو · upsy.ma/campaigns/lsspm
+
+**LinkedIn**
+> كيف يصبح المرء عضوا في LSSPM؟ ست خطوات واضحة:
+>
+> 1. ملف يُقدم مرة واحدة على U.Psy: الشهادات، رخصة المزاولة، السيرة الذاتية.
+> 2. تقييم يدوم حوالي 25 دقيقة، ينير قرار اللجنة ولا يقرر وحده أبدا.
+> 3. مقابلة مع اللجنة.
+> 4. واجب الانخراط، بالتحويل أو الإيداع، مع وصل مرقم.
+> 5. بطاقة العضوية الرقمية وشهادة الانخراط.
+> 6. الانخراط في العمل: اختيار القطب والمساهمة.
+>
+> الانخراط اختياري. كل شيء يبدأ بملفكم: https://upsy.ma/campaigns/lsspm
+
+### EN
+**Instagram / Facebook**
+> Joining the League, in 6 steps 👇
+>
+> 1. Submit your file on U.Psy (about 12 minutes)
+> 2. Take the assessment (about 25 minutes)
+> 3. Meet the committee for an interview
+> 4. Pay your dues (numbered receipt)
+> 5. Receive your digital card with a QR code
+> 6. Get involved: choose your division and contribute
+>
+> One file for two validations. Your national ID and bank details are never shared with the League. Membership is voluntary.
+>
+> 👉 Link in bio · upsy.ma/campaigns/lsspm
+
+**LinkedIn**
+> How do you become an LSSPM member? Six steps, no surprises:
+>
+> 1. One file, submitted once on U.Psy: degrees, licence to practise, CV.
+> 2. An assessment of about 25 minutes. It informs the committee's decision; it never decides alone.
+> 3. An interview with the committee.
+> 4. Dues, by transfer or deposit, with a numbered receipt.
+> 5. A digital member card and a membership certificate.
+> 6. Involvement: choose your division and contribute.
+>
+> Membership is voluntary. It all starts with your file: https://upsy.ma/campaigns/lsspm
+
+---
+
+## E · Nouveau sur U.Psy / New on U.Psy (maroon, U.Psy only)
+
+Link for this one: `upsy.ma/campaigns/join-specialist`.
+
+### FR
+**Instagram / Facebook**
+> Psychologue ? Nouveau sur U.Psy : 0 % de commission pendant vos 3 premiers mois.
+>
+> Un profil accrédité, visible par les patients de tout le Maroc. Rendez-vous, visio, rappels et paiements sécurisés.
+> Formules : Free (commission de 20 %), Pro à 199 MAD/mois (12 %), Elite à 499 MAD/mois (8 %).
+>
+> En option : membre de la LSSPM ? Votre commission baisse de 15 %. L'adhésion à la Ligue reste volontaire.
+>
+> 👉 Lien en bio · upsy.ma/campaigns/join-specialist
+
+**LinkedIn**
+> Psychologues, psychiatres, spécialistes de la santé mentale : U.Psy accueille les nouveaux praticiens avec 0 % de commission pendant leurs 3 premiers mois.
+>
+> • Un profil accrédité, visible par les patients de tout le Maroc
+> • Rendez-vous, visio, rappels et paiements sécurisés, conformes à la loi 09-08
+> • Trois formules : Free (20 %), Pro à 199 MAD/mois (12 %), Elite à 499 MAD/mois (8 %)
+>
+> Les membres de la LSSPM bénéficient en plus de 15 % de commission en moins. L'adhésion à la Ligue est volontaire et n'est pas nécessaire pour être sur U.Psy.
+>
+> https://upsy.ma/campaigns/join-specialist
+
+### AR
+**Instagram / Facebook**
+> أخصائي نفسي؟ جديد على U.Psy: 0% عمولة خلال أشهركم الثلاثة الأولى.
+>
+> ملف معتمد يراه المرضى في كل المغرب. مواعيد، جلسات عن بعد، تذكيرات وأداء آمن.
+> الباقات: Free (عمولة 20%)، وPro بـ199 درهما شهريا (12%)، وElite بـ499 درهما شهريا (8%).
+>
+> اختياري: عضو في LSSPM؟ تنخفض عمولتكم بـ15%. الانخراط في الرابطة يبقى اختياريا.
+>
+> 👈 الرابط في البايو · upsy.ma/campaigns/join-specialist
+
+**LinkedIn**
+> أخصائيو علم النفس والطب النفسي والصحة النفسية: تستقبل U.Psy الممارسين الجدد بعمولة 0% خلال أشهرهم الثلاثة الأولى.
+>
+> • ملف معتمد يراه المرضى في كل المغرب
+> • مواعيد، جلسات عن بعد، تذكيرات وأداء آمن، في احترام للقانون 09-08
+> • ثلاث باقات: Free ‏(20%)، وPro بـ199 درهما شهريا (12%)، وElite بـ499 درهما شهريا (8%)
+>
+> ويستفيد أعضاء LSSPM إضافة إلى ذلك من عمولة أقل بـ15%. الانخراط في الرابطة اختياري وليس شرطا للظهور على U.Psy.
+>
+> https://upsy.ma/campaigns/join-specialist
+
+### EN
+**Instagram / Facebook**
+> Psychologist? New on U.Psy: 0% commission for your first 3 months.
+>
+> An accredited profile, visible to patients across Morocco. Appointments, video sessions, reminders and secure payments.
+> Plans: Free (20% commission), Pro at 199 MAD/month (12%), Elite at 499 MAD/month (8%).
+>
+> Optional: LSSPM member? Your commission drops by 15%. League membership remains voluntary.
+>
+> 👉 Link in bio · upsy.ma/campaigns/join-specialist
+
+**LinkedIn**
+> Psychologists, psychiatrists, mental health specialists: U.Psy welcomes new practitioners with 0% commission for their first 3 months.
+>
+> • An accredited profile, visible to patients across Morocco
+> • Appointments, video sessions, reminders and secure payments, compliant with law 09-08
+> • Three plans: Free (20%), Pro at 199 MAD/month (12%), Elite at 499 MAD/month (8%)
+>
+> LSSPM members also get 15% less commission. League membership is voluntary and not needed to be on U.Psy.
+>
+> https://upsy.ma/campaigns/join-specialist

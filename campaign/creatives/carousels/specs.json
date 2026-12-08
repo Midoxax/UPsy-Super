@@ -341,5 +341,238 @@
         }
       ]
     }
+  },
+  "D-parcours": {
+    "template": "ivory",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Le parcours",
+          "title": "Devenir membre de la Ligue, en 6 étapes.",
+          "body": "Un seul dossier, sur U.Psy, pour deux validations : U.Psy puis la Ligue."
+        },
+        {
+          "kicker": "Étape 1",
+          "title": "Déposez votre dossier.",
+          "body": "Une seule fois, sur U.Psy : diplômes, autorisation d'exercice, CV. Environ 12 minutes."
+        },
+        {
+          "kicker": "Étape 2",
+          "title": "Passez le bilan.",
+          "body": "Environ 25 minutes : personnalité, bien-être, situations professionnelles. Il éclaire la décision du comité, il ne décide jamais seul."
+        },
+        {
+          "kicker": "Étape 3",
+          "title": "Rencontrez la Ligue.",
+          "body": "Le comité étudie votre dossier et vous reçoit en entretien."
+        },
+        {
+          "kicker": "Étape 4",
+          "title": "Réglez votre cotisation.",
+          "body": "Virement ou dépôt sur le compte de la Ligue, avec un reçu numéroté."
+        },
+        {
+          "kicker": "Étape 5",
+          "title": "Recevez votre carte.",
+          "body": "Carte de membre numérique avec QR code, et attestation d'adhésion."
+        },
+        {
+          "kicker": "Étape 6",
+          "title": "Engagez-vous.",
+          "body": "Choisissez votre pôle, écrivez votre projet, contribuez."
+        },
+        {
+          "kicker": "Adhésion volontaire",
+          "title": "Tout commence par votre dossier.",
+          "body": "Votre CIN et votre RIB ne sont jamais transmis à la Ligue. L'adhésion n'est pas obligatoire pour exercer, ni pour être référencé(e) sur U.Psy."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "المسار",
+          "title": "الانضمام إلى الرابطة في 6 خطوات.",
+          "body": "ملف واحد على U.Psy لمصادقتين: U.Psy ثم الرابطة."
+        },
+        {
+          "kicker": "الخطوة 1",
+          "title": "قدموا ملفكم.",
+          "body": "مرة واحدة على U.Psy: الشهادات، رخصة المزاولة، السيرة الذاتية. حوالي 12 دقيقة."
+        },
+        {
+          "kicker": "الخطوة 2",
+          "title": "اجتازوا التقييم.",
+          "body": "حوالي 25 دقيقة: الشخصية، العافية، وضعيات مهنية. التقييم ينير قرار اللجنة، ولا يقرر وحده أبدا."
+        },
+        {
+          "kicker": "الخطوة 3",
+          "title": "التقوا بالرابطة.",
+          "body": "تدرس اللجنة ملفكم وتستقبلكم في مقابلة."
+        },
+        {
+          "kicker": "الخطوة 4",
+          "title": "أدوا واجب الانخراط.",
+          "body": "تحويل أو إيداع في حساب الرابطة، مع وصل مرقم."
+        },
+        {
+          "kicker": "الخطوة 5",
+          "title": "توصلوا ببطاقتكم.",
+          "body": "بطاقة عضوية رقمية برمز QR، وشهادة انخراط."
+        },
+        {
+          "kicker": "الخطوة 6",
+          "title": "انخرطوا في العمل.",
+          "body": "اختاروا قطبكم، اكتبوا مشروعكم، وساهموا."
+        },
+        {
+          "kicker": "انخراط اختياري",
+          "title": "كل شيء يبدأ بملفكم.",
+          "body": "لا تُرسل بطاقتكم الوطنية ولا معلوماتكم البنكية إلى الرابطة أبدا. الانخراط ليس شرطا لمزاولة المهنة، ولا للظهور على U.Psy."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "The journey",
+          "title": "Joining the League, in 6 steps.",
+          "body": "One file, on U.Psy, for two validations: U.Psy, then the League."
+        },
+        {
+          "kicker": "Step 1",
+          "title": "Submit your file.",
+          "body": "Once, on U.Psy: degrees, licence to practise, CV. About 12 minutes."
+        },
+        {
+          "kicker": "Step 2",
+          "title": "Take the assessment.",
+          "body": "About 25 minutes: personality, well-being, professional situations. It informs the committee's decision; it never decides alone."
+        },
+        {
+          "kicker": "Step 3",
+          "title": "Meet the League.",
+          "body": "The committee reviews your file and interviews you."
+        },
+        {
+          "kicker": "Step 4",
+          "title": "Pay your dues.",
+          "body": "Transfer or deposit to the League's account, with a numbered receipt."
+        },
+        {
+          "kicker": "Step 5",
+          "title": "Receive your card.",
+          "body": "A digital member card with a QR code, and a membership certificate."
+        },
+        {
+          "kicker": "Step 6",
+          "title": "Get involved.",
+          "body": "Choose your division, write your project, contribute."
+        },
+        {
+          "kicker": "Voluntary membership",
+          "title": "It all starts with your file.",
+          "body": "Your national ID and bank details are never shared with the League. Membership is not required to practise, nor to be listed on U.Psy."
+        }
+      ]
+    }
+  },
+  "E-nouveau-upsy": {
+    "template": "maroon",
+    "brand": "upsy",
+    "fr": {
+      "cta": "upsy.ma/campaigns/join-specialist",
+      "slides": [
+        {
+          "kicker": "Psychologues",
+          "title": "Nouveau sur U.Psy ?\n0 % de commission\npendant 3 mois.",
+          "body": "Pour vos 3 premiers mois sur la plateforme."
+        },
+        {
+          "kicker": "U.Psy",
+          "title": "Un profil accrédité, visible par les patients de tout le Maroc.",
+          "body": "Rendez-vous, visio, rappels et paiements sécurisés. Conformité à la loi 09-08."
+        },
+        {
+          "kicker": "Les formules",
+          "title": "Free, Pro ou Elite.",
+          "body": "Free : commission de 20 %.\nPro : 199 MAD/mois, commission de 12 %.\nElite : 499 MAD/mois, commission de 8 %."
+        },
+        {
+          "kicker": "En option",
+          "title": "Membre de la LSSPM ? Votre commission baisse de 15 %.",
+          "body": "Badge LSSPM sur votre profil et 3 mois sans commission dès votre première adhésion. L'adhésion à la Ligue reste volontaire."
+        },
+        {
+          "kicker": "Rejoindre U.Psy",
+          "title": "Créez votre profil de spécialiste.",
+          "body": "Un dossier, étudié pour votre accréditation U.Psy."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/join-specialist",
+      "slides": [
+        {
+          "kicker": "الأخصائيون النفسيون",
+          "title": "جديد على U.Psy؟ 0% عمولة طيلة 3 أشهر.",
+          "body": "خلال أشهركم الثلاثة الأولى على المنصة."
+        },
+        {
+          "kicker": "U.Psy",
+          "title": "ملف معتمد يراه المرضى في كل المغرب.",
+          "body": "مواعيد، جلسات عن بعد، تذكيرات وأداء آمن. احترام القانون 09-08."
+        },
+        {
+          "kicker": "الباقات",
+          "title": "Free أو Pro أو Elite.",
+          "body": "باقة Free: عمولة 20%.\nباقة Pro: بـ199 درهما شهريا، عمولة 12%.\nباقة Elite: بـ499 درهما شهريا، عمولة 8%."
+        },
+        {
+          "kicker": "اختياري",
+          "title": "عضو في LSSPM؟ تنخفض عمولتكم بـ15%.",
+          "body": "شارة LSSPM على ملفكم، و3 أشهر بدون عمولة ابتداء من انخراطكم الأول. الانخراط في الرابطة يبقى اختياريا."
+        },
+        {
+          "kicker": "الانضمام إلى U.Psy",
+          "title": "أنشئوا ملفكم كأخصائي.",
+          "body": "ملف واحد يُدرس لاعتمادكم على U.Psy."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/join-specialist",
+      "slides": [
+        {
+          "kicker": "Psychologists",
+          "title": "New on U.Psy? 0% commission for 3 months.",
+          "body": "For your first 3 months on the platform."
+        },
+        {
+          "kicker": "U.Psy",
+          "title": "An accredited profile, visible to patients across Morocco.",
+          "body": "Appointments, video sessions, reminders and secure payments. Compliant with law 09-08."
+        },
+        {
+          "kicker": "The plans",
+          "title": "Free, Pro or Elite.",
+          "body": "Free: 20% commission.\nPro: 199 MAD/month, 12% commission.\nElite: 499 MAD/month, 8% commission."
+        },
+        {
+          "kicker": "Optional",
+          "title": "LSSPM member? Your commission drops by 15%.",
+          "body": "The LSSPM badge on your profile and 3 months without commission from your first membership. League membership remains voluntary."
+        },
+        {
+          "kicker": "Join U.Psy",
+          "title": "Create your specialist profile.",
+          "body": "One file, reviewed for your U.Psy accreditation."
+        }
+      ]
+    }
   }
 }

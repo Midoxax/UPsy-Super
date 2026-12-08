@@ -5,14 +5,18 @@
 - `carousels/<id>/<fr|ar|en>/slide-N.png`: exports at 1080×1350, ready to post.
 - `carousels/CAPTIONS.md`: Instagram/Facebook and LinkedIn captions plus hashtags.
 - `carousels/_contact-sheets/`: one overview image per carousel (rows: FR, AR, EN).
-- `tools/render-carousels.mjs`: re-renders the PNGs from `specs.json` with the studio renderer.
+- `reels/specs.json`, `reels/<id>/<id>-<lang>.mp4`: reels at 1080×1920, silent H.264.
+- `reels/REELS.md`: scenes, optional voice-over (FR/AR/EN) and reel captions.
+- `reels/_contact-sheets/reels-scenes.png`: one frame per scene (rows: R1 FR/AR/EN, R2…, R3…).
+- `tools/render.mjs`: re-renders the carousels (PNG) or reels (MP4) from the specs with the studio renderer.
 
-Status: batch 1 (carousels A Manifesto, B Benefits, C The maths). Nothing has been posted; the owner reviews and publishes.
+Status: carousels A Manifesto, B Benefits, C The maths, D The journey, E New on U.Psy; reels R1, R2, R3. Nothing has been posted; the owner reviews and publishes.
 
 ## Re-render
 
 ```sh
 npm i --prefix /tmp/render esbuild @fontsource/amiri@5 @fontsource/fraunces@5 @fontsource/manrope@5
-NODE_PATH=/tmp/render/node_modules:$(npm root -g) node campaign/creatives/tools/render-carousels.mjs [A-manifeste ...]
+NODE_PATH=/tmp/render/node_modules:$(npm root -g) node campaign/creatives/tools/render.mjs carousels [A-manifeste ...]
+node campaign/creatives/tools/render.mjs reels [R1-adhesion-20s ...]   # real time, needs ffmpeg
 ```
 Playwright with Chromium must be resolvable (it is preinstalled in cloud sessions).

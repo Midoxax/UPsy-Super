@@ -1,19 +1,26 @@
-// Render the campaign carousels to PNG with the Campaign desk studio
-// (src/lib/campaign/studio.ts), headless, so the exports match /campaign-desk.
+// Render the campaign carousels (PNG) and reels (MP4) with the Campaign desk
+// studio (src/lib/campaign/studio.ts), headless, so the exports match
+// /campaign-desk. Reels are recorded in real time, then converted to H.264
+// MP4 with ffmpeg.
 //
 // Needs esbuild, playwright and @fontsource/{amiri,fraunces,manrope}
 // resolvable from NODE_PATH (or the repo's node_modules).
-//   node campaign/creatives/tools/render-carousels.mjs [carouselId ...]
+//   node campaign/creatives/tools/render.mjs carousels|reels [id ...]
 // Writes campaign/creatives/carousels/<id>/<lang>/slide-<n>.png
+//    and campaign/creatives/reels/<id>/<id>-<lang>.mp4
 
-import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { readFile, mkdir, writeFile, rm } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
-const out = path.resolve(here, "../carousels");
+const mode = process.argv[2];
+if (mode !== "carousels" && mode !== "reels")
+  throw new Error("usage: render.mjs carousels|reels [id ...]");
+const out = path.resolve(here, "..", mode);
 const require = createRequire(
   path.join(process.env.NODE_PATH?.split(path.delimiter)[0] || root, "x"),
 );
@@ -44,8 +51,8 @@ const fonts = [
 ];
 
 const specs = JSON.parse(await readFile(path.join(out, "specs.json"), "utf8"));
-const ids = process.argv.slice(2).length
-  ? process.argv.slice(2)
+const ids = process.argv.slice(3).length
+  ? process.argv.slice(3)
   : Object.keys(specs).filter((k) => !k.startsWith("_"));
 
 const bundle = await build({
@@ -62,7 +69,7 @@ const css = fonts
       `@font-face{font-family:'${fam}';font-weight:${w};src:url(/fonts/${pkg}-${sub}-${w}-normal.woff2) format('woff2');}`,
   )
   .join("\n");
-const html = `<!doctype html><meta charset="utf-8"><style>${css}</style><script>${bundle.outputFiles[0].text}</script>`;
+const html = `<!doctype html><meta charset="utf-8"><style>${css}</style><script>${bundle.outputFiles[0].text}</script><script>window.toBase64 = (blob) => new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(",")[1]); fr.readAsDataURL(blob); });</script>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
@@ -99,27 +106,49 @@ for (const id of ids) {
   for (const lang of ["fr", "ar", "en"]) {
     if (!c[lang]) continue;
     const spec = { template: c.template, brand: c.brand, lang, ...c[lang] };
-    const pngs = await page.evaluate(async (spec) => {
-      const blobs = await Studio.exportCarousel(spec);
-      return Promise.all(
-        blobs.map(
-          (b) =>
-            new Promise((r) => {
-              const fr = new FileReader();
-              fr.onload = () => r(fr.result.split(",")[1]);
-              fr.readAsDataURL(b);
-            }),
-        ),
-      );
-    }, spec);
-    const dir = path.join(out, id, lang);
+    const dir = path.join(out, id, mode === "carousels" ? lang : "");
     await mkdir(dir, { recursive: true });
-    for (const [i, b64] of pngs.entries())
-      await writeFile(
-        path.join(dir, `slide-${i + 1}.png`),
-        Buffer.from(b64, "base64"),
-      );
-    console.log(`${id}/${lang}: ${pngs.length} slides`);
+    if (mode === "carousels") {
+      const pngs = await page.evaluate(async (spec) => {
+        const blobs = await Studio.exportCarousel(spec);
+        return Promise.all(blobs.map((b) => toBase64(b)));
+      }, spec);
+      for (const [i, b64] of pngs.entries())
+        await writeFile(
+          path.join(dir, `slide-${i + 1}.png`),
+          Buffer.from(b64, "base64"),
+        );
+      console.log(`${id}/${lang}: ${pngs.length} slides`);
+    } else {
+      const { b64, ext } = await page.evaluate(async (spec) => {
+        const { blob, ext } = await Studio.recordReel(spec);
+        return { b64: await toBase64(blob), ext };
+      }, spec);
+      const raw = path.join(dir, `.raw-${lang}.${ext}`);
+      await writeFile(raw, Buffer.from(b64, "base64"));
+      const mp4 = path.join(dir, `${id}-${lang}.mp4`);
+      execFileSync("ffmpeg", [
+        "-y",
+        "-loglevel",
+        "error",
+        "-i",
+        raw,
+        "-vf",
+        "fps=30,format=yuv420p",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "slow",
+        "-crf",
+        "20",
+        "-movflags",
+        "+faststart",
+        "-an",
+        mp4,
+      ]);
+      await rm(raw);
+      console.log(`${id}/${lang}: ${path.relative(root, mp4)}`);
+    }
   }
 }
 await browser.close();
