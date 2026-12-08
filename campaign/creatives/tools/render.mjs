@@ -5,9 +5,10 @@
 //
 // Needs esbuild, playwright and @fontsource/{amiri,fraunces,manrope}
 // resolvable from NODE_PATH (or the repo's node_modules).
-//   node campaign/creatives/tools/render.mjs carousels|reels [id ...]
+//   node campaign/creatives/tools/render.mjs carousels|reels|stories [id ...]
 // Writes campaign/creatives/carousels/<id>/<lang>/slide-<n>.png
-//    and campaign/creatives/reels/<id>/<id>-<lang>.mp4
+//    campaign/creatives/reels/<id>/<id>-<lang>.mp4
+//    and campaign/creatives/stories/<id>/<id>-<lang>.png
 
 import { readFile, mkdir, writeFile, rm } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
@@ -18,8 +19,8 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
 const mode = process.argv[2];
-if (mode !== "carousels" && mode !== "reels")
-  throw new Error("usage: render.mjs carousels|reels [id ...]");
+if (!["carousels", "reels", "stories"].includes(mode))
+  throw new Error("usage: render.mjs carousels|reels|stories [id ...]");
 const out = path.resolve(here, "..", mode);
 const require = createRequire(
   path.join(process.env.NODE_PATH?.split(path.delimiter)[0] || root, "x"),
@@ -119,6 +120,14 @@ for (const id of ids) {
           Buffer.from(b64, "base64"),
         );
       console.log(`${id}/${lang}: ${pngs.length} slides`);
+    } else if (mode === "stories") {
+      const [b64] = await page.evaluate(async (spec) => {
+        const blobs = await Studio.exportCarousel(spec, Studio.REEL);
+        return Promise.all(blobs.map((b) => toBase64(b)));
+      }, spec);
+      const png = path.join(dir, `${id}-${lang}.png`);
+      await writeFile(png, Buffer.from(b64, "base64"));
+      console.log(`${id}/${lang}: ${path.relative(root, png)}`);
     } else {
       const { b64, ext } = await page.evaluate(async (spec) => {
         const { blob, ext } = await Studio.recordReel(spec);

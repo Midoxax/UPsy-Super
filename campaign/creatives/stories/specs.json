@@ -1,0 +1,139 @@
+{
+  "_note": "Static stories (1080×1920), one slide each, Campaign studio format. Rendered by campaign/creatives/tools/render.mjs stories.",
+  "S1-lancement": {
+    "template": "maroon",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "LSSPM × U.Psy",
+          "title": "Votre exigence mérite d'être vue.",
+          "body": "La Ligue des Spécialistes de la Santé Psychique et Mentale et U.Psy s'associent. Adhésion volontaire."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "LSSPM × U.Psy",
+          "title": "التزامكم المهني يستحق أن يُرى.",
+          "body": "رابطة أخصائيي الصحة النفسية والعقلية وU.Psy في شراكة واحدة. الانخراط اختياري."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "LSSPM × U.Psy",
+          "title": "Your standards deserve to be seen.",
+          "body": "The League of Mental Health Specialists and U.Psy are joining forces. Membership is voluntary."
+        }
+      ]
+    }
+  },
+  "S2-cotisation": {
+    "template": "gold",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Cotisation",
+          "title": "De 300 à 900 MAD par an, selon la catégorie.",
+          "body": "3 mois sans commission U.Psy dès votre première adhésion, puis 15 % de moins sur votre formule. Adhésion volontaire."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "واجب الانخراط",
+          "title": "من 300 إلى 900 درهم سنويا، حسب الفئة.",
+          "body": "3 أشهر بدون عمولة U.Psy ابتداء من انخراطكم الأول، ثم عمولة أقل بـ15% على باقتكم. الانخراط اختياري."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Dues",
+          "title": "From 300 to 900 MAD a year, depending on category.",
+          "body": "3 months without U.Psy commission from your first membership, then 15% less on your plan. Membership is voluntary."
+        }
+      ]
+    }
+  },
+  "S3-badge": {
+    "template": "ivory",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Visibilité",
+          "title": "Le badge LSSPM, visible sur votre profil U.Psy.",
+          "body": "Chaque patient sait que son praticien est évalué, supervisé et engagé. Et une meilleure place dans la recherche des patients."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "الحضور",
+          "title": "شارة LSSPM، ظاهرة على ملفكم في U.Psy.",
+          "body": "يعرف كل مريض أن معالجه مقيم ومؤطر وملتزم. ومكانة أعلى في نتائج بحث المرضى."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Visibility",
+          "title": "The LSSPM badge, shown on your U.Psy profile.",
+          "body": "Every patient knows their practitioner is assessed, supervised and committed. And a higher place in patients' search results."
+        }
+      ]
+    }
+  },
+  "S4-question": {
+    "template": "maroon",
+    "brand": "both",
+    "fr": {
+      "cta": "",
+      "slides": [
+        {
+          "kicker": "Questions",
+          "title": "Une question sur l'adhésion ?",
+          "body": "Posez-la ci-dessous, nous y répondrons en story. Rappel : l'adhésion est volontaire."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "",
+      "slides": [
+        {
+          "kicker": "أسئلة",
+          "title": "سؤال عن الانخراط؟",
+          "body": "اطرحوه أسفله، وسنجيب عنه في ستوري. تذكير: الانخراط اختياري."
+        }
+      ]
+    },
+    "en": {
+      "cta": "",
+      "slides": [
+        {
+          "kicker": "Questions",
+          "title": "A question about membership?",
+          "body": "Ask it below and we'll answer in a story. Reminder: membership is voluntary."
+        }
+      ]
+    }
+  }
+}
