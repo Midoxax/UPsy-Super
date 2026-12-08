@@ -235,6 +235,7 @@ const ar: Copy = {
   ...fr,
   title: "مشاركتي في الرابطة",
   docs: "الوثائق والالتزامات",
+  commitmentsToCheck: "النسخ المصادق عليها للتحقق",
   docNames: {
     reglement: "القانون الداخلي",
     honour: "تصريح بالشرف",

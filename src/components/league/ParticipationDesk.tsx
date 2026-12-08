@@ -54,34 +54,27 @@ export default function ParticipationDesk({
   const { data } = useQuery({
     queryKey: key,
     queryFn: async () => {
-      const [board, queue, inactive, cases, commitments, desk] =
-        await Promise.all([
-          supabase.rpc("league_scoreboard", { _year: year }),
-          supabase
-            .from("league_contributions")
-            .select("*")
-            .eq("status", "submitted")
-            .order("created_at"),
-          mode === "league"
-            ? supabase.rpc("league_inactive_members")
-            : Promise.resolve({ data: [] }),
-          mode === "league"
-            ? supabase
-                .from("league_discipline")
-                .select("*")
-                .eq("status", "open")
-                .order("opened_at")
-            : Promise.resolve({ data: [] }),
-          mode === "league"
-            ? supabase
-                .from("league_commitments")
-                .select("*")
-                .eq("status", "legalized_submitted")
-            : Promise.resolve({ data: [] }),
-          mode === "league"
-            ? supabase.rpc("league_membership_desk")
-            : Promise.resolve({ data: [] }),
-        ]);
+      const [board, queue, inactive, cases, desk] = await Promise.all([
+        supabase.rpc("league_scoreboard", { _year: year }),
+        supabase
+          .from("league_contributions")
+          .select("*")
+          .eq("status", "submitted")
+          .order("created_at"),
+        mode === "league"
+          ? supabase.rpc("league_inactive_members")
+          : Promise.resolve({ data: [] }),
+        mode === "league"
+          ? supabase
+              .from("league_discipline")
+              .select("*")
+              .eq("status", "open")
+              .order("opened_at")
+          : Promise.resolve({ data: [] }),
+        mode === "league"
+          ? supabase.rpc("league_membership_desk")
+          : Promise.resolve({ data: [] }),
+      ]);
       const names = new Map<string, string>();
       for (const r of (desk.data ?? []) as {
         user_id: string;
@@ -102,7 +95,6 @@ export default function ParticipationDesk({
           last_activity: string | null;
         }[],
         cases: (cases.data ?? []) as Tables<"league_discipline">[],
-        commitments: (commitments.data ?? []) as Tables<"league_commitments">[],
         names,
       };
     },
@@ -174,23 +166,6 @@ export default function ParticipationDesk({
             )}
             {data.cases.map((c) => (
               <Decide key={c.id} c={c} who={name(c.user_id)} onDone={refresh} />
-            ))}
-          </section>
-
-          <section className="space-y-2">
-            <h3 className="font-semibold">
-              {t.commitmentsToCheck} ({data.commitments.length})
-            </h3>
-            {data.commitments.length === 0 && (
-              <p className="text-sm text-muted-foreground">{t.empty}</p>
-            )}
-            {data.commitments.map((c) => (
-              <CommitmentCheck
-                key={c.id}
-                c={c}
-                who={name(c.user_id)}
-                onDone={refresh}
-              />
             ))}
           </section>
         </>
@@ -513,59 +488,6 @@ function Decide({
           {t.withdraw}
         </Button>
       </div>
-    </div>
-  );
-}
-
-function CommitmentCheck({
-  c,
-  who,
-  onDone,
-}: {
-  c: Tables<"league_commitments">;
-  who: string;
-  onDone: () => void;
-}) {
-  const { t } = useEngagementCopy();
-  const [note, setNote] = useState("");
-  const view = async () => {
-    if (!c.legalized_path) return;
-    const { data, error } = await supabase.storage
-      .from("league-files")
-      .createSignedUrl(c.legalized_path, 300);
-    if (error || !data) return toast.error(error?.message ?? "");
-    window.open(data.signedUrl, "_blank", "noopener");
-  };
-  const review = async (ok: boolean) => {
-    const { error } = await supabase.rpc("league_review_commitment", {
-      _commitment: c.id,
-      _ok: ok,
-      _note: note,
-    });
-    if (error) return toast.error(error.message);
-    onDone();
-  };
-  return (
-    <div className="flex flex-wrap items-center gap-2 rounded-lg border p-3 text-sm">
-      <span className="font-medium">{who}</span>
-      <span className="text-muted-foreground">
-        {t.docNames[c.doc]} · {c.signer_name}
-      </span>
-      <Button size="sm" variant="ghost" onClick={view}>
-        {t.view}
-      </Button>
-      <Input
-        className="flex-1 min-w-[140px]"
-        placeholder={t.note}
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-      />
-      <Button size="sm" onClick={() => review(true)}>
-        {t.ok}
-      </Button>
-      <Button size="sm" variant="outline" onClick={() => review(false)}>
-        {t.refuse}
-      </Button>
     </div>
   );
 }
