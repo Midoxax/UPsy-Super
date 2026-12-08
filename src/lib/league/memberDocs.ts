@@ -370,3 +370,85 @@ export async function downloadReceiptPdf(r: ReceiptDoc, lang: Lang) {
   doc.text(t.treasurer, 195, y + 26, { align: "right" });
   doc.save(`recu-lsspm-${r.receiptNumber}.pdf`);
 }
+
+/** A commitment filled in by the member, ready to sign and legalise. */
+export type FilledCommitment = {
+  title: string;
+  intro: string;
+  fields: { label: string; value: string }[];
+  items: string[];
+  madeAt: string;
+  signatures: string[];
+};
+
+/**
+ * A4 PDF of a commitment (honour declaration, bureau commitment) with the
+ * member's details typed in, a signature space and an empty box for the
+ * legalisation stamp. French or English only (jsPDF fonts are Latin).
+ */
+export async function downloadCommitmentPdf(c: FilledCommitment, file: string) {
+  const doc = await pdf("p", "a4");
+  letterhead(doc, await logo());
+  const bottom = 287;
+  let y = 52;
+  const ensure = (h: number) => {
+    if (y + h > bottom) {
+      doc.addPage();
+      y = 20;
+    }
+  };
+  doc.setTextColor(30, 30, 30);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  const title = doc.splitTextToSize(c.title.toUpperCase(), 180);
+  doc.text(title, 105, y, { align: "center" });
+  y += title.length * 6 + 6;
+
+  doc.setFontSize(10);
+  for (const f of c.fields) {
+    doc.setFont("helvetica", "bold");
+    doc.text(`${f.label} :`, 15, y);
+    doc.setFont("helvetica", "normal");
+    const v = doc.splitTextToSize(f.value || " ", 115);
+    doc.text(v, 80, y);
+    doc.setDrawColor(180, 180, 180);
+    doc.setLineWidth(0.2);
+    doc.line(
+      80,
+      y + 1.2 + (v.length - 1) * 4.5,
+      195,
+      y + 1.2 + (v.length - 1) * 4.5,
+    );
+    y += v.length * 4.5 + 3.5;
+  }
+  y += 3;
+  doc.setFont("helvetica", "normal");
+  const intro = doc.splitTextToSize(c.intro, 180);
+  ensure(intro.length * 4.8);
+  doc.text(intro, 15, y);
+  y += intro.length * 4.8 + 2;
+  c.items.forEach((it, i) => {
+    const lines = doc.splitTextToSize(it, 172);
+    ensure(lines.length * 4.6 + 2);
+    doc.text(`${i + 1}.`, 15, y);
+    doc.text(lines, 23, y);
+    y += lines.length * 4.6 + 2;
+  });
+
+  // Place and date, signature, and the box the commune stamps.
+  ensure(60);
+  y += 6;
+  doc.text(c.madeAt, 15, y);
+  y += 10;
+  const [sign, ...rest] = c.signatures;
+  doc.setFont("helvetica", "bold");
+  doc.text(doc.splitTextToSize(sign, 85), 15, y);
+  if (rest[0]) doc.text(doc.splitTextToSize(rest[0], 85), 110, y);
+  doc.setFont("helvetica", "normal");
+  doc.setDrawColor(150, 150, 150);
+  doc.setLineDashPattern([1.5, 1.5], 0);
+  doc.rect(15, y + 8, 85, 34);
+  if (rest[0]) doc.rect(110, y + 8, 85, 34);
+  doc.setLineDashPattern([], 0);
+  doc.save(file);
+}
