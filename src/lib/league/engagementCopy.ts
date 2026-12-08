@@ -14,7 +14,7 @@ const fr = {
   signerName: "Votre nom complet (vaut signature)",
   accepted: (d: string) => `Accepté le ${d}`,
   legalizeHint:
-    "Imprimez, signez, faites légaliser la signature puis déposez le scan.",
+    "Remplissez le formulaire en ligne (lien « Lire »), téléchargez le PDF, signez, faites légaliser la signature puis déposez le scan ici.",
   uploadLegalized: "Déposer la copie légalisée",
   legalStatus: {
     accepted: "Copie légalisée à déposer",
@@ -133,7 +133,7 @@ const en: Copy = {
   signerName: "Your full name (counts as signature)",
   accepted: (d: string) => `Accepted on ${d}`,
   legalizeHint:
-    "Print, sign, have the signature legalised, then upload the scan.",
+    "Fill in the online form (“Read” link), download the PDF, sign, have the signature legalised, then upload the scan here.",
   uploadLegalized: "Upload the legalised copy",
   legalStatus: {
     accepted: "Legalised copy to upload",

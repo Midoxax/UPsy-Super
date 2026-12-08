@@ -402,6 +402,9 @@ async function chatOss(
   if (!OSS_MODEL)
     throw new AiError(503, "AI is not configured: set CAMPAIGN_AI_MODEL");
   const key = Deno.env.get("CAMPAIGN_AI_KEY");
+  // Set when CAMPAIGN_AI_BASE_URL points at the Headroom proxy
+  // (infra/headroom), whose gate requires this header.
+  const proxyToken = Deno.env.get("CAMPAIGN_AI_PROXY_TOKEN");
   const fnTools = tools.map((t) => ({
     type: "function",
     function: {
@@ -418,6 +421,7 @@ async function chatOss(
       headers: {
         "content-type": "application/json",
         ...(key ? { authorization: `Bearer ${key}` } : {}),
+        ...(proxyToken ? { "x-proxy-token": proxyToken } : {}),
       },
       body: JSON.stringify({
         model: OSS_MODEL,
