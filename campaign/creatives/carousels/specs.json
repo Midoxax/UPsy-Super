@@ -1,0 +1,345 @@
+{
+  "_note": "Campaign studio specs (src/lib/campaign/studio.ts). One entry per carousel and language. Rendered by campaign/creatives/tools/render-carousels.mjs.",
+  "A-manifeste": {
+    "template": "maroon",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "LSSPM × U.Psy",
+          "title": "Votre exigence mérite d'être vue.",
+          "body": "La Ligue des Spécialistes de la Santé Psychique et Mentale et U.Psy s'associent."
+        },
+        {
+          "kicker": "La Ligue",
+          "title": "Une adhésion qui a de la valeur, parce qu'elle est exigeante.",
+          "body": "La Ligue choisit ses membres avec soin, puis les accompagne."
+        },
+        {
+          "kicker": "Le dossier",
+          "title": "Un dossier vérifié, un comité, une charte.",
+          "body": "Diplômes et autorisation d'exercice vérifiés, bilan de recrutement, entretien avec le comité, charte éthique signée."
+        },
+        {
+          "kicker": "La pratique",
+          "title": "Supervision, intervision, formation continue.",
+          "body": "Un pôle dédié à la pratique clinique : supervision entre pairs, qualité et éthique."
+        },
+        {
+          "kicker": "Avec U.Psy",
+          "title": "Une exigence que les patients peuvent voir.",
+          "body": "Le badge LSSPM sur votre profil U.Psy : chaque patient sait que son praticien est évalué, supervisé et engagé."
+        },
+        {
+          "kicker": "Adhésion volontaire",
+          "title": "Prêt(e) à rejoindre la Ligue ?",
+          "body": "L'adhésion est un choix. Elle n'est pas obligatoire pour exercer, ni pour être référencé(e) sur U.Psy."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "LSSPM × U.Psy",
+          "title": "التزامكم المهني يستحق أن يُرى.",
+          "body": "رابطة أخصائيي الصحة النفسية والعقلية وU.Psy في شراكة واحدة."
+        },
+        {
+          "kicker": "الرابطة",
+          "title": "انخراط له قيمة، لأنه انخراط متطلب.",
+          "body": "تختار الرابطة أعضاءها بعناية، ثم ترافقهم."
+        },
+        {
+          "kicker": "الملف",
+          "title": "ملف موثق، ولجنة، وميثاق.",
+          "body": "شهادات ورخصة مزاولة يتم التحقق منها، وتقييم عند الانتقاء، ومقابلة مع اللجنة، وميثاق أخلاقي موقع."
+        },
+        {
+          "kicker": "الممارسة",
+          "title": "إشراف، وتداول بين الأقران، وتكوين مستمر.",
+          "body": "قطب مخصص للممارسة السريرية: إشراف بين الأقران، جودة وأخلاقيات."
+        },
+        {
+          "kicker": "مع U.Psy",
+          "title": "معايير يستطيع المرضى رؤيتها.",
+          "body": "شارة LSSPM على ملفكم في U.Psy: يعرف كل مريض أن معالجه مقيم ومؤطر وملتزم."
+        },
+        {
+          "kicker": "انخراط اختياري",
+          "title": "هل أنتم مستعدون للانضمام إلى الرابطة؟",
+          "body": "الانخراط اختيار. وهو ليس شرطا لمزاولة المهنة، ولا للظهور على U.Psy."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "LSSPM × U.Psy",
+          "title": "Your standards deserve to be seen.",
+          "body": "The League of Mental Health Specialists and U.Psy are joining forces."
+        },
+        {
+          "kicker": "The League",
+          "title": "A membership that means something, because it is demanding.",
+          "body": "The League chooses its members with care, then supports them."
+        },
+        {
+          "kicker": "The file",
+          "title": "A verified file, a committee, a charter.",
+          "body": "Verified degrees and licence to practise, a recruitment assessment, a committee interview, a signed ethics charter."
+        },
+        {
+          "kicker": "The practice",
+          "title": "Supervision, peer review, continuing education.",
+          "body": "A unit dedicated to clinical practice: peer supervision, quality and ethics."
+        },
+        {
+          "kicker": "With U.Psy",
+          "title": "Standards patients can see.",
+          "body": "The LSSPM badge on your U.Psy profile: every patient knows their practitioner is assessed, supervised and committed."
+        },
+        {
+          "kicker": "Voluntary membership",
+          "title": "Ready to join the League?",
+          "body": "Membership is a choice. It is not required to practise, nor to be listed on U.Psy."
+        }
+      ]
+    }
+  },
+  "B-avantages": {
+    "template": "ivory",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "L'adhésion",
+          "title": "Ce que l'adhésion vous apporte.",
+          "body": "Les avantages des membres de la LSSPM, sur U.Psy et au sein de la Ligue."
+        },
+        {
+          "kicker": "Visibilité",
+          "title": "Le badge LSSPM sur votre profil U.Psy.",
+          "body": "Vu par les patients, avec une meilleure place dans leurs résultats de recherche."
+        },
+        {
+          "kicker": "Commission",
+          "title": "3 mois sans commission U.Psy.",
+          "body": "Dès votre première adhésion. Puis 15 % de moins sur la commission de votre formule."
+        },
+        {
+          "kicker": "Formation",
+          "title": "Tarifs membres sur les formations et les publications.",
+          "body": "Ateliers, formation continue, journées scientifiques et livrets de la Ligue."
+        },
+        {
+          "kicker": "Pratique",
+          "title": "Supervision et intervision entre pairs.",
+          "body": "Un pôle dédié à la qualité et à l'éthique de la pratique clinique."
+        },
+        {
+          "kicker": "La carte",
+          "title": "Une carte de membre vérifiable en un scan.",
+          "body": "Photo, numéro de membre et QR code. Attestation d'adhésion et reçu pour chaque paiement."
+        },
+        {
+          "kicker": "Adhésion volontaire",
+          "title": "De 300 à 900 MAD par an, selon la catégorie.",
+          "body": "L'adhésion est un choix. Elle n'est pas obligatoire pour exercer, ni pour être référencé(e) sur U.Psy."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "الانخراط",
+          "title": "ما الذي يمنحكم إياه الانخراط.",
+          "body": "امتيازات أعضاء LSSPM، على U.Psy وداخل الرابطة."
+        },
+        {
+          "kicker": "الحضور",
+          "title": "شارة LSSPM على ملفكم في U.Psy.",
+          "body": "يراها المرضى، مع مكانة أعلى في نتائج بحثهم."
+        },
+        {
+          "kicker": "العمولة",
+          "title": "3 أشهر بدون عمولة U.Psy.",
+          "body": "ابتداء من انخراطكم الأول. ثم عمولة أقل بـ15% على عمولة باقتكم."
+        },
+        {
+          "kicker": "التكوين",
+          "title": "أسعار الأعضاء على التكوينات والمنشورات.",
+          "body": "ورشات، تكوين مستمر، أيام علمية وكتيبات الرابطة."
+        },
+        {
+          "kicker": "الممارسة",
+          "title": "إشراف وتداول بين الأقران.",
+          "body": "قطب مخصص لجودة الممارسة السريرية وأخلاقياتها."
+        },
+        {
+          "kicker": "البطاقة",
+          "title": "بطاقة عضوية يمكن التحقق منها بمسح واحد.",
+          "body": "صورة ورقم عضوية ورمز QR. شهادة انخراط ووصل عن كل أداء."
+        },
+        {
+          "kicker": "انخراط اختياري",
+          "title": "من 300 إلى 900 درهم سنويا، حسب الفئة.",
+          "body": "الانخراط اختيار. وهو ليس شرطا لمزاولة المهنة، ولا للظهور على U.Psy."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Membership",
+          "title": "What membership gives you.",
+          "body": "The benefits of LSSPM members, on U.Psy and within the League."
+        },
+        {
+          "kicker": "Visibility",
+          "title": "The LSSPM badge on your U.Psy profile.",
+          "body": "Seen by patients, with a higher place in their search results."
+        },
+        {
+          "kicker": "Commission",
+          "title": "3 months without U.Psy commission.",
+          "body": "From your first membership. Then 15% less on your plan's commission."
+        },
+        {
+          "kicker": "Training",
+          "title": "Member prices on trainings and publications.",
+          "body": "Workshops, continuing education, scientific days and League booklets."
+        },
+        {
+          "kicker": "Practice",
+          "title": "Peer supervision and peer review.",
+          "body": "A unit dedicated to the quality and ethics of clinical practice."
+        },
+        {
+          "kicker": "The card",
+          "title": "A member card anyone can check with one scan.",
+          "body": "Photo, member number and QR code. A membership certificate and a receipt for every payment."
+        },
+        {
+          "kicker": "Voluntary membership",
+          "title": "From 300 to 900 MAD a year, depending on category.",
+          "body": "Membership is a choice. It is not required to practise, nor to be listed on U.Psy."
+        }
+      ]
+    }
+  },
+  "C-le-calcul": {
+    "template": "gold",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Le calcul",
+          "title": "17 % au lieu\nde 20 %.",
+          "body": "Ce que l'adhésion à la Ligue change sur votre commission U.Psy."
+        },
+        {
+          "kicker": "D'abord",
+          "title": "3 mois sans commission.",
+          "body": "Dès votre première adhésion à la LSSPM, aucune commission U.Psy sur vos consultations pendant 3 mois."
+        },
+        {
+          "kicker": "Ensuite",
+          "title": "15 % de moins, sur votre formule.",
+          "body": "La réduction s'applique au taux de commission de votre formule U.Psy."
+        },
+        {
+          "kicker": "Les taux membres",
+          "title": "Free : 20 % → 17 %\nPro : 12 % → 10,2 %\nElite : 8 % → 6,8 %",
+          "body": "Formules U.Psy : Free, Pro à 199 MAD/mois, Elite à 499 MAD/mois."
+        },
+        {
+          "kicker": "En plus",
+          "title": "Une meilleure place dans la recherche des patients.",
+          "body": "Avec le badge LSSPM affiché sur votre profil."
+        },
+        {
+          "kicker": "Adhésion volontaire",
+          "title": "Faites le calcul pour votre pratique.",
+          "body": "Cotisation annuelle de 300 à 900 MAD selon la catégorie. L'adhésion n'est pas obligatoire pour exercer, ni pour être référencé(e) sur U.Psy."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "الحساب",
+          "title": "17% بدل 20%.",
+          "body": "ما الذي يغيره الانخراط في الرابطة في عمولتكم على U.Psy."
+        },
+        {
+          "kicker": "أولا",
+          "title": "3 أشهر بدون عمولة.",
+          "body": "ابتداء من انخراطكم الأول في LSSPM، لا عمولة من U.Psy على حصصكم طيلة 3 أشهر."
+        },
+        {
+          "kicker": "ثم",
+          "title": "عمولة أقل بـ15% على باقتكم.",
+          "body": "يطبق التخفيض على نسبة عمولة باقتكم في U.Psy."
+        },
+        {
+          "kicker": "نسب الأعضاء",
+          "title": "Free:‎ من 20% إلى 17%\nPro:‎ من 12% إلى 10.2%\nElite:‎ من 8% إلى 6.8%",
+          "body": "باقات U.Psy:‎ Free، وPro بـ199 درهما شهريا، وElite بـ499 درهما شهريا."
+        },
+        {
+          "kicker": "إضافة إلى ذلك",
+          "title": "مكانة أعلى في نتائج بحث المرضى.",
+          "body": "مع شارة LSSPM الظاهرة على ملفكم."
+        },
+        {
+          "kicker": "انخراط اختياري",
+          "title": "احسبوا ما يعنيه ذلك لممارستكم.",
+          "body": "واجب سنوي من 300 إلى 900 درهم حسب الفئة. الانخراط ليس شرطا لمزاولة المهنة، ولا للظهور على U.Psy."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "The maths",
+          "title": "17% instead of 20%.",
+          "body": "What League membership changes on your U.Psy commission."
+        },
+        {
+          "kicker": "First",
+          "title": "3 months without commission.",
+          "body": "From your first LSSPM membership, no U.Psy commission on your sessions for 3 months."
+        },
+        {
+          "kicker": "Then",
+          "title": "15% less, on your plan.",
+          "body": "The reduction applies to your U.Psy plan's commission rate."
+        },
+        {
+          "kicker": "Member rates",
+          "title": "Free: 20% → 17%\nPro: 12% → 10.2%\nElite: 8% → 6.8%",
+          "body": "U.Psy plans: Free, Pro at 199 MAD/month, Elite at 499 MAD/month."
+        },
+        {
+          "kicker": "On top",
+          "title": "A higher place in patients' search results.",
+          "body": "With the LSSPM badge shown on your profile."
+        },
+        {
+          "kicker": "Voluntary membership",
+          "title": "Do the maths for your practice.",
+          "body": "Annual dues from 300 to 900 MAD depending on category. Membership is not required to practise, nor to be listed on U.Psy."
+        }
+      ]
+    }
+  }
+}
