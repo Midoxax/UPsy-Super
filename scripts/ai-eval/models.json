@@ -1,0 +1,19 @@
+{
+  "models": [
+    { "name": "Claude (production)", "provider": "claude" },
+    {
+      "name": "gpt-oss-120b (Groq)",
+      "provider": "open",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "model": "openai/gpt-oss-120b",
+      "keyEnv": "GROQ_API_KEY"
+    },
+    {
+      "name": "Qwen3-32B (Groq)",
+      "provider": "open",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "model": "qwen/qwen3-32b",
+      "keyEnv": "GROQ_API_KEY"
+    }
+  ]
+}

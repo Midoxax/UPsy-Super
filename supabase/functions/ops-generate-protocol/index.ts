@@ -115,6 +115,7 @@ Deno.serve(async (req) => {
     try {
       protocol = await aiJson<Protocol>({
         tier: "deep",
+        task: "ops-generate-protocol",
         system: systemPrompt,
         messages: [{ role: "user", content: userPrompt }],
         schema: PROTOCOL_SCHEMA,
