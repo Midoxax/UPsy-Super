@@ -120,6 +120,10 @@ function drawSlide(
   const x = rtl ? w - pad : pad;
   const maxW = w - pad * 2;
   const last = fr.index === fr.total - 1;
+  // Stories and reels: keep clear of Instagram's top bar and bottom reply bar.
+  const tall = h > w * 1.5;
+  const top = pad + (tall ? 200 : 0);
+  const bottom = pad + (tall ? 260 : 0);
 
   ctx.save();
   ctx.direction = rtl ? "rtl" : "ltr";
@@ -148,22 +152,24 @@ function drawSlide(
     (showUpsy && showLeague ? 24 : 0) +
     48;
   const chipX = rtl ? w - pad - chipW : pad;
-  roundRect(ctx, chipX, pad - 24, chipW, chipH, 28);
+  roundRect(ctx, chipX, top - 24, chipW, chipH, 28);
   ctx.fill();
   let lx = chipX + 24;
   if (showUpsy && logos.upsy) {
-    ctx.drawImage(logos.upsy, lx, pad - 24 + 10, 204, 100);
+    ctx.drawImage(logos.upsy, lx, top - 24 + 10, 204, 100);
     lx += 220 + 24;
   }
   if (showLeague && logos.lsspm)
-    ctx.drawImage(logos.lsspm, lx, pad - 24 + 10, 100, 100);
+    ctx.drawImage(logos.lsspm, lx, top - 24 + 10, 100, 100);
 
-  // Page counter.
-  ctx.fillStyle = p.soft;
-  ctx.font = `600 32px ${f.body}`;
-  ctx.textAlign = rtl ? "left" : "right";
-  ctx.fillText(`${fr.index + 1}/${fr.total}`, rtl ? pad : w - pad, pad + 50);
-  ctx.textAlign = rtl ? "right" : "left";
+  // Page counter (not on a single still, such as a story).
+  if (fr.total > 1) {
+    ctx.fillStyle = p.soft;
+    ctx.font = `600 32px ${f.body}`;
+    ctx.textAlign = rtl ? "left" : "right";
+    ctx.fillText(`${fr.index + 1}/${fr.total}`, rtl ? pad : w - pad, top + 50);
+    ctx.textAlign = rtl ? "right" : "left";
+  }
 
   const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
   let y = h * 0.34;
@@ -222,7 +228,7 @@ function drawSlide(
     block(2, () => {
       ctx.font = `700 44px ${f.body}`;
       const tw = ctx.measureText(spec.cta).width + 96;
-      const by = h - pad - 110;
+      const by = h - bottom - 110;
       const bx = rtl ? w - pad - tw : pad;
       ctx.fillStyle = p.accent;
       roundRect(ctx, bx, by, tw, 110, 55);
@@ -235,7 +241,7 @@ function drawSlide(
     ctx.fillStyle = p.accent;
     ctx.font = `700 64px ${f.body}`;
     ctx.textAlign = rtl ? "left" : "right";
-    ctx.fillText(rtl ? "←" : "→", rtl ? pad : w - pad, h - pad);
+    ctx.fillText(rtl ? "←" : "→", rtl ? pad : w - pad, h - bottom);
   }
   ctx.restore();
 }
@@ -257,31 +263,38 @@ function roundRect(
   ctx.closePath();
 }
 
-/** Draw one carousel slide on `canvas` (sized for you). */
+/**
+ * Draw one slide on `canvas` (sized for you): a carousel slide by default,
+ * or a still story with `size` set to REEL.
+ */
 export async function renderSlide(
   canvas: HTMLCanvasElement,
   spec: StudioSpec,
   index: number,
+  size: { w: number; h: number } = CAROUSEL,
 ) {
   const logos = await prepare(spec.lang);
-  canvas.width = CAROUSEL.w;
-  canvas.height = CAROUSEL.h;
+  canvas.width = size.w;
+  canvas.height = size.h;
   const ctx = canvas.getContext("2d")!;
   drawSlide(ctx, spec, spec.slides[index], logos, {
-    w: CAROUSEL.w,
-    h: CAROUSEL.h,
+    w: size.w,
+    h: size.h,
     index,
     total: spec.slides.length,
     reveal: [1, 1, 1],
   });
 }
 
-/** Every slide as a PNG blob, in order. */
-export async function exportCarousel(spec: StudioSpec): Promise<Blob[]> {
+/** Every slide as a PNG blob, in order (story size with `size` = REEL). */
+export async function exportCarousel(
+  spec: StudioSpec,
+  size: { w: number; h: number } = CAROUSEL,
+): Promise<Blob[]> {
   const canvas = document.createElement("canvas");
   const out: Blob[] = [];
   for (let i = 0; i < spec.slides.length; i++) {
-    await renderSlide(canvas, spec, i);
+    await renderSlide(canvas, spec, i, size);
     out.push(
       await new Promise<Blob>((r, j) =>
         canvas.toBlob((b) => (b ? r(b) : j(new Error("png"))), "image/png"),

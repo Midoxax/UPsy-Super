@@ -1,0 +1,360 @@
+{
+  "_note": "Reel specs for the Campaign studio (1080×1920, 3.2 s per scene). Rendered by campaign/creatives/tools/render-reels.mjs.",
+  "R1-adhesion-20s": {
+    "template": "maroon",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "LSSPM × U.Psy",
+          "title": "L'adhésion à la Ligue, en 20 secondes.",
+          "body": ""
+        },
+        {
+          "kicker": "Visibilité",
+          "title": "Le badge LSSPM sur votre profil U.Psy.",
+          "body": "Et une meilleure place dans la recherche des patients."
+        },
+        {
+          "kicker": "Commission",
+          "title": "3 mois sans commission U.Psy.",
+          "body": "Dès votre première adhésion."
+        },
+        {
+          "kicker": "Ensuite",
+          "title": "15 % de moins sur votre commission.",
+          "body": "Free 20 % → 17 %\nPro 12 % → 10,2 %\nElite 8 % → 6,8 %"
+        },
+        {
+          "kicker": "Formation",
+          "title": "Tarifs membres sur les formations et les publications.",
+          "body": "Et la supervision entre pairs."
+        },
+        {
+          "kicker": "Adhésion volontaire",
+          "title": "De 300 à 900 MAD par an, selon la catégorie.",
+          "body": "Non obligatoire pour exercer, ni pour être sur U.Psy."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "LSSPM × U.Psy",
+          "title": "الانخراط في الرابطة، في 20 ثانية.",
+          "body": ""
+        },
+        {
+          "kicker": "الحضور",
+          "title": "شارة LSSPM على ملفكم في U.Psy.",
+          "body": "ومكانة أعلى في نتائج بحث المرضى."
+        },
+        {
+          "kicker": "العمولة",
+          "title": "3 أشهر بدون عمولة U.Psy.",
+          "body": "ابتداء من انخراطكم الأول."
+        },
+        {
+          "kicker": "ثم",
+          "title": "عمولة أقل بـ15%.",
+          "body": "باقة Free: من 20% إلى 17%\nباقة Pro: من 12% إلى 10.2%\nباقة Elite: من 8% إلى 6.8%"
+        },
+        {
+          "kicker": "التكوين",
+          "title": "أسعار الأعضاء على التكوينات والمنشورات.",
+          "body": "والإشراف بين الأقران."
+        },
+        {
+          "kicker": "انخراط اختياري",
+          "title": "من 300 إلى 900 درهم سنويا، حسب الفئة.",
+          "body": "ليس شرطا لمزاولة المهنة ولا للظهور على U.Psy."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "LSSPM × U.Psy",
+          "title": "League membership, in 20 seconds.",
+          "body": ""
+        },
+        {
+          "kicker": "Visibility",
+          "title": "The LSSPM badge on your U.Psy profile.",
+          "body": "And a higher place in patients' search results."
+        },
+        {
+          "kicker": "Commission",
+          "title": "3 months without U.Psy commission.",
+          "body": "From your first membership."
+        },
+        {
+          "kicker": "Then",
+          "title": "15% less on your commission.",
+          "body": "Free 20% → 17%\nPro 12% → 10.2%\nElite 8% → 6.8%"
+        },
+        {
+          "kicker": "Training",
+          "title": "Member prices on trainings and publications.",
+          "body": "And peer supervision."
+        },
+        {
+          "kicker": "Voluntary membership",
+          "title": "From 300 to 900 MAD a year, depending on category.",
+          "body": "Not required to practise, nor to be on U.Psy."
+        }
+      ]
+    }
+  },
+  "R2-le-calcul": {
+    "template": "gold",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Le calcul",
+          "title": "17 % au lieu\nde 20 %.",
+          "body": "Ce que l'adhésion change sur votre commission U.Psy."
+        },
+        {
+          "kicker": "D'abord",
+          "title": "3 mois sans commission.",
+          "body": "Dès votre première adhésion à la LSSPM."
+        },
+        {
+          "kicker": "Ensuite",
+          "title": "15 % de moins, sur votre formule.",
+          "body": ""
+        },
+        {
+          "kicker": "Les taux membres",
+          "title": "Free : 20 % → 17 %\nPro : 12 % → 10,2 %\nElite : 8 % → 6,8 %",
+          "body": ""
+        },
+        {
+          "kicker": "En plus",
+          "title": "Une meilleure place dans la recherche des patients.",
+          "body": "Avec le badge LSSPM."
+        },
+        {
+          "kicker": "Adhésion volontaire",
+          "title": "Faites le calcul pour votre pratique.",
+          "body": "Cotisation de 300 à 900 MAD par an selon la catégorie."
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "الحساب",
+          "title": "17% بدل 20%.",
+          "body": "ما يغيره الانخراط في عمولتكم على U.Psy."
+        },
+        {
+          "kicker": "أولا",
+          "title": "3 أشهر بدون عمولة.",
+          "body": "ابتداء من انخراطكم الأول في LSSPM."
+        },
+        {
+          "kicker": "ثم",
+          "title": "عمولة أقل بـ15% على باقتكم.",
+          "body": ""
+        },
+        {
+          "kicker": "نسب الأعضاء",
+          "title": "Free:‎ من 20% إلى 17%\nPro:‎ من 12% إلى 10.2%\nElite:‎ من 8% إلى 6.8%",
+          "body": ""
+        },
+        {
+          "kicker": "إضافة إلى ذلك",
+          "title": "مكانة أعلى في نتائج بحث المرضى.",
+          "body": "مع شارة LSSPM."
+        },
+        {
+          "kicker": "انخراط اختياري",
+          "title": "احسبوا ما يعنيه ذلك لممارستكم.",
+          "body": "واجب سنوي من 300 إلى 900 درهم حسب الفئة."
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "The maths",
+          "title": "17% instead of 20%.",
+          "body": "What membership changes on your U.Psy commission."
+        },
+        {
+          "kicker": "First",
+          "title": "3 months without commission.",
+          "body": "From your first LSSPM membership."
+        },
+        {
+          "kicker": "Then",
+          "title": "15% less, on your plan.",
+          "body": ""
+        },
+        {
+          "kicker": "Member rates",
+          "title": "Free: 20% → 17%\nPro: 12% → 10.2%\nElite: 8% → 6.8%",
+          "body": ""
+        },
+        {
+          "kicker": "On top",
+          "title": "A higher place in patients' search results.",
+          "body": "With the LSSPM badge."
+        },
+        {
+          "kicker": "Voluntary membership",
+          "title": "Do the maths for your practice.",
+          "body": "Dues from 300 to 900 MAD a year depending on category."
+        }
+      ]
+    }
+  },
+  "R3-parcours": {
+    "template": "ivory",
+    "brand": "both",
+    "fr": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "Le parcours",
+          "title": "Votre dossier, étape par étape.",
+          "body": "Un seul dossier pour deux validations."
+        },
+        {
+          "kicker": "Étape 1",
+          "title": "Déposez votre dossier.",
+          "body": "Sur U.Psy, environ 12 minutes."
+        },
+        {
+          "kicker": "Étape 2",
+          "title": "Passez le bilan.",
+          "body": "Environ 25 minutes."
+        },
+        {
+          "kicker": "Étape 3",
+          "title": "Rencontrez la Ligue.",
+          "body": "Entretien avec le comité."
+        },
+        {
+          "kicker": "Étape 4",
+          "title": "Réglez votre cotisation.",
+          "body": "Reçu numéroté."
+        },
+        {
+          "kicker": "Étape 5",
+          "title": "Recevez votre carte.",
+          "body": "Numérique, avec QR code."
+        },
+        {
+          "kicker": "Étape 6",
+          "title": "Engagez-vous.",
+          "body": "Choisissez votre pôle et contribuez."
+        },
+        {
+          "kicker": "Adhésion volontaire",
+          "title": "Tout commence par votre dossier.",
+          "body": ""
+        }
+      ]
+    },
+    "ar": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "المسار",
+          "title": "ملفكم، خطوة بخطوة.",
+          "body": "ملف واحد لمصادقتين."
+        },
+        {
+          "kicker": "الخطوة 1",
+          "title": "قدموا ملفكم.",
+          "body": "على U.Psy، حوالي 12 دقيقة."
+        },
+        {
+          "kicker": "الخطوة 2",
+          "title": "اجتازوا التقييم.",
+          "body": "حوالي 25 دقيقة."
+        },
+        {
+          "kicker": "الخطوة 3",
+          "title": "التقوا بالرابطة.",
+          "body": "مقابلة مع اللجنة."
+        },
+        {
+          "kicker": "الخطوة 4",
+          "title": "أدوا واجب الانخراط.",
+          "body": "وصل مرقم."
+        },
+        {
+          "kicker": "الخطوة 5",
+          "title": "توصلوا ببطاقتكم.",
+          "body": "رقمية، برمز QR."
+        },
+        {
+          "kicker": "الخطوة 6",
+          "title": "انخرطوا في العمل.",
+          "body": "اختاروا قطبكم وساهموا."
+        },
+        {
+          "kicker": "انخراط اختياري",
+          "title": "كل شيء يبدأ بملفكم.",
+          "body": ""
+        }
+      ]
+    },
+    "en": {
+      "cta": "upsy.ma/campaigns/lsspm",
+      "slides": [
+        {
+          "kicker": "The journey",
+          "title": "Your file, step by step.",
+          "body": "One file for two validations."
+        },
+        {
+          "kicker": "Step 1",
+          "title": "Submit your file.",
+          "body": "On U.Psy, about 12 minutes."
+        },
+        {
+          "kicker": "Step 2",
+          "title": "Take the assessment.",
+          "body": "About 25 minutes."
+        },
+        {
+          "kicker": "Step 3",
+          "title": "Meet the League.",
+          "body": "An interview with the committee."
+        },
+        {
+          "kicker": "Step 4",
+          "title": "Pay your dues.",
+          "body": "Numbered receipt."
+        },
+        {
+          "kicker": "Step 5",
+          "title": "Receive your card.",
+          "body": "Digital, with a QR code."
+        },
+        {
+          "kicker": "Step 6",
+          "title": "Get involved.",
+          "body": "Choose your division and contribute."
+        },
+        {
+          "kicker": "Voluntary membership",
+          "title": "It all starts with your file.",
+          "body": ""
+        }
+      ]
+    }
+  }
+}
