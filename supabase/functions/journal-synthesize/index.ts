@@ -90,6 +90,7 @@ serve(async (req) => {
     try {
       parsed = await aiJson<{ summary: string; themes: string[] }>({
         tier: "deep",
+        task: "journal-synthesize",
         system: SYSTEM,
         messages: [{ role: "user", content: userMsg }],
         schema: REFLECTION_SCHEMA,

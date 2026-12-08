@@ -47,6 +47,7 @@ Deno.serve(async (req) => {
     try {
       reply = await aiText({
         tier: "deep",
+        task: "ops-director",
         system: systemPrompt,
         messages: (messages as ChatMessage[]).slice(-30),
       });

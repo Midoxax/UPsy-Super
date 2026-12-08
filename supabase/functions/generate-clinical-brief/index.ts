@@ -107,6 +107,7 @@ serve(async (req) => {
     try {
       briefMarkdown = await aiText({
         tier: "deep",
+        task: "generate-clinical-brief",
         system: SYSTEM_PROMPT,
         messages: [{ role: "user", content: JSON.stringify(briefInput) }],
         effort: "medium",
@@ -131,7 +132,7 @@ serve(async (req) => {
         red_flags: redFlags,
         key_history_points: [],
         treatment_suggestions: [],
-        ai_model: aiModel("deep"),
+        ai_model: aiModel("deep", "generate-clinical-brief"),
         generation_tokens_used: tokensUsed,
       },
       { onConflict: "intake_form_id" },

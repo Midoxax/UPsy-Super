@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import MembershipDesk from "@/components/league/MembershipDesk";
 import ParticipationDesk from "@/components/league/ParticipationDesk";
+import DeclarationsDesk from "@/components/league/DeclarationsDesk";
 import TrainingDesk from "@/components/league/TrainingDesk";
 import { useTrainingCopy } from "@/lib/league/trainingCopy";
 import AssessmentsDesk from "@/components/recruitment/AssessmentsDesk";
@@ -240,6 +241,7 @@ export default function LeaguePortal() {
     | "passports"
     | "interviews"
     | "participation"
+    | "declarations"
     | "assessments"
     | "training"
   >("files");
@@ -339,7 +341,7 @@ export default function LeaguePortal() {
         </p>
       </header>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button
           size="sm"
           variant={view === "files" ? "default" : "outline"}
@@ -377,6 +379,13 @@ export default function LeaguePortal() {
         </Button>
         <Button
           size="sm"
+          variant={view === "declarations" ? "default" : "outline"}
+          onClick={() => setView("declarations")}
+        >
+          {et.commitmentsToCheck}
+        </Button>
+        <Button
+          size="sm"
           variant={view === "assessments" ? "default" : "outline"}
           onClick={() => setView("assessments")}
         >
@@ -403,6 +412,8 @@ export default function LeaguePortal() {
         </div>
       ) : view === "assessments" ? (
         <AssessmentsDesk />
+      ) : view === "declarations" ? (
+        <DeclarationsDesk />
       ) : view === "participation" ? (
         <ParticipationDesk />
       ) : view === "members" ? (
