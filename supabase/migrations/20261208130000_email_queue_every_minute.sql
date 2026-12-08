@@ -5,7 +5,11 @@
 -- Emails, including sign-up confirmations, may now wait up to a minute.
 DO $$
 BEGIN
-  IF to_regclass('cron.job') IS NULL THEN RETURN; END IF;
+  -- Test databases carry a pg_cron stub without alter_job.
+  IF to_regclass('cron.job') IS NULL OR NOT EXISTS (
+    SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'cron' AND p.proname = 'alter_job'
+  ) THEN RETURN; END IF;
   PERFORM cron.alter_job(jobid, schedule => '* * * * *')
   FROM cron.job WHERE jobname = 'process-email-queue';
 END $$;
