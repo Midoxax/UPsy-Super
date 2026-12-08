@@ -128,6 +128,7 @@ serve(async (req) => {
     try {
       summary = await aiJson<Record<string, unknown>>({
         tier: "deep",
+        task: "session-summary",
         system: SYSTEM_PROMPT,
         messages: [{ role: "user", content: notes.slice(0, 8000) }],
         schema: SUMMARY_SCHEMA,

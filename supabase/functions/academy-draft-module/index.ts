@@ -106,6 +106,7 @@ Deno.serve(async (req) => {
 
     const draft = await aiJson<ModuleDraft>({
       tier: "deep",
+      task: "academy-draft-module",
       system: SYSTEM,
       schema: DRAFT_SCHEMA,
       maxTokens: 12000,
