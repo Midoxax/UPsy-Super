@@ -37,7 +37,7 @@ export const HONOUR: Record<"fr" | "en" | "ar", Commitment> = {
       "Signature légalisée (cachet de l'autorité compétente)",
     ],
     notice:
-      "Projet de texte proposé par U.Psy à partir du règlement intérieur ; il entre en application après adoption par le bureau exécutif.",
+      "Texte validé, établi à partir du règlement intérieur ; en vigueur depuis décembre 2026.",
   },
   en: {
     title: "Member's sworn declaration",
@@ -67,7 +67,7 @@ export const HONOUR: Record<"fr" | "en" | "ar", Commitment> = {
       "Legalised signature (stamp of the competent authority)",
     ],
     notice:
-      "Draft text proposed by U.Psy from the internal rules; it applies once adopted by the executive bureau.",
+      "Validated text, based on the internal rules; in force since December 2026.",
   },
   ar: {
     title: "تصريح بالشرف للعضو(ة)",
@@ -97,7 +97,7 @@ export const HONOUR: Record<"fr" | "en" | "ar", Commitment> = {
       "توقيع مصادق عليه (ختم السلطة المختصة)",
     ],
     notice:
-      "مشروع نص تقترحه U.Psy انطلاقاً من النظام الداخلي، ويدخل حيّز التطبيق بعد مصادقة المكتب التنفيذي. ترجمة عربية للنص الفرنسي، تحتاج إلى مراجعة.",
+      "نص مُصادَق عليه، مُعدّ انطلاقاً من النظام الداخلي، وساري المفعول منذ دجنبر 2026. ترجمة عربية للنص الفرنسي، تحتاج إلى مراجعة.",
   },
 };
 
@@ -137,7 +137,7 @@ export const CONFIDENTIALITY: Record<"fr" | "en", Commitment> = {
       "Signature du membre concerné — nom complet",
     ],
     notice:
-      "Traduction de l'engagement officiel de la Ligue (original en arabe), à signer par les membres du bureau exécutif.",
+      "Traduction validée de l'engagement officiel de la Ligue (original en arabe), à signer par les membres du bureau exécutif.",
   },
   en: {
     title: "Honour and confidentiality commitment",
@@ -172,11 +172,11 @@ export const CONFIDENTIALITY: Record<"fr" | "en", Commitment> = {
       "Signature of the member concerned — full name",
     ],
     notice:
-      "Translation of the League's official commitment (Arabic original), to be signed by executive bureau members.",
+      "Validated translation of the League's official commitment (Arabic original), to be signed by executive bureau members.",
   },
 };
 
-/** Ethics charter of the profession (draft for adoption by the bureau). */
+/** Ethics charter of the profession (validated, in force December 2026). */
 export const ETHICS: Record<"fr" | "en" | "ar", Commitment> = {
   fr: {
     title: "Charte éthique et déontologique du psychologue",
@@ -203,7 +203,7 @@ export const ETHICS: Record<"fr" | "en" | "ar", Commitment> = {
       "Signature précédée de la mention « Lu et approuvé »",
     ],
     notice:
-      "Projet de charte proposé par U.Psy, fondé sur les principes reconnus de la profession (notamment le méta-code de l'EFPA) et le droit marocain ; il entre en application après adoption par le bureau exécutif de la Ligue.",
+      "Charte validée, fondée sur les principes reconnus de la profession (notamment le méta-code de l'EFPA) et le droit marocain ; en vigueur depuis décembre 2026.",
   },
   en: {
     title: "Ethics charter of the psychologist",
@@ -230,7 +230,7 @@ export const ETHICS: Record<"fr" | "en" | "ar", Commitment> = {
       "Signature preceded by “Read and approved”",
     ],
     notice:
-      "Draft charter proposed by U.Psy, based on the profession's recognised principles (notably the EFPA meta-code) and Moroccan law; it applies once adopted by the League's executive bureau.",
+      "Validated charter, based on the profession's recognised principles (notably the EFPA meta-code) and Moroccan law; in force since December 2026.",
   },
   ar: {
     title: "ميثاق الأخلاقيات والآداب المهنية للأخصائي النفسي",
@@ -257,6 +257,6 @@ export const ETHICS: Record<"fr" | "en" | "ar", Commitment> = {
       "التوقيع مسبوقاً بعبارة «قرأت ووافقت»",
     ],
     notice:
-      "مشروع ميثاق تقترحه U.Psy، مبني على المبادئ المعترف بها في المهنة (لا سيما الميثاق المرجعي للفدرالية الأوروبية لجمعيات علماء النفس EFPA) وعلى القانون المغربي، ويدخل حيّز التطبيق بعد مصادقة المكتب التنفيذي للرابطة. ترجمة عربية للنص الفرنسي، تحتاج إلى مراجعة.",
+      "ميثاق مُصادَق عليه، مبني على المبادئ المعترف بها في المهنة (لا سيما الميثاق المرجعي للفدرالية الأوروبية لجمعيات علماء النفس EFPA) وعلى القانون المغربي، وساري المفعول منذ دجنبر 2026. ترجمة عربية للنص الفرنسي، تحتاج إلى مراجعة.",
   },
 };
