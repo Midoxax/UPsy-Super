@@ -1034,7 +1034,7 @@ function Attendance({
   const held = useMemo(
     () =>
       sessions.filter(
-        (s) => Date.parse(s.starts_at) - 30 * 60_000 <= Date.now(),
+        (s) => Date.now() + 30 * 60_000 >= Date.parse(s.starts_at),
       ),
     [sessions],
   );
