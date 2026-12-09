@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ExternalLink, Trophy } from "lucide-react";
+import { Download, ExternalLink, Trophy } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLeagueMembership } from "@/hooks/useLeagueMembership";
 import { useEngagementCopy } from "@/lib/league/engagementCopy";
 import { addLocalePrefix } from "@/lib/i18n/utils";
+import { legalFormHref } from "@/lib/league/contact";
 import { COMMITMENT_VERSION } from "@/content/lsspm/commitments";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -244,6 +245,16 @@ function CommitmentRow({
               </Badge>
               {row.review_note && (
                 <p className="text-destructive">{row.review_note}</p>
+              )}
+              {(row.status === "accepted" || row.status === "rejected") && (
+                <a
+                  href={legalFormHref(doc, locale) ?? undefined}
+                  download
+                  className="flex items-center gap-1 text-primary underline-offset-2 hover:underline"
+                >
+                  <Download className="h-3 w-3" aria-hidden />
+                  {t.printForm}
+                </a>
               )}
               {(row.status === "accepted" || row.status === "rejected") && (
                 <label className="block text-muted-foreground">
