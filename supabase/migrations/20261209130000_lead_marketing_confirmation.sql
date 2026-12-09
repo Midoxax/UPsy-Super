@@ -106,7 +106,8 @@ END $$;
 REVOKE ALL ON FUNCTION public.nurture_expire_unconfirmed() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.nurture_expire_unconfirmed() TO service_role;
 
--- Campaign emails to leads: confirmed leads only.
+-- Campaign emails to leads: confirmed leads only. New segment members_active
+-- (League members in good standing), for member announcements.
 CREATE OR REPLACE FUNCTION public.campaign_segment(_segment text)
 RETURNS TABLE(email text, full_name text, lang text, user_id uuid)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
@@ -137,6 +138,11 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
     FROM public.league_memberships m JOIN auth.users u ON u.id = m.user_id
     LEFT JOIN public.profiles p ON p.id = u.id
     WHERE _segment = 'members_pending' AND m.status = 'pending'
+    UNION ALL
+    SELECT u.email, p.full_name, 'fr', u.id
+    FROM public.league_memberships m JOIN auth.users u ON u.id = m.user_id
+    LEFT JOIN public.profiles p ON p.id = u.id
+    WHERE _segment = 'members_active' AND public.is_league_member(u.id)
   ) s
   WHERE s.email LIKE '%@%' AND public.nurture_mailable(lower(s.email))
   ORDER BY lower(s.email);
