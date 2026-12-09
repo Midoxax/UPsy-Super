@@ -438,7 +438,7 @@ export const MORE_PAGES: Record<string, PageCopy> = {
     description: {
       en: "The League of mental health specialists and U.Psy: membership, digital member card, training, supervision, visibility and 3 months without commission.",
       fr: "La Ligue des spécialistes de la santé mentale et U.Psy : adhésion, carte de membre numérique, formations, supervision, visibilité et 3 mois sans commission.",
-      ar: "رابطة أخصائيي الصحة النفسية وU.Psy: انخراط، بطاقة عضوية رقمية، تكوين، إشراف، حضور لدى المرضى، وثلاثة أشهر بدون عمولة.",
+      ar: "رابطة متخصصي الصحة النفسية وU.Psy: انخراط، بطاقة عضوية رقمية، تكوين، إشراف، حضور لدى المرضى، وثلاثة أشهر بدون عمولة.",
     },
   },
   "/install": {
