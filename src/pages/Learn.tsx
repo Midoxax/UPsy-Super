@@ -318,6 +318,32 @@ export default function Learn() {
         </div>
       </section>
 
+      {/* Group trainings the viewer is enrolled in, trains or coordinates. */}
+      {user && (
+        <section className="border-b border-border">
+          <div className="container-custom flex flex-col gap-3 py-6 md:flex-row md:items-center md:justify-between">
+            <p className="flex items-center gap-2 font-medium">
+              <GraduationCap className="h-5 w-5 text-primary" />
+              {locale === "ar"
+                ? "تكويناتي الجماعية: البرنامج، الروابط، الحضور"
+                : locale === "en"
+                  ? "My group trainings: schedule, links, attendance"
+                  : "Mes formations en groupe : planning, liens, présence"}
+            </p>
+            <Link to={addLocalePrefix("/learn/programmes", locale)}>
+              <Button variant="outline">
+                {locale === "ar"
+                  ? "تكويناتي"
+                  : locale === "en"
+                    ? "My trainings"
+                    : "Mes formations"}
+                <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
+              </Button>
+            </Link>
+          </div>
+        </section>
+      )}
+
       {/* The League's training (LSSPM), run by U.Psy. */}
       <section className="border-b border-border">
         <div className="container-custom py-8">

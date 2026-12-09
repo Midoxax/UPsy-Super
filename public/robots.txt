@@ -27,6 +27,8 @@ Disallow: /publish-profile
 Disallow: /*/publish-profile
 Disallow: /crew
 Disallow: /*/crew
+Disallow: /learn/programmes
+Disallow: /*/learn/programmes
 Disallow: /api
 Disallow: /*/api
 
@@ -56,6 +58,8 @@ Disallow: /publish-profile
 Disallow: /*/publish-profile
 Disallow: /crew
 Disallow: /*/crew
+Disallow: /learn/programmes
+Disallow: /*/learn/programmes
 Disallow: /api
 Disallow: /*/api
 
@@ -85,6 +89,8 @@ Disallow: /publish-profile
 Disallow: /*/publish-profile
 Disallow: /crew
 Disallow: /*/crew
+Disallow: /learn/programmes
+Disallow: /*/learn/programmes
 Disallow: /api
 Disallow: /*/api
 
@@ -114,6 +120,8 @@ Disallow: /publish-profile
 Disallow: /*/publish-profile
 Disallow: /crew
 Disallow: /*/crew
+Disallow: /learn/programmes
+Disallow: /*/learn/programmes
 Disallow: /api
 Disallow: /*/api
 
@@ -143,6 +151,8 @@ Disallow: /publish-profile
 Disallow: /*/publish-profile
 Disallow: /crew
 Disallow: /*/crew
+Disallow: /learn/programmes
+Disallow: /*/learn/programmes
 Disallow: /api
 Disallow: /*/api
 
