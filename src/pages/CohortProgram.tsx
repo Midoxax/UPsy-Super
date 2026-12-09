@@ -6,6 +6,7 @@ import {
   ExternalLink,
   FileText,
   Link2,
+  Mail,
   MapPin,
   QrCode,
   Trash2,
@@ -33,6 +34,7 @@ import {
   cohortDb,
   joinUrl,
   rpc,
+  sendAccessLink,
   type AttendanceRow,
   type CohortMode,
   type CohortProgram as Program,
@@ -499,7 +501,7 @@ function AddSession({ program }: { program: Program }) {
 
 /* ------------------------------ QR show ------------------------------ */
 
-function QrShow({
+export function QrShow({
   program,
   session,
 }: {
@@ -896,7 +898,7 @@ function Notes({ program, staff }: { program: Program; staff: boolean }) {
 /* ------------------------------ People ------------------------------ */
 
 function People({ program, manage }: { program: Program; manage: boolean }) {
-  const { t } = useCohortCopy();
+  const { t, locale } = useCohortCopy();
   const qc = useQueryClient();
   const key = ["cohort-roster", program.id];
   const roster = useQuery({
@@ -906,20 +908,21 @@ function People({ program, manage }: { program: Program; manage: boolean }) {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<CohortRole>("participant");
 
-  const add = useMutation({
-    mutationFn: () =>
-      rpc<string>("cohort_add_member", {
-        _program: program.id,
-        _email: email.trim(),
-        _role: role,
-      }),
-    onSuccess: (r) => {
-      toast.success(r === "invited" ? t.invited : t.added);
-      setEmail("");
+  // Adding someone also emails them a one-click sign-in link; the same
+  // call resends it to someone already on the list.
+  const send = useMutation({
+    mutationFn: (v: { email: string; role: CohortRole }) =>
+      sendAccessLink({ programId: program.id, ...v, locale }),
+    onSuccess: (_r, v) => {
+      toast.success(t.linkSent, { description: v.email });
+      if (v.email === email.trim()) setEmail("");
       qc.invalidateQueries({ queryKey: key });
       qc.invalidateQueries({ queryKey: ["cohort-summary", program.id] });
     },
-    onError: (e: Error) => toast.error(t.error, { description: e.message }),
+    onError: (e: Error) => {
+      toast.error(t.error, { description: e.message });
+      qc.invalidateQueries({ queryKey: key });
+    },
   });
   const remove = useMutation({
     mutationFn: (r: RosterRow) =>
@@ -945,7 +948,7 @@ function People({ program, manage }: { program: Program; manage: boolean }) {
           className="flex flex-col gap-3 rounded-2xl border border-dashed p-5 md:flex-row md:items-end"
           onSubmit={(e) => {
             e.preventDefault();
-            add.mutate();
+            send.mutate({ email: email.trim(), role });
           }}
         >
           <Field label={t.email} className="flex-1">
@@ -970,8 +973,9 @@ function People({ program, manage }: { program: Program; manage: boolean }) {
               ))}
             </select>
           </Field>
-          <Button type="submit" disabled={add.isPending}>
-            {t.add}
+          <Button type="submit" disabled={send.isPending}>
+            <Mail className="me-2 h-4 w-4" />
+            {t.addAndSend}
           </Button>
         </form>
       )}
@@ -990,6 +994,18 @@ function People({ program, manage }: { program: Program; manage: boolean }) {
             <div className="flex items-center gap-2">
               {r.pending && <Badge variant="outline">{t.pending}</Badge>}
               <Badge variant="secondary">{t.roles[r.role]}</Badge>
+              {manage && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t.sendLink}
+                  title={t.sendLink}
+                  disabled={send.isPending}
+                  onClick={() => send.mutate({ email: r.email, role: r.role })}
+                >
+                  <Mail className="h-4 w-4" />
+                </Button>
+              )}
               {manage && (
                 <Button
                   variant="ghost"
