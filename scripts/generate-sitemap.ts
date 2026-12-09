@@ -204,6 +204,7 @@ const PRIVATE_DISALLOW = [
   "unsubscribe",
   "publish-profile",
   "crew",
+  "learn/programmes",
   "api",
 ].flatMap((p) => [`Disallow: /${p}`, `Disallow: /*/${p}`]);
 

@@ -88,6 +88,8 @@ export function renderNurture(o: {
   /** Other languages the recipient can switch to. */
   languageLinks?: { lang: Lang; url: string }[];
   fees?: FeeRow[];
+  /** Lead not confirmed yet: link that confirms marketing consent. */
+  confirmUrl?: string;
 }): { subject: string; html: string; text: string } {
   const { seq, step, lang } = o;
   const c = seq.copy[lang][step];
@@ -123,6 +125,12 @@ export function renderNurture(o: {
     rich(escapeHtml(t.hello(firstName(o.fullName))), locale),
     ...c.body.map(block),
     button(c.cta, ctaUrl(seq, step, lang), locale),
+    ...(o.confirmUrl
+      ? [
+          callout(escapeHtml(t.confirmLine), locale, "action"),
+          button(t.confirmButton, o.confirmUrl, locale),
+        ]
+      : []),
     rich(
       `${escapeHtml(t.signoff)}<br>${escapeHtml(seq.partner === "lsspm" ? t.teamLeague : t.team)}`,
       locale,

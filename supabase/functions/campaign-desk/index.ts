@@ -40,6 +40,7 @@ const SEGMENTS = [
   "applicants_pending",
   "psychologists_not_members",
   "members_pending",
+  "members_active",
 ] as const;
 const NETWORKS: Network[] = ["instagram", "facebook", "linkedin"];
 const CHANNELS = [

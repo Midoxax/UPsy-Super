@@ -217,12 +217,12 @@ const PAGES: Record<string, PageCopy> = {
     title: {
       fr: "LSSPM : Ligue des spécialistes de la santé mentale",
       en: "LSSPM: League of Psychic and Mental Health Specialists",
-      ar: "LSSPM: رابطة المختصين في الصحة النفسية والعقلية",
+      ar: "LSSPM: رابطة متخصصي الصحة النفسية والعقلية",
     },
     description: {
       fr: "La Ligue des spécialistes de la santé psychique et mentale : mission, pôles, certifications, formation continue, textes et contact.",
       en: "The League of psychic and mental health specialists: mission, divisions, certifications, continuing education, texts and contact.",
-      ar: "رابطة المختصين في الصحة النفسية والعقلية: الرسالة، الأقطاب، الشهادات، التكوين المستمر، النصوص والتواصل.",
+      ar: "رابطة متخصصي الصحة النفسية والعقلية: الرسالة، الأقطاب، الشهادات، التكوين المستمر، النصوص والتواصل.",
     },
   },
   "/learn/lsspm": {
@@ -234,7 +234,7 @@ const PAGES: Record<string, PageCopy> = {
     description: {
       fr: "Webinaires de la Ligue des spécialistes de la santé psychique et mentale, organisés par U.Psy : programme, inscription, certificats de présence et replays.",
       en: "Webinars of the League of psychic and mental health specialists, run by U.Psy: programme, registration, attendance certificates and replays.",
-      ar: "ندوات رابطة المختصين في الصحة النفسية والعقلية، تنظمها U.Psy: البرنامج، التسجيل، شهادات الحضور والتسجيلات.",
+      ar: "ندوات رابطة متخصصي الصحة النفسية والعقلية، تنظمها U.Psy: البرنامج، التسجيل، شهادات الحضور والتسجيلات.",
     },
   },
   "/contact": {
@@ -255,7 +255,7 @@ const ALIASES: Record<string, string> = {
 
 // Signed-in or one-off pages: never in search results.
 const PRIVATE =
-  /^\/(dashboard|admin|ops|auth|my-space|notifications|intake|session|booking|b|invite|unsubscribe|publish-profile|crew|inbox|campaign-desk|newsletter\/confirm|reset-password|league|passport|card|center\/progress|apply\/wizard|video|ai-assistant|learn\/live\/manage|exams\/(practice\/)?[0-9a-f-]{36})(\/|$)/;
+  /^\/(dashboard|admin|ops|auth|my-space|notifications|intake|session|booking|b|invite|unsubscribe|publish-profile|crew|inbox|campaign-desk|newsletter\/confirm|reset-password|league|passport|card|center\/progress|apply\/wizard|video|ai-assistant|learn\/live\/manage|learn\/programmes|exams\/(practice\/)?[0-9a-f-]{36})(\/|$)/;
 
 const LOCALES = ["fr", "ar", "ber"] as const;
 

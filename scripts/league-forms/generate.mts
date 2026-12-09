@@ -85,7 +85,7 @@ const FIELDS = {
 const UI = {
   fr: {
     league: ["LIGUE DES SPÉCIALISTES DE LA SANTÉ", "PSYCHIQUE ET MENTALE"],
-    leagueOther: "رابطة أخصائيي الصحة النفسية والعقلية",
+    leagueOther: "رابطة متخصصي الصحة النفسية والعقلية",
     memberNo: "N° d'adhérent (si attribué)",
     madeAt: "Fait à ………………………………………… le ……………………………",
     sign: "Signature de l'adhérent(e)",
@@ -97,7 +97,7 @@ const UI = {
     version: "Version",
   },
   ar: {
-    league: ["رابطة أخصائيي الصحة النفسية والعقلية"],
+    league: ["رابطة متخصصي الصحة النفسية والعقلية"],
     leagueOther: "LIGUE DES SPÉCIALISTES DE LA SANTÉ PSYCHIQUE ET MENTALE",
     memberNo: "رقم العضوية (إن وُجد)",
     madeAt: "حُرّر بـ ………………………………………… بتاريخ ……………………………",

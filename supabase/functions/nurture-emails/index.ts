@@ -49,6 +49,8 @@ interface Due {
   attempts: number;
   sent_count: number;
   flags: Flags;
+  /** Set for a lead whose marketing consent is not confirmed yet. */
+  confirm_token: string | null;
 }
 
 Deno.serve(async (req) => {
@@ -133,6 +135,9 @@ Deno.serve(async (req) => {
       unsubscribeUrl: `${SITE_URL}/unsubscribe?token=${token}`,
       languageLinks,
       fees,
+      confirmUrl: r.confirm_token
+        ? `${SITE_URL}/newsletter/confirm?token=${r.confirm_token}&kind=lead`
+        : undefined,
     });
 
     const result = await queueMarketingEmail(db, {
@@ -175,5 +180,8 @@ Deno.serve(async (req) => {
     }
   }
 
-  return json({ due: rows.length, ...tally });
+  // Lead sequences nobody confirmed within 14 days of the first email stop.
+  const { data: expired } = await db.rpc("nurture_expire_unconfirmed");
+
+  return json({ due: rows.length, ...tally, expired: expired ?? 0 });
 });

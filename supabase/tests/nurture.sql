@@ -42,6 +42,27 @@ SELECT pg_temp.expect((SELECT count(*) = 2 FROM public.nurture_due(50)),
 SELECT pg_temp.expect((SELECT NOT (flags->>'applied')::boolean FROM public.nurture_due(50) WHERE email = 'leila@mail.ma'),
   'not applied yet');
 
+-- Consent confirmation: the first email carries the lead's confirm token;
+-- later steps wait for the click.
+SELECT pg_temp.expect((SELECT confirm_token IS NOT NULL FROM public.nurture_due(50) WHERE email = 'score@mail.ma'),
+  'first email to an unconfirmed lead gets a confirm token');
+UPDATE public.nurture_enrolments SET step = 1 WHERE email = 'score@mail.ma';
+SELECT pg_temp.expect(NOT EXISTS (SELECT 1 FROM public.nurture_due(50) WHERE email = 'score@mail.ma'),
+  'later steps wait for confirmation');
+SELECT pg_temp.expect(public.newsletter_confirm((SELECT confirm_token FROM public.growth_leads WHERE email = 'score@mail.ma')),
+  'the lead confirms');
+SELECT pg_temp.expect((SELECT confirm_token IS NULL FROM public.nurture_due(50) WHERE email = 'score@mail.ma'),
+  'once confirmed, the series continues without a confirm link');
+UPDATE public.nurture_enrolments SET step = 1, last_sent_at = now() - interval '15 days'
+ WHERE email = 'leila@mail.ma';
+SELECT pg_temp.expect(public.nurture_expire_unconfirmed() = 1,
+  'an unconfirmed series stops after 14 days');
+SELECT pg_temp.expect((SELECT status = 'stopped' AND last_error = 'not confirmed'
+                         FROM public.nurture_enrolments WHERE email = 'leila@mail.ma'),
+  'and says why');
+UPDATE public.nurture_enrolments SET step = 0, status = 'active', last_error = NULL, last_sent_at = NULL
+ WHERE email IN ('leila@mail.ma', 'score@mail.ma');
+
 INSERT INTO auth.users (id, email) VALUES
   ('00000000-0000-0000-0000-0000000e0001', 'leila@mail.ma'),
   ('00000000-0000-0000-0000-0000000e0002', 'nurture-admin@mail.ma');
