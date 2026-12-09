@@ -78,3 +78,20 @@ it("builds the QR check-in path", () => {
     "/learn/programmes/p1/checkin?s=s1&c=AB12CD",
   );
 });
+
+it("translates every check-in error the database raises", async () => {
+  const { readFileSync } = await import("node:fs");
+  const sql = readFileSync(
+    "supabase/migrations/20261209160000_training_cohorts.sql",
+    "utf8",
+  );
+  const body = sql.slice(sql.indexOf("FUNCTION public.cohort_check_in"));
+  const raised = [
+    ...body
+      .slice(0, body.indexOf("END $$"))
+      .matchAll(/RAISE EXCEPTION '([^']+)'/g),
+  ].map((m) => m[1]);
+  const copy = readFileSync("src/lib/cohortsCopy.ts", "utf8");
+  expect(raised.length).toBeGreaterThan(0);
+  for (const msg of raised) expect(copy).toContain(`"${msg}":`);
+});

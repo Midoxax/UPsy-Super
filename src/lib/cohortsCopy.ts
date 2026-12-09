@@ -95,9 +95,8 @@ const fr = {
   already: "Votre présence était déjà enregistrée.",
   failed: "Code refusé",
   errors: {
-    "code expired or wrong":
-      "Code expiré ou erroné : reprenez le code affiché.",
-    "check-in is closed": "La signature est fermée pour cette séance.",
+    "wrong code": "Code expiré ou erroné : reprenez le code affiché.",
+    "check-in closed": "La signature est fermée pour cette séance.",
     "not a participant": "Vous n'êtes pas inscrit·e comme participant·e.",
   } as Record<string, string>,
   save: "Enregistrer",
@@ -201,8 +200,8 @@ const en: Copy = {
   already: "Your attendance was already recorded.",
   failed: "Code refused",
   errors: {
-    "code expired or wrong": "Code expired or wrong: use the code on screen.",
-    "check-in is closed": "Sign-in is closed for this session.",
+    "wrong code": "Code expired or wrong: use the code on screen.",
+    "check-in closed": "Sign-in is closed for this session.",
     "not a participant": "You are not registered as a participant.",
   },
   save: "Save",
@@ -303,8 +302,8 @@ const ar: Copy = {
   already: "حضورك مسجّل مسبقاً.",
   failed: "الرمز مرفوض",
   errors: {
-    "code expired or wrong": "رمز منتهي أو خاطئ: استعمل الرمز المعروض.",
-    "check-in is closed": "التسجيل مغلق لهذه الحصة.",
+    "wrong code": "رمز منتهي أو خاطئ: استعمل الرمز المعروض.",
+    "check-in closed": "التسجيل مغلق لهذه الحصة.",
     "not a participant": "لست مسجّلاً كمشارك.",
   },
   save: "حفظ",
