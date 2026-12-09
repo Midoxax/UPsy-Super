@@ -1,0 +1,28 @@
+{
+  "reglement": {
+    "fr": {
+      "title": "Attestation de prise de connaissance et d'adhésion au règlement intérieur",
+      "intro": "Je soussigné(e), candidat(e) à l'adhésion ou membre de la Ligue des Spécialistes de la Santé Psychique et Mentale (LSSPM), atteste que :",
+      "items": [
+        "J'ai reçu et lu le règlement intérieur de la Ligue, élaboré en application du chapitre 18 des statuts adoptés le 25 juillet 2026, ainsi que les statuts auxquels il se réfère.",
+        "J'en accepte l'ensemble des dispositions et je m'engage à les respecter, ainsi que les décisions des organes légitimes de la Ligue.",
+        "Je m'engage en particulier à respecter les obligations des membres prévues à l'article 12 : payer la cotisation annuelle dans les délais, participer activement aux activités et réunions, préserver la réputation et l'indépendance de la Ligue, déclarer tout conflit d'intérêts, préserver la confidentialité de ses documents et informations, respecter la déontologie de la profession et les lois en vigueur.",
+        "J'ai pris connaissance des cas de perte de la qualité de membre, de révocation et d'exclusion (articles 13 et 14) et de la procédure disciplinaire (articles 15 et 16), notamment de mon droit de présenter ma défense.",
+        "Je reconnais que seule la version arabe du règlement intérieur, signée et revêtue du cachet de la Ligue, fait foi."
+      ],
+      "notice": "Texte validé, établi à partir du règlement intérieur ; en vigueur depuis décembre 2026."
+    },
+    "ar": {
+      "title": "إشهاد بالاطلاع على النظام الداخلي والالتزام به",
+      "intro": "أنا الموقّع(ة) أسفله، المترشّح(ة) للانخراط أو العضو في رابطة أخصائيي الصحة النفسية والعقلية (LSSPM)، أشهد بما يلي:",
+      "items": [
+        "أنني توصّلت بالنظام الداخلي للرابطة، المُعدّ تطبيقاً للباب 18 من القانون الأساسي المصادق عليه بتاريخ 25 يوليوز 2026، وبالقانون الأساسي الذي يحيل عليه، واطّلعت عليهما.",
+        "أنني أقبل جميع مقتضياته وألتزم باحترامها واحترام قرارات أجهزة الرابطة المشروعة.",
+        "أنني ألتزم على وجه الخصوص بواجبات الأعضاء المنصوص عليها في المادة 12: أداء الاشتراك السنوي داخل الآجال، والمشاركة الفعّالة في الأنشطة والاجتماعات، والحفاظ على سمعة الرابطة واستقلاليتها، والتصريح بكل تضارب في المصالح، والحفاظ على سرية وثائقها ومعلوماتها، واحترام أخلاقيات المهنة والقوانين الجاري بها العمل.",
+        "أنني اطّلعت على حالات فقدان صفة العضوية والتوقيف والطرد (المادتان 13 و14)، وعلى المسطرة التأديبية (المادتان 15 و16)، ولا سيما حقي في تقديم دفاعي.",
+        "أن النسخة العربية من النظام الداخلي، الموقّعة والمختومة بخاتم الرابطة، هي وحدها المعتمدة."
+      ],
+      "notice": "نص مُصادَق عليه، مُعدّ انطلاقاً من النظام الداخلي، وساري المفعول منذ دجنبر 2026."
+    }
+  }
+}

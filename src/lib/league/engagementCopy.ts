@@ -14,7 +14,8 @@ const fr = {
   signerName: "Votre nom complet (vaut signature)",
   accepted: (d: string) => `Accepté le ${d}`,
   legalizeHint:
-    "Remplissez le formulaire en ligne (lien « Lire »), téléchargez le PDF, signez, faites légaliser la signature puis déposez le scan ici.",
+    "Imprimez le formulaire, remplissez-le, signez, faites légaliser la signature puis déposez le scan ici.",
+  printForm: "Formulaire à imprimer (PDF)",
   uploadLegalized: "Déposer la copie légalisée",
   legalStatus: {
     accepted: "Copie légalisée à déposer",
@@ -133,7 +134,8 @@ const en: Copy = {
   signerName: "Your full name (counts as signature)",
   accepted: (d: string) => `Accepted on ${d}`,
   legalizeHint:
-    "Fill in the online form (“Read” link), download the PDF, sign, have the signature legalised, then upload the scan here.",
+    "Print the form (in French), fill it in, sign, have the signature legalised, then upload the scan here.",
+  printForm: "Form to print (PDF)",
   uploadLegalized: "Upload the legalised copy",
   legalStatus: {
     accepted: "Legalised copy to upload",
@@ -243,6 +245,16 @@ const ar: Copy = {
   },
   read: "قراءة",
   accept: "قرأت وأوافق",
+  legalizeHint:
+    "اطبع الاستمارة واملأها ووقّعها، ثم صحّح الإمضاء وأودع النسخة الممسوحة هنا.",
+  printForm: "الاستمارة للطباعة (PDF)",
+  uploadLegalized: "إيداع النسخة المصادق عليها",
+  legalStatus: {
+    accepted: "نسخة مصادق عليها في انتظار الإيداع",
+    legalized_submitted: "النسخة المصادق عليها قيد التحقق",
+    verified: "النسخة المصادق عليها مقبولة",
+    rejected: "النسخة مرفوضة",
+  },
   divisions: "الأقطاب التي تود الانضمام إليها",
   project: "مشروعك الشخصي داخل الرابطة",
   standing: "ترتيبي",

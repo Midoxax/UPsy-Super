@@ -1,3 +1,4 @@
+import { LEAGUE_ADDRESS, LEAGUE_BLUE, LEAGUE_CONTACT } from "./contact";
 import { LEAGUE_NAME } from "./membershipCopy";
 import { membershipYears } from "./membershipYears";
 
@@ -13,10 +14,7 @@ export { membershipYears };
  * English; a name typed in Arabic script would not print.
  */
 
-export const LEAGUE_ADDRESS =
-  "BD Sebta, Lotissement Belle Vue, app 4, Étage 2, Mohammedia, Maroc";
-export const LEAGUE_CONTACT =
-  "contact@lsspm.ma · www.lsspm.ma · +212 679 977 957";
+export { LEAGUE_ADDRESS, LEAGUE_BLUE, LEAGUE_CONTACT };
 
 /** Card colours of Art. 2: League blue with the category's accent. */
 export const CATEGORY_COLORS: Record<string, { accent: string; ink: string }> =
@@ -26,7 +24,6 @@ export const CATEGORY_COLORS: Record<string, { accent: string; ink: string }> =
     honorary: { accent: "#f28c28", ink: "#ffffff" },
     supporter: { accent: "#f2c230", ink: "#1d4e89" },
   };
-export const LEAGUE_BLUE = "#1d4e89";
 
 type Lang = "fr" | "en";
 

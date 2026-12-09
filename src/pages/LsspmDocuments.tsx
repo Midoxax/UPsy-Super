@@ -7,6 +7,7 @@ import { useLocale } from "@/contexts/LocaleContext";
 import { LEAGUE_NAME } from "@/lib/league/membershipCopy";
 import { downloadCommitmentPdf } from "@/lib/league/memberDocs";
 import { addLocalePrefix } from "@/lib/i18n/utils";
+import { legalFormHref } from "@/lib/league/contact";
 import type { Commitment, LegalText } from "@/content/lsspm/types";
 import { CONFIDENTIALITY, ETHICS, HONOUR } from "@/content/lsspm/commitments";
 
@@ -24,6 +25,7 @@ const UI = {
     } as Record<Doc, string>,
     print: "Imprimer / PDF",
     arabic: "Original arabe (PDF)",
+    blankForm: "Formulaire vierge à légaliser (PDF)",
     legalize:
       "À imprimer, signer et faire légaliser (signature légalisée), puis à déposer depuis votre tableau de bord.",
     article: "Article",
@@ -48,6 +50,7 @@ const UI = {
     } as Record<Doc, string>,
     print: "Print / PDF",
     arabic: "Arabic original (PDF)",
+    blankForm: "Blank form to legalise (PDF, French)",
     legalize:
       "Print, sign and have the signature legalised, then upload it from your dashboard.",
     article: "Article",
@@ -72,6 +75,7 @@ const UI = {
     } as Record<Doc, string>,
     print: "طباعة / PDF",
     arabic: "النص الأصلي بالعربية (PDF)",
+    blankForm: "استمارة فارغة للمصادقة (PDF)",
     legalize:
       "يُطبع ويوقَّع ويُصادَق على التوقيع، ثم يُرفع من لوحة التحكم الخاصة بك.",
     article: "المادة",
@@ -127,6 +131,7 @@ export default function LsspmDocuments() {
           : null;
   // Arabic originals exist for these: show them rather than a re-translation.
   const officialPdf = lang === "ar" ? ARABIC[doc] : undefined;
+  const blankForm = legalFormHref(doc, lang);
 
   return (
     <>
@@ -174,6 +179,13 @@ export default function LsspmDocuments() {
           <Button size="sm" variant="outline" onClick={() => window.print()}>
             <Printer className="h-4 w-4 me-1" /> {u.print}
           </Button>
+          {blankForm && (
+            <Button size="sm" variant="outline" asChild>
+              <a href={blankForm} download>
+                <FileDown className="h-4 w-4 me-1" /> {u.blankForm}
+              </a>
+            </Button>
+          )}
           {ARABIC[doc] && (
             <Button size="sm" variant="outline" asChild>
               <a href={ARABIC[doc]} download>
