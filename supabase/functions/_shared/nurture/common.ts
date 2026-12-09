@@ -19,6 +19,9 @@ export interface Common {
   feesTitle: string;
   perYear: string;
   feesNote: string;
+  /** First email to a lead: ask to confirm before the rest of the series. */
+  confirmLine: string;
+  confirmButton: string;
   /** Layout footer for languages the layout has no strings for. */
   footer?: {
     tagline: string;
@@ -46,6 +49,9 @@ export const COMMON: Record<Lang, Common> = {
     perYear: "MAD / an",
     feesNote:
       "Par année civile. Tarifs étudiants pour les moins de 30 ans, sur attestation d'inscription. Une adhésion validée à partir du 1er octobre est valable jusqu'au 31 décembre de l'année suivante.",
+    confirmLine:
+      "Vous voulez recevoir la suite ? Un clic suffit pour le confirmer. Sans confirmation, vous ne recevrez plus d'autre e-mail de cette série.",
+    confirmButton: "Oui, je veux recevoir la suite",
   },
   en: {
     hello: (n) => (n ? `Hello ${n},` : "Hello,"),
@@ -63,6 +69,9 @@ export const COMMON: Record<Lang, Common> = {
     perYear: "MAD / year",
     feesNote:
       "Per calendar year. Student rates for under-30s, with proof of enrolment. A membership confirmed from 1 October runs until 31 December of the following year.",
+    confirmLine:
+      "Would you like the next emails? One click confirms it. Without it, you will not receive any more emails in this series.",
+    confirmButton: "Yes, send me the next ones",
   },
   ar: {
     hello: (n) => (n ? `مرحبًا ${n}،` : "مرحبًا،"),
@@ -80,6 +89,9 @@ export const COMMON: Record<Lang, Common> = {
     perYear: "درهم / سنة",
     feesNote:
       "حسب السنة الميلادية. تعريفة الطلبة لمن هم دون 30 سنة، بشهادة التسجيل. الانخراط المصادق عليه ابتداءً من فاتح أكتوبر صالح إلى 31 دجنبر من السنة الموالية.",
+    confirmLine:
+      "هل تريد(ين) تلقي الرسائل القادمة؟ نقرة واحدة تكفي للتأكيد. بدون تأكيد، لن تصلك رسائل أخرى من هذه السلسلة.",
+    confirmButton: "نعم، أريد تلقي الرسائل القادمة",
   },
   ary: {
     hello: (n) => (n ? `السلام ${n}،` : "السلام،"),
@@ -97,6 +109,9 @@ export const COMMON: Record<Lang, Common> = {
     perYear: "درهم / العام",
     feesNote:
       "على حساب العام الميلادي. ثمن الطلبة للي عندهم أقل من 30 عام، بشهادة التسجيل. الانخراط اللي تقبل من فاتح أكتوبر كيبقى صالح حتى 31 دجنبر ديال العام الجاي.",
+    confirmLine:
+      "بغيتي توصلك الرسائل الجايين؟ كليكة وحدة كافية باش تأكد. إلا ما أكدتيش، ما غاتوصلك حتى رسالة أخرى من هاد السلسلة.",
+    confirmButton: "إيه، بغيت توصلني الرسائل الجايين",
     footer: {
       tagline: "أخصائيين نفسانيين وتحضير ذهني فالمغرب",
       privacy: "الخصوصية",
@@ -120,6 +135,9 @@ export const COMMON: Record<Lang, Common> = {
     perYear: "MAD / ⴰⵙⴳⴳⵯⴰⵙ",
     feesNote:
       "ⵙ ⵓⵙⴳⴳⵯⴰⵙ ⴰⵎⴰⴹⵍⴰⵏ. ⴰⵜⵉⴳ ⵏ ⵉⵏⵍⵎⴰⴷⵏ ⵉ ⵡⵉⵏⵏⴰ ⵉⴷⴷⵔⵏ ⴷⴷⵓ 30 ⵏ ⵓⵙⴳⴳⵯⴰⵙ, ⵙ ⵜⴳⵓⵔⵉ ⵏ ⵓⵣⵎⵎⴻⵎ. ⴰⵙⵎⵓⵜⵜⴳ ⵉⵜⵜⵓⵙⵏⵇⴷⵏ ⵙⴳ 1 ⴽⵜⵓⴱⵔ ⵉⵍⴰ ⴰⵣⴰⵍ ⴰⵔ 31 ⴷⵓⵊⴰⵏⴱⵉⵔ ⵏ ⵓⵙⴳⴳⵯⴰⵙ ⴷ ⵢⵓⴷⴼⵏ.",
+    confirmLine:
+      "ⵉⵙ ⵜⵔⵉⴷ ⴰⴷ ⴰⴽ ⴷ ⵍⴽⵎⵏⵜ ⵜⴱⵔⴰⵜⵉⵏ ⵉ ⴷ ⵉⵜⵜⴰⵙⵏ? ⵢⴰⵏ ⵓⵙⵏⵇⵙ ⵉⴳⴰ ⴰⵔ ⵜⵙⵏⵇⴷⴷ. ⴱⵍⴰ ⴰⵙⵏⵇⴷ, ⵓⵔ ⴰⴽ ⴷ ⵜⵍⴽⵎ ⴽⵔⴰ ⵏ ⵜⴱⵔⴰⵜ ⵢⴰⴹⵏ ⵙⴳ ⵜⵙⵍⵙⵍⵜ ⴰⴷ.",
+    confirmButton: "ⵢⴰⵀ, ⵔⵉⵖ ⵜⵉⴱⵔⴰⵜⵉⵏ ⵉ ⴷ ⵉⵜⵜⴰⵙⵏ",
     footer: {
       tagline: "ⵜⴰⴷⴰⵡⵙⴰ ⵜⴰⵏⴼⵙⴰⵏⵜ ⴳ ⵍⵎⵖⵔⵉⴱ",
       privacy: "ⵜⵓⴷⵔⵜ ⵜⵓⵏⵏⵓⵖⴰⵏⵜ",
@@ -143,6 +161,9 @@ export const COMMON: Record<Lang, Common> = {
     perYear: "MAD / aseggʷas",
     feesNote:
       "S useggʷas amaḍlan. Ssuma n inelmaden i wid yesɛan ddaw n 30 n iseggʷasen, s tagrut n ujerred. Ajerred yeqqblen zi 1 n Kṭuber yeqqim alamma 31 n Dujamber n useggʷas d-itasen.",
+    confirmLine:
+      "Tebɣid ad ak-d-awḍent tebratin d-itasen? Yiğ n usenqer yeqqim i usnekdeḍ. War asnekdeḍ, war ak-d-tewḍ ḥedd n tebrat nniḍen zeg tesmilt-a.",
+    confirmButton: "Ih, xseɣ tibratin d-itasen",
     footer: {
       tagline: "Tazmert n uqerru d tanfsit di Lmeɣrib",
       privacy: "Tabaḍnit",

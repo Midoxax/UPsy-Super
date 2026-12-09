@@ -124,3 +124,20 @@ describe("nurture sequences", () => {
     );
   });
 });
+
+describe("lead marketing confirmation", () => {
+  const base = {
+    seq: SEQUENCES.lsspm,
+    step: 0,
+    unsubscribeUrl: "https://example.test/unsub?t=x",
+  };
+  it("adds the confirm button only when a confirm link is given, in every language", () => {
+    for (const lang of ALL_LANGS) {
+      const url = "https://upsy.ma/newsletter/confirm?token=abc123&kind=lead";
+      const withLink = renderNurture({ ...base, lang, confirmUrl: url });
+      expect(withLink.html).toContain(url.replace("&", "&amp;"));
+      const without = renderNurture({ ...base, lang });
+      expect(without.html).not.toContain("newsletter/confirm");
+    }
+  });
+});
