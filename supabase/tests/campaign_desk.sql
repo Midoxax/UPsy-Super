@@ -38,13 +38,21 @@ INSERT INTO public.user_roles (user_id, role) VALUES
 INSERT INTO public.growth_leads (email, full_name, source, locale, consent_marketing) VALUES
   ('yes@lead.ma', 'Yes Lead', 'campaign_lsspm', 'ar', true),
   ('no@lead.ma', 'No Consent', 'campaign_lsspm', 'fr', false),
-  ('applied@lead.ma', 'Applied Lead', 'campaign_lsspm', 'fr', true);
+  ('applied@lead.ma', 'Applied Lead', 'campaign_lsspm', 'fr', true),
+  ('unconfirmed@lead.ma', 'Unconfirmed Lead', 'campaign_lsspm', 'fr', true);
+-- Consent counts once the lead clicks the confirm link (same RPC as the newsletter).
+SELECT pg_temp.expect(
+  public.newsletter_confirm((SELECT confirm_token FROM public.growth_leads WHERE email = 'yes@lead.ma')),
+  'a lead confirms marketing consent with their token');
+SELECT pg_temp.expect(
+  NOT public.newsletter_confirm('not-a-real-token-at-all'),
+  'an unknown token confirms nothing');
 INSERT INTO public.psychologist_applications (email, full_name, city, status)
 VALUES ('applied@lead.ma', 'Applied Lead', 'Rabat', 'pending');
 
 SELECT pg_temp.expect(
   (SELECT array_agg(email ORDER BY email) FROM public.campaign_segment('leads_lsspm')) = ARRAY['yes@lead.ma'],
-  'League leads segment: consenting and not applied only');
+  'League leads segment: confirmed consent and not applied only');
 SELECT pg_temp.expect(
   (SELECT lang FROM public.campaign_segment('leads_lsspm')) = 'ar',
   'a lead keeps their language');
