@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
+  checkinOpen,
   cohortDb,
   joinUrl,
   rpc,
@@ -149,7 +150,8 @@ export default function CohortTrainerDashboard() {
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {s.mode !== "distanciel" && (
+                    {/* Online sessions too: the code is shown on screen. */}
+                    {checkinOpen(s, Date.now()) && (
                       <Button
                         variant="outline"
                         onClick={() => setQrFor({ program: p, session: s })}
