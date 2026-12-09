@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, GraduationCap, Plus } from "lucide-react";
+import {
+  CalendarDays,
+  GraduationCap,
+  LayoutDashboard,
+  Plus,
+} from "lucide-react";
 import { toast } from "sonner";
 import SEOHead from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
@@ -41,6 +46,14 @@ export default function CohortPrograms() {
             {t.myTitle}
           </h1>
           <p className="max-w-2xl text-muted-foreground">{t.mySub}</p>
+          {programs.data?.some((p) => p.role !== "participant") && (
+            <Link to={to("/learn/formateur")} className="inline-block pt-2">
+              <Button variant="outline">
+                <LayoutDashboard className="me-2 h-4 w-4" />
+                {t.dash.link}
+              </Button>
+            </Link>
+          )}
         </header>
 
         {!loading && !user && (

@@ -29,6 +29,8 @@ Disallow: /crew
 Disallow: /*/crew
 Disallow: /learn/programmes
 Disallow: /*/learn/programmes
+Disallow: /learn/formateur
+Disallow: /*/learn/formateur
 Disallow: /api
 Disallow: /*/api
 
@@ -60,6 +62,8 @@ Disallow: /crew
 Disallow: /*/crew
 Disallow: /learn/programmes
 Disallow: /*/learn/programmes
+Disallow: /learn/formateur
+Disallow: /*/learn/formateur
 Disallow: /api
 Disallow: /*/api
 
@@ -91,6 +95,8 @@ Disallow: /crew
 Disallow: /*/crew
 Disallow: /learn/programmes
 Disallow: /*/learn/programmes
+Disallow: /learn/formateur
+Disallow: /*/learn/formateur
 Disallow: /api
 Disallow: /*/api
 
@@ -122,6 +128,8 @@ Disallow: /crew
 Disallow: /*/crew
 Disallow: /learn/programmes
 Disallow: /*/learn/programmes
+Disallow: /learn/formateur
+Disallow: /*/learn/formateur
 Disallow: /api
 Disallow: /*/api
 
@@ -153,6 +161,8 @@ Disallow: /crew
 Disallow: /*/crew
 Disallow: /learn/programmes
 Disallow: /*/learn/programmes
+Disallow: /learn/formateur
+Disallow: /*/learn/formateur
 Disallow: /api
 Disallow: /*/api
 

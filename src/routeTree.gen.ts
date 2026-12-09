@@ -144,6 +144,7 @@ import { Route as IntakeBookingIdRouteImport } from './routes/intake/$bookingId'
 import { Route as InviteCodeRouteImport } from './routes/invite/$code'
 import { Route as LearnIndexRouteImport } from './routes/learn/index'
 import { Route as LearnSlugRouteImport } from './routes/learn/$slug'
+import { Route as LearnFormateurRouteImport } from './routes/learn/formateur'
 import { Route as LearnLsspmRouteImport } from './routes/learn/lsspm'
 import { Route as NewsletterIndexRouteImport } from './routes/newsletter/index'
 import { Route as NewsletterPeriodRouteImport } from './routes/newsletter/$period'
@@ -207,6 +208,7 @@ import { Route as LocaleIntakeBookingIdRouteImport } from './routes/$locale/inta
 import { Route as LocaleInviteCodeRouteImport } from './routes/$locale/invite/$code'
 import { Route as LocaleLearnIndexRouteImport } from './routes/$locale/learn/index'
 import { Route as LocaleLearnSlugRouteImport } from './routes/$locale/learn/$slug'
+import { Route as LocaleLearnFormateurRouteImport } from './routes/$locale/learn/formateur'
 import { Route as LocaleLearnLsspmRouteImport } from './routes/$locale/learn/lsspm'
 import { Route as LocaleNewsletterIndexRouteImport } from './routes/$locale/newsletter/index'
 import { Route as LocaleNewsletterPeriodRouteImport } from './routes/$locale/newsletter/$period'
@@ -951,6 +953,11 @@ const LearnSlugRoute = LearnSlugRouteImport.update({
   path: '/learn/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnFormateurRoute = LearnFormateurRouteImport.update({
+  id: '/learn/formateur',
+  path: '/learn/formateur',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnLsspmRoute = LearnLsspmRouteImport.update({
   id: '/learn/lsspm',
   path: '/learn/lsspm',
@@ -1281,6 +1288,11 @@ const LocaleLearnIndexRoute = LocaleLearnIndexRouteImport.update({
 const LocaleLearnSlugRoute = LocaleLearnSlugRouteImport.update({
   id: '/$locale/learn/$slug',
   path: '/$locale/learn/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleLearnFormateurRoute = LocaleLearnFormateurRouteImport.update({
+  id: '/$locale/learn/formateur',
+  path: '/$locale/learn/formateur',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleLearnLsspmRoute = LocaleLearnLsspmRouteImport.update({
@@ -1720,6 +1732,7 @@ export interface FileRoutesByFullPath {
   '/intake/$bookingId': typeof IntakeBookingIdRoute
   '/invite/$code': typeof InviteCodeRoute
   '/learn/$slug': typeof LearnSlugRoute
+  '/learn/formateur': typeof LearnFormateurRoute
   '/learn/lsspm': typeof LearnLsspmRoute
   '/newsletter/$period': typeof NewsletterPeriodRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
@@ -1784,6 +1797,7 @@ export interface FileRoutesByFullPath {
   '/$locale/intake/$bookingId': typeof LocaleIntakeBookingIdRoute
   '/$locale/invite/$code': typeof LocaleInviteCodeRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
+  '/$locale/learn/formateur': typeof LocaleLearnFormateurRoute
   '/$locale/learn/lsspm': typeof LocaleLearnLsspmRoute
   '/$locale/newsletter/$period': typeof LocaleNewsletterPeriodRoute
   '/$locale/newsletter/confirm': typeof LocaleNewsletterConfirmRoute
@@ -1979,6 +1993,7 @@ export interface FileRoutesByTo {
   '/intake/$bookingId': typeof IntakeBookingIdRoute
   '/invite/$code': typeof InviteCodeRoute
   '/learn/$slug': typeof LearnSlugRoute
+  '/learn/formateur': typeof LearnFormateurRoute
   '/learn/lsspm': typeof LearnLsspmRoute
   '/newsletter/$period': typeof NewsletterPeriodRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
@@ -2042,6 +2057,7 @@ export interface FileRoutesByTo {
   '/$locale/intake/$bookingId': typeof LocaleIntakeBookingIdRoute
   '/$locale/invite/$code': typeof LocaleInviteCodeRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
+  '/$locale/learn/formateur': typeof LocaleLearnFormateurRoute
   '/$locale/learn/lsspm': typeof LocaleLearnLsspmRoute
   '/$locale/newsletter/$period': typeof LocaleNewsletterPeriodRoute
   '/$locale/newsletter/confirm': typeof LocaleNewsletterConfirmRoute
@@ -2238,6 +2254,7 @@ export interface FileRoutesById {
   '/intake/$bookingId': typeof IntakeBookingIdRoute
   '/invite/$code': typeof InviteCodeRoute
   '/learn/$slug': typeof LearnSlugRoute
+  '/learn/formateur': typeof LearnFormateurRoute
   '/learn/lsspm': typeof LearnLsspmRoute
   '/newsletter/$period': typeof NewsletterPeriodRoute
   '/newsletter/confirm': typeof NewsletterConfirmRoute
@@ -2302,6 +2319,7 @@ export interface FileRoutesById {
   '/$locale/intake/$bookingId': typeof LocaleIntakeBookingIdRoute
   '/$locale/invite/$code': typeof LocaleInviteCodeRoute
   '/$locale/learn/$slug': typeof LocaleLearnSlugRoute
+  '/$locale/learn/formateur': typeof LocaleLearnFormateurRoute
   '/$locale/learn/lsspm': typeof LocaleLearnLsspmRoute
   '/$locale/newsletter/$period': typeof LocaleNewsletterPeriodRoute
   '/$locale/newsletter/confirm': typeof LocaleNewsletterConfirmRoute
@@ -2499,6 +2517,7 @@ export interface FileRouteTypes {
     | '/intake/$bookingId'
     | '/invite/$code'
     | '/learn/$slug'
+    | '/learn/formateur'
     | '/learn/lsspm'
     | '/newsletter/$period'
     | '/newsletter/confirm'
@@ -2563,6 +2582,7 @@ export interface FileRouteTypes {
     | '/$locale/intake/$bookingId'
     | '/$locale/invite/$code'
     | '/$locale/learn/$slug'
+    | '/$locale/learn/formateur'
     | '/$locale/learn/lsspm'
     | '/$locale/newsletter/$period'
     | '/$locale/newsletter/confirm'
@@ -2758,6 +2778,7 @@ export interface FileRouteTypes {
     | '/intake/$bookingId'
     | '/invite/$code'
     | '/learn/$slug'
+    | '/learn/formateur'
     | '/learn/lsspm'
     | '/newsletter/$period'
     | '/newsletter/confirm'
@@ -2821,6 +2842,7 @@ export interface FileRouteTypes {
     | '/$locale/intake/$bookingId'
     | '/$locale/invite/$code'
     | '/$locale/learn/$slug'
+    | '/$locale/learn/formateur'
     | '/$locale/learn/lsspm'
     | '/$locale/newsletter/$period'
     | '/$locale/newsletter/confirm'
@@ -3016,6 +3038,7 @@ export interface FileRouteTypes {
     | '/intake/$bookingId'
     | '/invite/$code'
     | '/learn/$slug'
+    | '/learn/formateur'
     | '/learn/lsspm'
     | '/newsletter/$period'
     | '/newsletter/confirm'
@@ -3080,6 +3103,7 @@ export interface FileRouteTypes {
     | '/$locale/intake/$bookingId'
     | '/$locale/invite/$code'
     | '/$locale/learn/$slug'
+    | '/$locale/learn/formateur'
     | '/$locale/learn/lsspm'
     | '/$locale/newsletter/$period'
     | '/$locale/newsletter/confirm'
@@ -3276,6 +3300,7 @@ export interface RootRouteChildren {
   IntakeBookingIdRoute: typeof IntakeBookingIdRoute
   InviteCodeRoute: typeof InviteCodeRoute
   LearnSlugRoute: typeof LearnSlugRoute
+  LearnFormateurRoute: typeof LearnFormateurRoute
   LearnLsspmRoute: typeof LearnLsspmRoute
   NewsletterPeriodRoute: typeof NewsletterPeriodRoute
   NewsletterConfirmRoute: typeof NewsletterConfirmRoute
@@ -3340,6 +3365,7 @@ export interface RootRouteChildren {
   LocaleIntakeBookingIdRoute: typeof LocaleIntakeBookingIdRoute
   LocaleInviteCodeRoute: typeof LocaleInviteCodeRoute
   LocaleLearnSlugRoute: typeof LocaleLearnSlugRoute
+  LocaleLearnFormateurRoute: typeof LocaleLearnFormateurRoute
   LocaleLearnLsspmRoute: typeof LocaleLearnLsspmRoute
   LocaleNewsletterPeriodRoute: typeof LocaleNewsletterPeriodRoute
   LocaleNewsletterConfirmRoute: typeof LocaleNewsletterConfirmRoute
@@ -4348,6 +4374,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/formateur': {
+      id: '/learn/formateur'
+      path: '/learn/formateur'
+      fullPath: '/learn/formateur'
+      preLoaderRoute: typeof LearnFormateurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/lsspm': {
       id: '/learn/lsspm'
       path: '/learn/lsspm'
@@ -4787,6 +4820,13 @@ declare module '@tanstack/react-router' {
       path: '/$locale/learn/$slug'
       fullPath: '/$locale/learn/$slug'
       preLoaderRoute: typeof LocaleLearnSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/learn/formateur': {
+      id: '/$locale/learn/formateur'
+      path: '/$locale/learn/formateur'
+      fullPath: '/$locale/learn/formateur'
+      preLoaderRoute: typeof LocaleLearnFormateurRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/learn/lsspm': {
@@ -5380,6 +5420,7 @@ const rootRouteChildren: RootRouteChildren = {
   IntakeBookingIdRoute: IntakeBookingIdRoute,
   InviteCodeRoute: InviteCodeRoute,
   LearnSlugRoute: LearnSlugRoute,
+  LearnFormateurRoute: LearnFormateurRoute,
   LearnLsspmRoute: LearnLsspmRoute,
   NewsletterPeriodRoute: NewsletterPeriodRoute,
   NewsletterConfirmRoute: NewsletterConfirmRoute,
@@ -5447,6 +5488,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleIntakeBookingIdRoute: LocaleIntakeBookingIdRoute,
   LocaleInviteCodeRoute: LocaleInviteCodeRoute,
   LocaleLearnSlugRoute: LocaleLearnSlugRoute,
+  LocaleLearnFormateurRoute: LocaleLearnFormateurRoute,
   LocaleLearnLsspmRoute: LocaleLearnLsspmRoute,
   LocaleNewsletterPeriodRoute: LocaleNewsletterPeriodRoute,
   LocaleNewsletterConfirmRoute: LocaleNewsletterConfirmRoute,

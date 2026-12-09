@@ -133,7 +133,25 @@ SELECT pg_temp.expect((SELECT NOT attestation AND attended = 0
                         WHERE email = 'co-part2@test.ma'),
   'trainer sees who is below the attestation threshold');
 
+-- Trainer dashboard overview (20261209200000_cohort_trainer_dashboard.sql).
+SELECT pg_temp.expect((SELECT role = 'trainer' AND participants = 2 AND pending_invites = 1 AND held = 2
+                              AND upcoming = 0 AND avg_pct = 50 AND below = 1 AND materials = 1
+                              AND next_session_id = '00000000-0000-0000-0000-0000000c0c02'
+                         FROM public.cohort_staff_overview()),
+  'trainer overview: counts, average, below threshold, current session next');
+SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000c0a03');
+SELECT pg_temp.expect((SELECT count(*) = 0 FROM public.cohort_staff_overview()),
+  'participants get no staff overview');
+SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000c0a01');
+SELECT pg_temp.expect((SELECT role = 'manager' FROM public.cohort_staff_overview()),
+  'admin without membership sees the programme as manager');
+SELECT pg_temp.expect(public.cohort_add_member('00000000-0000-0000-0000-0000000c0b01', 'co-out@test.ma', 'trainer', false) = 'added',
+  'adding with _notify = false (the edge function sends its own email)');
+
 RESET ROLE;
+SELECT pg_temp.expect((SELECT action_url = '/learn/formateur' FROM public.notifications
+                        WHERE user_id = '00000000-0000-0000-0000-0000000c0a05' AND type = 'training'),
+  'a trainer''s notification points to the trainer dashboard');
 SELECT pg_temp.expect((SELECT count(*) = 2 FROM public.notifications
                         WHERE type = 'training' AND user_id = '00000000-0000-0000-0000-0000000c0a03'),
   'participant was notified of enrolment and the note');

@@ -148,3 +148,46 @@ export function casablancaToIso(day: string, hm: string) {
   );
   return new Date(guess - (local - guess)).toISOString();
 }
+
+/** One row of cohort_staff_overview(): a programme the viewer teaches or runs. */
+export interface StaffOverview {
+  id: string;
+  title: string;
+  title_ar: string | null;
+  organizer: "upsy" | "lsspm";
+  partner: string | null;
+  role: CohortRole | "manager";
+  attestation_pct: number;
+  participants: number;
+  pending_invites: number;
+  held: number;
+  upcoming: number;
+  avg_pct: number | null;
+  below: number;
+  materials: number;
+  next_session_id: string | null;
+  next_session_at: string | null;
+  next_session_title: string | null;
+}
+
+/**
+ * Add someone to a programme and email them a one-click sign-in link
+ * (edge function cohort-invite). Also resends the link to a member.
+ */
+export async function sendAccessLink(o: {
+  programId: string;
+  email: string;
+  role: CohortRole;
+  locale: string;
+}): Promise<"added" | "invited"> {
+  const { data, error } = await supabase.functions.invoke("cohort-invite", {
+    body: o,
+  });
+  if (error) {
+    // The function answers {error}; surface it rather than "non-2xx".
+    const ctx = (error as { context?: Response }).context;
+    const body = await ctx?.json?.().catch(() => null);
+    throw new Error(body?.error ?? error.message);
+  }
+  return data.status;
+}
