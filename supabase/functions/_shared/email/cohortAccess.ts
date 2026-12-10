@@ -36,7 +36,7 @@ const T = {
     intro: (staff: boolean, t: string) =>
       staff
         ? `Vous avez accès à « ${t} ». Votre espace réunit le planning des séances, le QR code de présence à afficher en salle, la feuille de présence, les supports et les notes aux participants.`
-        : `Vous êtes inscrit·e à « ${t} ». Votre espace réunit le planning, les liens de connexion, les supports et votre présence (QR code scanné en salle).`,
+        : `Vous êtes inscrit·e à « ${t} ». Votre espace réunit le planning, les liens de connexion, les supports et votre présence (code donné par le formateur à chaque séance).`,
     cta: "Ouvrir mon espace",
     rows: ["Formation", "Organisée par", "Votre rôle"],
     note: "Ce lien vous connecte directement : il est personnel et ne sert qu'une fois. Une fois connecté·e, choisissez un mot de passe depuis votre espace.",
@@ -57,7 +57,7 @@ const T = {
     intro: (staff: boolean, t: string) =>
       staff
         ? `You have access to “${t}”. Your space holds the session schedule, the attendance QR code to show in the room, the attendance sheet, materials and notes to participants.`
-        : `You are enrolled in “${t}”. Your space holds the schedule, join links, materials and your attendance (QR code scanned in the room).`,
+        : `You are enrolled in “${t}”. Your space holds the schedule, join links, materials and your attendance (code given by the trainer at each session).`,
     cta: "Open my space",
     rows: ["Training", "Organised by", "Your role"],
     note: "This link signs you in directly: it is personal and works once. Once signed in, choose a password from your space.",
@@ -78,7 +78,7 @@ const T = {
     intro: (staff: boolean, t: string) =>
       staff
         ? `لديك ولوج إلى «${t}». يضم فضاؤك جدول الحصص، ورمز QR للحضور لعرضه في القاعة، وورقة الحضور، والمراجع، والملاحظات للمشاركين.`
-        : `أنت مسجل(ة) في «${t}». يضم فضاؤك الجدول، وروابط الاتصال، والمراجع، وحضورك (مسح رمز QR في القاعة).`,
+        : `أنت مسجل(ة) في «${t}». يضم فضاؤك الجدول، وروابط الاتصال، والمراجع، وحضورك (رمز يعطيه المكوّن في كل حصة).`,
     cta: "افتح فضائي",
     rows: ["التكوين", "تنظيم", "دورك"],
     note: "هذا الرابط يُدخلك مباشرة: إنه شخصي ويُستعمل مرة واحدة. بعد الدخول، اختر كلمة مرور من فضائك.",
