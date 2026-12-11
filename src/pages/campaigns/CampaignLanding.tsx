@@ -180,6 +180,8 @@ export function CampaignLeadForm({ config }: { config: CampaignConfig }) {
         campaign_slug: config.slug,
         campaign_audience: config.audience,
         whatsapp_opt_in: whatsapp,
+        // Same UTM tags as campaign_view, so leads can be split by creative.
+        ...attribution,
       });
 
       setSuccess(true);
