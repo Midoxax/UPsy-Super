@@ -32,7 +32,9 @@ const fontFile = (name) => {
 
 const args = process.argv.slice(2);
 const reels = !args.includes("--no-reels");
-const content = JSON.parse(await readFile(path.join(dir, "content.json"), "utf8"));
+const content = JSON.parse(
+  await readFile(path.join(dir, "content.json"), "utf8"),
+);
 const ids = args.filter((a) => !a.startsWith("--"));
 const dirs = ids.length ? ids : ["d1", "d2", "d3", "d4"];
 
@@ -57,7 +59,16 @@ await page.route("http://d.local/**", async (route) => {
 await page.goto("http://d.local/");
 await page.evaluate(async () => {
   await load();
-  for (const f of ["400 80px F", "italic 400 80px F", "700 80px F", "900 80px F", "500 30px M", "700 30px M", "400 40px A", "700 40px A"])
+  for (const f of [
+    "400 80px F",
+    "italic 400 80px F",
+    "700 80px F",
+    "900 80px F",
+    "500 30px M",
+    "700 30px M",
+    "400 40px A",
+    "700 40px A",
+  ])
     await document.fonts.load(f, "Aa ب");
 });
 const stage = page.locator("#stage");
@@ -71,7 +82,10 @@ for (const d of dirs) {
       await page.evaluate(([d, l, i]) => render(d, l, "c", i), [d, lang, i]);
       await stage.screenshot({ path: path.join(out, `carousel-${i + 1}.png`) });
     }
-    for (const [i, name] of [[0, "story-hook"], [n - 1, "story-cta"]]) {
+    for (const [i, name] of [
+      [0, "story-hook"],
+      [n - 1, "story-cta"],
+    ]) {
       await page.evaluate(([d, l, i]) => render(d, l, "s", i), [d, lang, i]);
       await stage.screenshot({ path: path.join(out, `${name}.png`) });
     }
@@ -80,9 +94,26 @@ for (const d of dirs) {
       const dur = await page.evaluate(([d, l]) => reel(d, l), [d, lang]);
       const mp4 = path.join(out, `reel.mp4`);
       const ff = spawn("ffmpeg", [
-        "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps),
-        "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
-        "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4,
+        "-y",
+        "-loglevel",
+        "error",
+        "-f",
+        "image2pipe",
+        "-framerate",
+        String(fps),
+        "-i",
+        "-",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "slow",
+        "-crf",
+        "20",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        mp4,
       ]);
       const total = Math.round(dur * fps);
       for (let f = 0; f < total; f++) {
@@ -92,7 +123,9 @@ for (const d of dirs) {
           await new Promise((r) => ff.stdin.once("drain", r));
       }
       ff.stdin.end();
-      await new Promise((r, j) => ff.on("close", (c) => (c ? j(new Error(`ffmpeg ${c}`)) : r())));
+      await new Promise((r, j) =>
+        ff.on("close", (c) => (c ? j(new Error(`ffmpeg ${c}`)) : r())),
+      );
     }
     console.log(`${d}/${lang}: ${n} slides, 2 stories${reels ? ", reel" : ""}`);
   }
