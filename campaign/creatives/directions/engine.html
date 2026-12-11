@@ -147,7 +147,7 @@ function frame(d,lang,fmt,i){
  } else if(d==='d2'&&sl.kind==='table'){
   h+=`<div class="txt" style="top:${txtTop}px">${K}${T}<table class="a3">${sl.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="o">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table><div class="b a3" style="font-size:30px">${fmtT(sl.body,rtl)}</div></div>`;
  } else if(d==='d4'&&(sl.kind==='cover'||sl.kind==='rank')){
-  if(tall){h+=`<div class="txt" style="top:${S.top+150}px">${K}${T}</div><div class="art a3" style="${start}:150px;top:${S.top+(sl.kind==='rank'?560:470)}px;width:780px">${phone(ui,sl.kind,rtl).replace('class="phone"','class="phone" style="width:780px"')}</div><div class="art note" style="${start}:150px;top:${S.top+(sl.kind==='rank'?520:430)}px">${esc(ui.sample)}</div>`;
+  if(tall){h+=`<div class="txt" style="top:${S.top+150}px">${K}${T}</div><div class="art a3" style="${start}:150px;top:${S.top+470}px;width:780px">${phone(ui,sl.kind,rtl).replace('class="phone"','class="phone" style="width:780px"')}</div><div class="art note" style="${start}:150px;top:${S.top+430}px">${esc(ui.sample)}</div>`;
    if(sl.kind==='rank')h+=`<div class="art up a3" style="${end}:70px;top:${S.top+700}px">↑</div>`;}
   else {h+=`<div class="txt" style="top:${txtTop}px;inset-inline-end:auto;width:${rtl?440:450}px">${K}${T}${B.replace('class="b a3"','class="b a3" style="font-size:'+(rtl?32:30)+'px"')}</div><div class="art a3" style="${end}:-175px;top:${S.top+150}px">${phone(ui,sl.kind,rtl)}</div><div class="art note" style="${start}:96px;bottom:${S.bot+90}px">${esc(ui.sample)}</div>`;
    }
