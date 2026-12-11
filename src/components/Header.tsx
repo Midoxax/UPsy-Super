@@ -164,10 +164,8 @@ const Header = () => {
 
           {/* Desktop CTAs */}
           <div className="hidden xl:flex items-center gap-1.5 2xl:gap-2 shrink-0">
-            <span className="hidden 2xl:inline-flex">
-              <ThemeToggle />
-            </span>
             <LanguageSwitcher className="mr-1" />
+            <ThemeToggle />
             <InstallAppButton
               variant="ghost"
               size="sm"
