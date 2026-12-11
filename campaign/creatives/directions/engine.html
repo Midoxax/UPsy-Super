@@ -1,0 +1,180 @@
+<!doctype html><meta charset="utf-8">
+<!-- Renders the four test directions. render(d, lang, fmt, index) draws one
+     frame in #stage; at(t) animates the reel built by reel(d, lang).
+     Driven by campaign/creatives/tools/render-directions.mjs. -->
+<style>
+@font-face{font-family:F;font-weight:400;src:url(fonts/fraunces-latin-400-normal.woff2)}
+@font-face{font-family:F;font-weight:400;font-style:italic;src:url(fonts/fraunces-latin-400-italic.woff2)}
+@font-face{font-family:F;font-weight:700;src:url(fonts/fraunces-latin-700-normal.woff2)}
+@font-face{font-family:F;font-weight:700;font-style:italic;src:url(fonts/fraunces-latin-700-italic.woff2)}
+@font-face{font-family:F;font-weight:900;src:url(fonts/fraunces-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:500;src:url(fonts/manrope-latin-500-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(fonts/manrope-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:700;src:url(fonts/manrope-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:400;src:url(fonts/amiri-arabic-400-normal.woff2)}
+@font-face{font-family:A;font-weight:700;src:url(fonts/amiri-arabic-700-normal.woff2)}
+@font-face{font-family:A;font-weight:400;src:url(fonts/amiri-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:A;font-weight:700;src:url(fonts/amiri-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777}
+#stage{position:relative;overflow:hidden}
+.fr{position:absolute;inset:0;overflow:hidden;font-family:M,sans-serif;--disp:F;--txt:M}
+.fr[dir=rtl]{font-family:A,serif;--disp:A;--txt:A}
+.n{unicode-bidi:isolate;direction:ltr}
+.logos{position:absolute;display:flex;align-items:center;gap:20px;inset-inline-start:96px}
+.logos img.u{height:82px}.logos img.l{height:88px}
+.logos.chip{background:#fff;border-radius:24px;padding:12px 22px}
+.logos.chip img.u{height:66px}.logos.chip img.l{height:72px}
+.pg{position:absolute;inset-inline-end:96px;font:600 26px var(--txt);opacity:.6}
+.txt{position:absolute;inset-inline:96px}
+.k{font:700 28px var(--txt);letter-spacing:.01em;margin-bottom:22px}
+.fr:not([dir=rtl]) .k{text-transform:uppercase;letter-spacing:.08em;font-size:24px}
+.t{font:400 96px/1.03 var(--disp);letter-spacing:-.03em}
+.fr[dir=rtl] .t{line-height:1.45;letter-spacing:0;font-weight:700;font-size:84px}
+.t i{font-style:italic}
+.fr[dir=rtl] .t i{font-style:normal}
+.b{font:500 34px/1.45 var(--txt);margin-top:30px;max-width:860px}
+.fr[dir=rtl] .b{font-size:38px;line-height:1.6}
+.items{list-style:none;margin-top:40px;display:grid;gap:0}
+.items li{display:grid;grid-template-columns:70px 1fr;align-items:baseline;font:500 36px/1.35 var(--txt);padding:22px 0;border-top:2px solid currentColor}
+.fr[dir=rtl] .items li{font-size:40px}
+.items li b{font:700 34px var(--disp)}
+.foot{position:absolute;inset-inline:96px;display:flex;justify-content:space-between;align-items:center;font:600 28px var(--txt)}
+.url{font:700 32px M;padding:20px 34px;border-radius:999px;direction:ltr;unicode-bidi:isolate}
+.vol{font:600 26px var(--txt);opacity:.8}
+.art{position:absolute}
+
+/* D1 Le Sceau */
+.d1{background:#f6f1e9;color:#4e0a18}
+.d1 .t{font-weight:400}
+.d1 .k{color:#6d0f22}
+.d1 .rule{position:absolute;inset-inline:96px;height:2px;background:#4e0a18}
+.d1 .b{color:#3b3631}
+.d1 .url{background:#6d0f22;color:#f6f1e9}
+.d1 .numeral{font:italic 400 420px/1 F;color:#6d0f22;opacity:.12}
+/* D2 Le Chiffre */
+.d2{background:#f2b705;color:#14110f}
+.d2 .t{font-weight:700;font-size:84px}
+.d2 .k{color:#6d0f22}
+.d2 .fig{font:900 440px/.85 F;letter-spacing:-.06em;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.d2 .old{font:700 150px/1 F;color:#6d0f22;letter-spacing:-.03em;position:relative;display:inline-block;direction:ltr}
+.d2 .old::after{content:"";position:absolute;left:-8px;right:-8px;top:52%;height:14px;background:#6d0f22;transform:rotate(-8deg)}
+.d2 .url{background:#14110f;color:#f2b705}
+.d2 table{border-collapse:collapse;width:100%;margin-top:40px}
+.d2 td{font:700 64px F;padding:20px 0;border-top:4px solid #14110f;direction:ltr;unicode-bidi:isolate}
+.d2 td:first-child{font:600 36px M;width:30%}
+.d2 td.o{color:#6d0f22;opacity:.6;text-decoration:line-through;text-decoration-thickness:6px}
+/* D3 Le Fil */
+.d3{background:#5a0c1c;color:#f6f1e9}
+.d3 .t i{color:#f2b705}
+.d3 .k{color:#f2b705}
+.d3 .b{color:rgba(246,241,233,.82)}
+.d3 .url{background:#f2b705;color:#2a0710}
+.d3 svg.thread{position:absolute;inset:0;width:100%;height:100%}
+/* D4 Le Profil */
+.d4{background:#efe7db;color:#2a0710}
+.d4 .t{font-weight:700;font-size:84px}
+.d4 .k{color:#6d0f22}
+.d4 .b{color:#3b3631}
+.d4 .url{background:#6d0f22;color:#f6f1e9}
+.d4 .phone{width:640px;border-radius:72px;background:#14110f;padding:22px;box-shadow:0 40px 80px -30px rgba(42,7,16,.55)}
+.d4 .screen{background:#fff;border-radius:52px;overflow:hidden;padding-bottom:26px}
+.d4 .bar{display:flex;justify-content:space-between;padding:22px 40px 8px;font:700 22px M;color:#14110f;direction:ltr}
+.d4 .search{margin:12px 28px 18px;background:#f4efe8;border-radius:20px;padding:18px 24px;font:600 24px var(--txt);color:#7a6e66}
+.d4 .card{margin:0 28px 18px;border:2px solid #eee4d6;border-radius:28px;padding:24px;display:grid;grid-template-columns:104px 1fr;gap:22px;align-items:center}
+.d4 .card.top{border-color:#f2b705;box-shadow:0 0 0 6px rgba(242,183,5,.25)}
+.d4 .av{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font:700 38px F;color:#fff}
+.d4 .nm{font:700 30px var(--disp);color:#2a0710}
+.d4 .sp{font:500 22px var(--txt);color:#6b5f58;margin-top:4px}
+.d4 .badge{display:inline-flex;gap:8px;align-items:center;margin-top:10px;background:#6d0f22;color:#f6f1e9;border-radius:999px;padding:8px 16px;font:700 20px var(--txt)}
+.d4 .badge::before{content:"✓";color:#f2b705}
+.d4 .ghost{opacity:.4}
+.d4 .bigbadge{display:inline-flex;gap:28px;align-items:center;background:#6d0f22;color:#f6f1e9;border-radius:999px;padding:40px 70px;font:700 72px var(--txt);box-shadow:0 0 0 18px rgba(242,183,5,.35)}
+.d4 .bigbadge::before{content:"✓";color:#f2b705}
+.d4 .note{font:600 20px var(--txt);color:#7a6e66}
+.d4 .up{font:900 200px/1 F;color:#f2b705}
+</style>
+<div id="stage"></div>
+<script>
+const SIZE={c:[1080,1350],s:[1080,1920]};
+const SAFE={c:{top:84,bot:70},s:{top:230,bot:300}};
+let C=null;
+async function load(){C=await (await fetch('content.json')).json();await document.fonts.ready;}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// *accent* -> <i>, and numbers with % or MAD kept left-to-right inside Arabic.
+const fmtT=(s,rtl)=>{let h=esc(s).replace(/\*(.+?)\*/g,'<i>$1</i>');
+  if(rtl)h=h.replace(/(\d[\d.,–-]*\s?%|\d[\d.,–-]*)/g,'<span class="n">$1</span>');return h;};
+const logos=(d,top)=>{const chip=d==='d2'||d==='d3';return `<div class="logos${chip?' chip':''}" style="top:${top}px"><img class="u" src="brand/upsy-wordmark.png"><img class="l" src="brand/lsspm-logo.png"></div>`};
+function seal(size,lang){const ring={fr:"ADHÉSION VOLONTAIRE · SUPERVISÉE · ÉVALUÉE PAR LES PAIRS · ",en:"VOLUNTARY MEMBERSHIP · SUPERVISED · PEER-REVIEWED · ",ar:"LSSPM × U.PSY · LSSPM × U.PSY · LSSPM × U.PSY · "}[lang];
+ const id='r'+Math.random().toString(36).slice(2,7),g='g'+id;
+ return `<svg width="${size}" height="${size}" viewBox="-235 -235 470 470"><defs><linearGradient id="${g}" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#f7cf4a"/><stop offset="1" stop-color="#c98f00"/></linearGradient><path id="${id}" d="M0,-172 a172,172 0 1,1 -0.1,0"/></defs><circle r="226" fill="url(#${g})"/><circle r="214" fill="none" stroke="#6d0f22" stroke-width="3"/><circle r="132" fill="none" stroke="#6d0f22" stroke-width="3"/><text font-family="M" font-weight="700" font-size="${lang==='ar'?28:lang==='en'?27:25}" letter-spacing="4" direction="ltr" fill="#4e0a18"><textPath href="#${id}">${ring}</textPath></text><text y="-8" text-anchor="middle" font-family="F" font-weight="700" font-size="64" fill="#4e0a18">LSSPM</text><text y="44" text-anchor="middle" font-family="F" font-style="italic" font-size="34" fill="#4e0a18">${lang==='fr'?'membre':lang==='en'?'member':'عضو'}</text></svg>`;}
+function thread(W,H,y0,seed,dots){let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;const pts=[];const n=9;
+ for(let i=0;i<=n;i++)pts.push([-40+i*(W+80)/n,y0+(r()-.5)*H*.16]);
+ let d=`M${pts[0][0]},${pts[0][1]}`;
+ for(let i=1;i<pts.length;i++){const[x0,y0b]=pts[i-1],[x1,y1]=pts[i];
+  if(i%3===2){const cx=(x0+x1)/2,cy=(y0b+y1)/2,R=70+r()*40;d+=` C${x0+60},${y0b-10} ${cx-R},${cy+R} ${cx},${cy+R} S${cx+R},${cy-R} ${cx},${cy-R} S${cx-R*1.1},${cy+10} ${cx},${cy+R*.2} S${x1-60},${y1+10} ${x1},${y1}`;}
+  else d+=` S${(x0+x1)/2},${y1+(r()-.5)*160} ${x1},${y1}`;}
+ const dd=[2,5,8].slice(0,dots).map(i=>`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="20" fill="#f6f1e9"/><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="9" fill="#f2b705"/>`).join('');
+ return `<svg class="thread" viewBox="0 0 ${W} ${H}"><path class="draw" d="${d}" fill="none" stroke="#f2b705" stroke-width="7" stroke-linecap="round" pathLength="1"/>${dd}</svg>`;}
+function phone(ui,mode,rtl){
+ const me=`<div class="card top"><div class="av" style="background:#6d0f22">${rtl?'م':'VN'}</div><div><div class="nm">${esc(ui.name)}</div><div class="sp">${esc(ui.role)}</div><span class="badge">${esc(ui.badge)}</span></div></div>`;
+ const g=c=>`<div class="card ghost"><div class="av" style="background:${c}">··</div><div><div class="nm">${esc(ui.other)}</div><div class="sp">${esc(ui.otherRole)}</div></div></div>`;
+ return `<div class="phone"><div class="screen"><div class="bar"><span>9:41</span><span>U.Psy</span></div><div class="search">${esc(ui.search)}</div>${me}${g('#b9a99a')}${g('#cfc2b4')}</div></div>`;}
+
+function frame(d,lang,fmt,i){
+ const [W,H]=SIZE[fmt],S=SAFE[fmt],tall=fmt==='s',rtl=lang==='ar';
+ const sl=C[d][lang][i],ui=C.ui[lang],total=C[d][lang].length,last=i===total-1;
+ const start=rtl?'right':'left',end=rtl?'left':'right';
+ let h=`<div class="fr ${d}" dir="${rtl?'rtl':'ltr'}" style="width:${W}px;height:${H}px">`;
+ const art=[];let txtTop=S.top+(tall?220:170);
+ // direction backgrounds / art
+ if(d==='d3')h+=thread(W,H,H-(tall?620:330),7+i*13,Math.min(3,i+1));
+ h+=logos(d,S.top);
+ if(!tall||total>1)h+=`<div class="pg" style="top:${S.top+34}px">${tall?'':`${i+1}/${total}`}</div>`;
+ if(d==='d1'){h+=`<div class="rule" style="top:${S.top+130}px"></div>`;}
+ let body='';
+ const K=sl.kicker?`<div class="k a1">${fmtT(sl.kicker,rtl)}</div>`:'';
+ const T=sl.title?`<div class="t a2">${fmtT(sl.title,rtl)}</div>`:'';
+ const B=sl.body?`<div class="b a3">${fmtT(sl.body,rtl)}</div>`:'';
+ const L=sl.items?`<ul class="items a3">${sl.items.map((x,j)=>`<li><b>${j+1}</b><span>${fmtT(x,rtl)}</span></li>`).join('')}</ul>`:'';
+ if(d==='d2'&&sl.kind==='cover'){
+  h+=`<div class="txt" style="top:${S.top+(tall?260:200)}px"><div class="old a1">${esc(sl.from)}</div></div>`;
+  h+=`<div class="art fig a2" style="${start}:${rtl?60:70}px;top:${S.top+(tall?460:370)}px;font-size:${tall?470:440}px">${esc(sl.fig)}</div>`;
+  h+=`<div class="txt" style="top:${S.top+(tall?900:780)}px"><div class="b a3" style="font-weight:600;font-size:${rtl?40:38}px">${fmtT(sl.body,rtl)}</div></div>`;
+ } else if(d==='d2'&&(sl.kind==='big'||sl.kind==='cta')){
+  const small=sl.fig.length>3;
+  h+=`<div class="txt" style="top:${txtTop}px">${K}<div class="fig a2" style="font-size:${small?190:400}px;margin-block:10px 20px">${esc(sl.fig)}</div>${T}${B}</div>`;
+ } else if(d==='d2'&&sl.kind==='table'){
+  h+=`<div class="txt" style="top:${txtTop}px">${K}${T}<table class="a3">${sl.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="o">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table><div class="b a3" style="font-size:30px">${fmtT(sl.body,rtl)}</div></div>`;
+ } else if(d==='d4'&&(sl.kind==='cover'||sl.kind==='rank')){
+  if(tall){h+=`<div class="txt" style="top:${S.top+150}px">${K}${T}</div><div class="art a3" style="${start}:150px;top:${S.top+(sl.kind==='rank'?560:470)}px;width:780px">${phone(ui,sl.kind,rtl).replace('class="phone"','class="phone" style="width:780px"')}</div><div class="art note" style="${start}:150px;top:${S.top+(sl.kind==='rank'?520:430)}px">${esc(ui.sample)}</div>`;
+   if(sl.kind==='rank')h+=`<div class="art up a3" style="${end}:70px;top:${S.top+700}px">↑</div>`;}
+  else {h+=`<div class="txt" style="top:${txtTop}px;inset-inline-end:auto;width:${rtl?440:450}px">${K}${T}${B.replace('class="b a3"','class="b a3" style="font-size:'+(rtl?32:30)+'px"')}</div><div class="art a3" style="${end}:-175px;top:${S.top+150}px">${phone(ui,sl.kind,rtl)}</div><div class="art note" style="${start}:96px;bottom:${S.bot+90}px">${esc(ui.sample)}</div>`;
+   }
+ } else if(d==='d4'&&sl.kind==='badge'){
+  h+=`<div class="txt" style="top:${txtTop}px">${K}${T}${B}</div><div class="art a3" style="${start}:96px;bottom:${S.bot+(tall?380:200)}px"><span class="bigbadge">${esc(ui.badge)}</span></div>`;
+ } else {
+  h+=`<div class="txt" style="top:${txtTop}px">${K}${T}${B}${L}</div>`;
+  if(d==='d1'&&(sl.kind==='cover'||sl.kind==='cta')){const sz=tall?500:(sl.kind==='cover'?430:380);h+=`<div class="art a3" style="${end}:40px;bottom:${S.bot+(tall?120:80)}px">${seal(sz,lang)}</div>`;}
+  if(d==='d1'&&(sl.kind==='list'||sl.kind==='text')&&!tall)h+=`<div class="art numeral" style="${end}:60px;bottom:${S.bot+20}px">${['','i','ii','iii','iv'][i]||''}</div>`;
+ }
+ // footer
+ if(d==='d1')h+=`<div class="rule" style="bottom:${S.bot+76}px"></div>`;
+ if(last||tall)h+=`<div class="foot" style="bottom:${S.bot}px"><span class="url">${ui.url}</span><span class="vol">${esc(ui.voluntary)}</span></div>`;
+ else h+=`<div class="foot" style="bottom:${S.bot}px"><span class="vol">${esc(ui.voluntary)}</span><span style="font:700 48px M">${rtl?'←':'→'}</span></div>`;
+ return h+'</div>';
+}
+window.render=(d,lang,fmt,i)=>{const[W,H]=SIZE[fmt];const st=document.getElementById('stage');st.style.width=W+'px';st.style.height=H+'px';st.innerHTML=frame(d,lang,fmt,i);};
+// Reel: every slide in tall format, stacked; at(t) shows one scene with staggered entrances.
+const SCENE=2.8,FADE=.35;
+window.reel=(d,lang)=>{const st=document.getElementById('stage');st.style.width='1080px';st.style.height='1920px';
+ st.innerHTML=C[d][lang].map((_,i)=>frame(d,lang,'s',i)).join('');return C[d][lang].length*SCENE;};
+window.at=t=>{const fr=[...document.querySelectorAll('#stage>.fr')];const i=Math.min(fr.length-1,Math.floor(t/SCENE));const lt=t-i*SCENE;
+ const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+ fr.forEach((f,j)=>{f.style.opacity=j===i?1:0;});
+ const f=fr[i];
+ const out=SCENE-lt;f.style.opacity=(i<fr.length-1&&out<FADE)?out/FADE:1;
+ [['.a1',.1],['.a2',.35],['.a3',.7]].forEach(([sel,dl])=>f.querySelectorAll(sel).forEach(el=>{const e=ease((lt-dl)/.6);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*40}px)`;}));
+ f.querySelectorAll('path.draw').forEach(p=>{p.style.strokeDasharray='1';p.style.strokeDashoffset=String(1-ease(lt/1.6));});
+};
+</script>

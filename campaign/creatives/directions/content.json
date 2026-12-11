@@ -1,0 +1,104 @@
+{
+  "_note": "Copy for the four test directions. *word* = accent word. Slide kinds: cover, list, text, big, table, badge, rank, cta. Rendered by directions/engine.html.",
+  "ui": {
+    "fr": { "url": "upsy.ma/campaigns/lsspm", "voluntary": "Adhésion volontaire", "sample": "Profil d'exemple", "search": "Psychologue · en ligne", "name": "Dr Votre Nom", "role": "Psychologue clinicien(ne)", "badge": "Membre LSSPM", "other": "Praticien(ne)", "otherRole": "Psychologue" },
+    "ar": { "url": "upsy.ma/campaigns/lsspm", "voluntary": "انخراط اختياري", "sample": "ملف للتوضيح", "search": "أخصائي نفسي · عن بعد", "name": "د. اسمكم", "role": "أخصائي(ة) نفسي(ة) سريري(ة)", "badge": "عضو LSSPM", "other": "ممارس(ة)", "otherRole": "أخصائي(ة) نفسي(ة)" },
+    "en": { "url": "upsy.ma/campaigns/lsspm", "voluntary": "Voluntary membership", "sample": "Sample profile", "search": "Psychologist · online", "name": "Dr Your Name", "role": "Clinical psychologist", "badge": "LSSPM member", "other": "Practitioner", "otherRole": "Psychologist" }
+  },
+  "d1": {
+    "name": "Le Sceau",
+    "fr": [
+      { "kind": "cover", "kicker": "LSSPM × U.Psy", "title": "Votre exigence mérite d'être *vue.*", "body": "Dossier vérifié, entretien avec le comité, charte éthique signée. Avec U.Psy, les patients le voient sur votre profil." },
+      { "kind": "list", "kicker": "La Ligue choisit", "title": "Une adhésion qui a de la valeur, parce qu'elle est *exigeante.*", "items": ["Diplômes et autorisation d'exercice vérifiés", "Bilan de recrutement, environ 25 minutes", "Entretien avec le comité", "Charte éthique signée"] },
+      { "kind": "list", "kicker": "Puis elle accompagne", "title": "La Ligue reste à vos *côtés.*", "items": ["Supervision et intervision entre pairs", "Formation continue et journées scientifiques", "Tarifs membres sur les formations et les publications"] },
+      { "kind": "text", "kicker": "Avec U.Psy", "title": "Une exigence que les patients peuvent *voir.*", "body": "Le badge LSSPM sur votre profil U.Psy, et une meilleure place dans leurs résultats de recherche." },
+      { "kind": "cta", "kicker": "Adhésion volontaire", "title": "Votre dossier, en *12 minutes.*", "body": "De 300 à 900 MAD par an selon la catégorie. Non obligatoire pour exercer, ni pour être sur U.Psy." }
+    ],
+    "ar": [
+      { "kind": "cover", "kicker": "LSSPM × U.Psy", "title": "التزامكم المهني يستحق أن *يُرى.*", "body": "ملف موثق، مقابلة مع اللجنة، ميثاق أخلاقي موقع. ومع U.Psy، يراه المرضى على ملفكم." },
+      { "kind": "list", "kicker": "الرابطة تنتقي", "title": "انخراط له قيمة، لأنه *متطلب.*", "items": ["شهادات ورخصة مزاولة يتم التحقق منها", "تقييم عند الانتقاء، حوالي 25 دقيقة", "مقابلة مع اللجنة", "ميثاق أخلاقي موقع"] },
+      { "kind": "list", "kicker": "ثم ترافق", "title": "الرابطة *إلى جانبكم.*", "items": ["إشراف وتداول بين الأقران", "تكوين مستمر وأيام علمية", "أسعار الأعضاء على التكوينات والمنشورات"] },
+      { "kind": "text", "kicker": "مع U.Psy", "title": "معايير يستطيع المرضى *رؤيتها.*", "body": "شارة LSSPM على ملفكم في U.Psy، ومكانة أعلى في نتائج بحثهم." },
+      { "kind": "cta", "kicker": "انخراط اختياري", "title": "ملفكم في *12 دقيقة.*", "body": "من 300 إلى 900 درهم سنويا حسب الفئة. ليس شرطا لمزاولة المهنة ولا للظهور على U.Psy." }
+    ],
+    "en": [
+      { "kind": "cover", "kicker": "LSSPM × U.Psy", "title": "Your standards deserve to be *seen.*", "body": "A verified file, a committee interview, a signed ethics charter. With U.Psy, patients see it on your profile." },
+      { "kind": "list", "kicker": "The League selects", "title": "A membership that means something, because it's *demanding.*", "items": ["Degrees and licence to practise verified", "Recruitment assessment, about 25 minutes", "Interview with the committee", "Signed ethics charter"] },
+      { "kind": "list", "kicker": "Then it supports", "title": "The League stays *beside you.*", "items": ["Peer supervision and peer review", "Continuing education and scientific days", "Member prices on trainings and publications"] },
+      { "kind": "text", "kicker": "With U.Psy", "title": "Standards patients can *see.*", "body": "The LSSPM badge on your U.Psy profile, and a higher place in their search results." },
+      { "kind": "cta", "kicker": "Voluntary membership", "title": "Your file, in *12 minutes.*", "body": "From 300 to 900 MAD a year depending on category. Not required to practise, nor to be on U.Psy." }
+    ]
+  },
+  "d2": {
+    "name": "Le Chiffre",
+    "fr": [
+      { "kind": "cover", "from": "20 %", "fig": "17%", "body": "Votre commission U.Psy en formule Free, une fois membre de la Ligue." },
+      { "kind": "big", "kicker": "D'abord", "fig": "0 %", "title": "de commission pendant *3 mois.*", "body": "Dès votre première adhésion à la LSSPM." },
+      { "kind": "table", "kicker": "Ensuite", "title": "15 % de moins, sur *votre formule.*", "rows": [["Free", "20 %", "17 %"], ["Pro", "12 %", "10,2 %"], ["Elite", "8 %", "6,8 %"]], "body": "Pro : 199 MAD/mois · Elite : 499 MAD/mois" },
+      { "kind": "big", "kicker": "En plus", "fig": "↑", "title": "Une meilleure place dans la recherche des *patients.*", "body": "Avec le badge LSSPM sur votre profil." },
+      { "kind": "cta", "kicker": "Adhésion volontaire", "fig": "300–900", "title": "MAD par an, selon *la catégorie.*", "body": "Faites le calcul pour votre pratique." }
+    ],
+    "ar": [
+      { "kind": "cover", "from": "20%", "fig": "17%", "body": "عمولتكم على U.Psy في باقة Free، بعد الانخراط في الرابطة." },
+      { "kind": "big", "kicker": "أولا", "fig": "0%", "title": "عمولة طيلة *3 أشهر.*", "body": "ابتداء من انخراطكم الأول في LSSPM." },
+      { "kind": "table", "kicker": "ثم", "title": "عمولة أقل بـ15% *على باقتكم.*", "rows": [["Free", "20%", "17%"], ["Pro", "12%", "10.2%"], ["Elite", "8%", "6.8%"]], "body": "Pro: ‏199 درهما شهريا · Elite: ‏499 درهما شهريا" },
+      { "kind": "big", "kicker": "إضافة إلى ذلك", "fig": "↑", "title": "مكانة أعلى في نتائج بحث *المرضى.*", "body": "مع شارة LSSPM على ملفكم." },
+      { "kind": "cta", "kicker": "انخراط اختياري", "fig": "300–900", "title": "درهم سنويا، *حسب الفئة.*", "body": "احسبوا ما يعنيه ذلك لممارستكم." }
+    ],
+    "en": [
+      { "kind": "cover", "from": "20%", "fig": "17%", "body": "Your U.Psy commission on the Free plan, once you're a League member." },
+      { "kind": "big", "kicker": "First", "fig": "0%", "title": "commission for *3 months.*", "body": "From your first LSSPM membership." },
+      { "kind": "table", "kicker": "Then", "title": "15% less, on *your plan.*", "rows": [["Free", "20%", "17%"], ["Pro", "12%", "10.2%"], ["Elite", "8%", "6.8%"]], "body": "Pro: 199 MAD/month · Elite: 499 MAD/month" },
+      { "kind": "big", "kicker": "On top", "fig": "↑", "title": "A higher place in patients' *searches.*", "body": "With the LSSPM badge on your profile." },
+      { "kind": "cta", "kicker": "Voluntary membership", "fig": "300–900", "title": "MAD a year, depending on *category.*", "body": "Do the maths for your practice." }
+    ]
+  },
+  "d3": {
+    "name": "Le Fil",
+    "fr": [
+      { "kind": "cover", "title": "On progresse mieux *entre pairs.*", "body": "Supervision, intervision, formation continue : la Ligue relie les spécialistes de la santé mentale au Maroc." },
+      { "kind": "text", "kicker": "Supervision", "title": "Un pôle dédié à la *pratique clinique.*", "body": "Supervision et intervision entre pairs, qualité et éthique." },
+      { "kind": "text", "kicker": "Formation", "title": "Ateliers, formation continue, *journées scientifiques.*", "body": "Aux tarifs membres, comme les publications de la Ligue." },
+      { "kind": "text", "kicker": "Réseau", "title": "Un réseau national de spécialistes *vérifiés.*", "body": "Chaque patient sait que son praticien est évalué, supervisé et engagé." },
+      { "kind": "cta", "kicker": "Adhésion volontaire", "title": "Rejoignez *la Ligue.*", "body": "Un dossier sur U.Psy, environ 12 minutes. De 300 à 900 MAD par an selon la catégorie." }
+    ],
+    "ar": [
+      { "kind": "cover", "title": "نتطور أكثر *بين الأقران.*", "body": "إشراف، تداول، تكوين مستمر: الرابطة تربط بين متخصصي الصحة النفسية في المغرب." },
+      { "kind": "text", "kicker": "الإشراف", "title": "قطب مخصص *للممارسة السريرية.*", "body": "إشراف وتداول بين الأقران، جودة وأخلاقيات." },
+      { "kind": "text", "kicker": "التكوين", "title": "ورشات، تكوين مستمر، *أيام علمية.*", "body": "بأسعار الأعضاء، مثل منشورات الرابطة." },
+      { "kind": "text", "kicker": "الشبكة", "title": "شبكة وطنية من المتخصصين *الموثقين.*", "body": "يعرف كل مريض أن معالجه مقيم ومؤطر وملتزم." },
+      { "kind": "cta", "kicker": "انخراط اختياري", "title": "انضموا إلى *الرابطة.*", "body": "ملف على U.Psy، حوالي 12 دقيقة. من 300 إلى 900 درهم سنويا حسب الفئة." }
+    ],
+    "en": [
+      { "kind": "cover", "title": "We grow better *among peers.*", "body": "Supervision, peer review, continuing education: the League connects mental health specialists across Morocco." },
+      { "kind": "text", "kicker": "Supervision", "title": "A unit dedicated to *clinical practice.*", "body": "Peer supervision and peer review, quality and ethics." },
+      { "kind": "text", "kicker": "Training", "title": "Workshops, continuing education, *scientific days.*", "body": "At member prices, like the League's publications." },
+      { "kind": "text", "kicker": "Network", "title": "A national network of *verified* specialists.", "body": "Every patient knows their practitioner is assessed, supervised and committed." },
+      { "kind": "cta", "kicker": "Voluntary membership", "title": "Join *the League.*", "body": "One file on U.Psy, about 12 minutes. From 300 to 900 MAD a year depending on category." }
+    ]
+  },
+  "d4": {
+    "name": "Le Profil",
+    "fr": [
+      { "kind": "cover", "title": "Ce que vos patients *voient.*", "body": "Le badge LSSPM sur votre profil U.Psy, et une meilleure place dans leurs recherches." },
+      { "kind": "badge", "kicker": "Le badge", "title": "Membre LSSPM, en *un coup d'œil.*", "body": "Il signale aux patients un praticien évalué, supervisé et engagé." },
+      { "kind": "rank", "kicker": "La recherche", "title": "Une meilleure place dans leurs *résultats.*", "body": "Les membres de la Ligue remontent dans la recherche des patients sur U.Psy." },
+      { "kind": "list", "kicker": "Derrière le badge", "title": "Un engagement *vérifié.*", "items": ["Dossier vérifié", "Entretien avec le comité", "Charte éthique signée"] },
+      { "kind": "cta", "kicker": "Adhésion volontaire", "title": "Faites apparaître *votre engagement.*", "body": "Un dossier sur U.Psy, environ 12 minutes. De 300 à 900 MAD par an selon la catégorie." }
+    ],
+    "ar": [
+      { "kind": "cover", "title": "ما يراه *مرضاكم.*", "body": "شارة LSSPM على ملفكم في U.Psy، ومكانة أعلى في نتائج بحثهم." },
+      { "kind": "badge", "kicker": "الشارة", "title": "عضو LSSPM، *بلمحة واحدة.*", "body": "تُعلم المرضى بممارس مقيم ومؤطر وملتزم." },
+      { "kind": "rank", "kicker": "البحث", "title": "مكانة أعلى في *نتائجهم.*", "body": "يتقدم أعضاء الرابطة في نتائج بحث المرضى على U.Psy." },
+      { "kind": "list", "kicker": "ما وراء الشارة", "title": "التزام *موثق.*", "items": ["ملف موثق", "مقابلة مع اللجنة", "ميثاق أخلاقي موقع"] },
+      { "kind": "cta", "kicker": "انخراط اختياري", "title": "اجعلوا التزامكم *مرئيا.*", "body": "ملف على U.Psy، حوالي 12 دقيقة. من 300 إلى 900 درهم سنويا حسب الفئة." }
+    ],
+    "en": [
+      { "kind": "cover", "title": "What your patients *see.*", "body": "The LSSPM badge on your U.Psy profile, and a higher place in their searches." },
+      { "kind": "badge", "kicker": "The badge", "title": "LSSPM member, *at a glance.*", "body": "It tells patients their practitioner is assessed, supervised and committed." },
+      { "kind": "rank", "kicker": "Search", "title": "A higher place in their *results.*", "body": "League members move up in patients' searches on U.Psy." },
+      { "kind": "list", "kicker": "Behind the badge", "title": "A *verified* commitment.", "items": ["Verified file", "Interview with the committee", "Signed ethics charter"] },
+      { "kind": "cta", "kicker": "Voluntary membership", "title": "Make your commitment *visible.*", "body": "One file on U.Psy, about 12 minutes. From 300 to 900 MAD a year depending on category." }
+    ]
+  }
+}

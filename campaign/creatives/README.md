@@ -1,7 +1,7 @@
 # LSSPM × U.Psy membership campaign: creatives
 
 - `STRATEGY.md`: content strategy (pillars, mix, clusters, positioning).
-- `directions/`: four design directions for round 1 of testing (D1 Le Sceau, D2 Le Chiffre, D3 Le Fil, D4 Le Profil), cover 1080×1350 + story 1080×1920, FR. Source: `directions/directions.html` (fonts from @fontsource, rendered with Playwright).
+- `directions/`: the four test directions (D1 Le Sceau, D2 Le Chiffre, D3 Le Fil, D4 Le Profil) as full sets in FR/AR/EN: `directions/<d>/<lang>/carousel-1..5.png` (1080×1350), `story-hook.png` and `story-cta.png` (1080×1920), `reel.mp4` (1080×1920, 14 s). Copy in `directions/content.json`, ad copy in `directions/COPY.md`, layouts in `directions/engine.html`; re-render with `node campaign/creatives/tools/render-directions.mjs [d1 …] [--no-reels]` (same NODE_PATH as below). `directions/directions.html` and `d*-cover/story.png` are the first sketches.
 - `TESTING.md`: A/B testing plan (rounds, setup, tracking links, decision rule).
 - `CALENDAR.md`, `calendar.csv`: 4-week posting plan from 9 Dec 2026, with tagged links. Regenerate with `python3 campaign/creatives/tools/make-calendar.py YYYY-MM-DD`.
 - `carousels/specs.json`: slide text for each carousel and language, in the Campaign desk studio format (`src/lib/campaign/studio.ts`), so the team can reproduce or tweak them in /campaign-desk.
